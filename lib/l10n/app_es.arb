@@ -389,6 +389,8 @@
     "sectionAudio": "AUDIO",
     "settingStoryVoice": "Voz de la historia",
     "settingStoryVoiceHint": "Leer las transmisiones en voz alta con la voz del dispositivo",
+    "settingVoicePerCharacter": "Una voz para cada personaje",
+    "settingVoicePerCharacterHint": "Desactívalo para un mejor rendimiento: todos los personajes hablarán con una sola voz, distinguidos por el tono, y las frases empezarán antes.",
     "settingYourMusic": "Tu música",
     "musicPause": "PAUSA",
     "musicDuck": "BAJAR",

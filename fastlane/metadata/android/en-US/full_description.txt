@@ -65,6 +65,6 @@ No Google Play Services either — the proprietary location library is excluded 
 
 NOTE ON VOICES
 
-Spoken dialogue needs a text-to-speech engine installed. Many de-Googled builds ship none; if yours does not, the app falls back to on-screen text at speaking pace with all sound effects intact. Installing RHVoice or eSpeak NG restores the voices. Reminders and signal noise are unaffected either way — they are never spoken.
+Spoken dialogue needs a text-to-speech engine installed. Many de-Googled builds ship none; if yours does not, the app falls back to on-screen text at speaking pace with all sound effects intact. Installing RHVoice or eSpeak NG restores the voices. Reminders and signal noise are unaffected either way — they are never spoken. For better performance, Settings → Audio can have every character speak in one voice, told apart by pitch, so lines start sooner.
 
 Free software, MIT licensed. All music, sound effects and artwork are generated from code in the repository rather than shipped as opaque binaries.

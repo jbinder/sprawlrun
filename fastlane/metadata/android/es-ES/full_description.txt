@@ -67,6 +67,6 @@ Tampoco usa Google Play Services: la biblioteca de ubicación propietaria se exc
 
 SOBRE LAS VOCES
 
-Los diálogos hablados necesitan un motor de texto a voz instalado. Muchas ROM sin Google no traen ninguno; si la tuya no lo tiene, la app muestra el texto en pantalla al ritmo de la voz y conserva todos los efectos de sonido. Instalar RHVoice o eSpeak NG recupera las voces. Los recordatorios y el ruido de señal no se ven afectados: nunca se leen en voz alta.
+Los diálogos hablados necesitan un motor de texto a voz instalado. Muchas ROM sin Google no traen ninguno; si la tuya no lo tiene, la app muestra el texto en pantalla al ritmo de la voz y conserva todos los efectos de sonido. Instalar RHVoice o eSpeak NG recupera las voces. Los recordatorios y el ruido de señal no se ven afectados: nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
 
 Software libre con licencia MIT. Toda la música, los efectos de sonido y los gráficos se generan a partir de código del repositorio en lugar de distribuirse como binarios opacos.

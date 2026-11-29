@@ -1,0 +1,1 @@
+Every character can now share one voice, told apart by pitch, for better performance: lines start sooner. It is the default on Android Go phones; switch it in Settings → Audio → A voice for each character.

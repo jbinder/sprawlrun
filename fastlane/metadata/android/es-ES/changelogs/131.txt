@@ -1,0 +1,1 @@
+Ahora todos los personajes pueden compartir una sola voz, distinguidos por el tono, para un mejor rendimiento: las frases empiezan antes. Es lo predeterminado en teléfonos Android Go; cámbialo en Ajustes → Audio → Una voz para cada personaje.

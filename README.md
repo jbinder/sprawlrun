@@ -259,6 +259,8 @@ next October if you do not finish. One switch in Settings turns it all off.
 - A song library with a switch per song, and the song, its progress and the level being heard on the run screen
 - Optional ambient synth bed for when you bring no music of your own
 - Adjustable speech rate and effects volume; story voice can be silenced
+- Every character can share one voice, told apart by pitch, for better performance;
+  the default on Android Go phones
 
 **Language**
 - English and Spanish, following the phone's language or picked in Settings; the
@@ -391,7 +393,7 @@ Android SDK notes, learned the hard way:
 
 ```bash
 flutter analyze                # clean
-flutter test                   # 978 tests
+flutter test                   # 987 tests
 ```
 
 GitHub Actions runs both on every push and pull request (`.github/workflows/tests.yml`),

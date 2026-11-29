@@ -50,6 +50,6 @@ Android podría copiar los datos a Google si activaste las copias de seguridad d
 
 **VOCES**
 
-Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. RHVoice o eSpeak NG habilitan las voces. Los recordatorios y señales ambientales nunca se leen en voz alta.
+Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. RHVoice o eSpeak NG habilitan las voces. Los recordatorios y señales ambientales nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
 
 Software libre con licencia MIT. La música, los efectos y el arte se generan con código del repositorio.

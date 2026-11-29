@@ -196,15 +196,6 @@ class SettingsScreen extends StatelessWidget {
                             value: profile.voiceEnabled,
                             onChanged: (v) => update(profile.copyWith(voiceEnabled: v)),
                           ),
-                          if (profile.voiceEnabled) ...[
-                            const RowRule(),
-                            SwitchRow(
-                              label: l.settingVoicePerCharacter,
-                              subtitle: l.settingVoicePerCharacterHint,
-                              value: profile.voicePerCharacter ?? !state.narrator.oneVoiceByDefault,
-                              onChanged: (v) => update(profile.copyWith(voicePerCharacter: v)),
-                            ),
-                          ],
                           const RowRule(),
                           SegmentRow<AudioInterrupt>(
                             label: l.settingYourMusic,
@@ -340,6 +331,16 @@ class SettingsScreen extends StatelessWidget {
                                   child: Text(l.musicExperimentalNote, style: CyType.body(size: 12, color: Cy.ghost, height: 1.4)),
                                 ),
                               ],
+                            ),
+                          ],
+                          // Last: it trades a little character for performance, and few need it.
+                          if (profile.voiceEnabled) ...[
+                            const RowRule(),
+                            SwitchRow(
+                              label: l.settingVoicePerCharacter,
+                              subtitle: l.settingVoicePerCharacterHint,
+                              value: profile.voicePerCharacter ?? !state.narrator.oneVoiceByDefault,
+                              onChanged: (v) => update(profile.copyWith(voicePerCharacter: v)),
                             ),
                           ],
                         ],

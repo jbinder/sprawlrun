@@ -73,6 +73,26 @@ class SettingsScreen extends StatelessWidget {
                             ),
                           ),
                           const RowRule(),
+                          SwitchRow(
+                            label: l.settingAddressByCallsign,
+                            subtitle: l.settingAddressByCallsignHint,
+                            value: profile.addressByCallsign,
+                            onChanged: (v) => update(profile.copyWith(addressByCallsign: v)),
+                          ),
+                          // Only heard when the story uses the callsign.
+                          if (profile.addressByCallsign) ...[
+                            const RowRule(),
+                            _TextRow(
+                              label: l.settingCallsignSpoken,
+                              value: profile.callsignSpoken,
+                              hint: l.settingCallsignSpokenHint,
+                              placeholder: profile.callsign,
+                              capitals: false,
+                              maxLength: 32,
+                              onChanged: (v) => update(profile.copyWith(callsignSpoken: v.trim())),
+                            ),
+                          ],
+                          const RowRule(),
                           _StepperRow(
                             label: l.settingBodyMass,
                             // Calorie estimates are mass-dependent; this is the
@@ -817,11 +837,19 @@ class _TextRow extends StatefulWidget {
     required this.value,
     required this.onChanged,
     this.hint,
+    this.placeholder,
+    this.capitals = true,
+    this.maxLength = 16,
   });
 
   final String label;
   final String value;
   final String? hint;
+
+  /// Shown faintly while the field is empty.
+  final String? placeholder;
+  final bool capitals;
+  final int maxLength;
   final ValueChanged<String> onChanged;
 
   @override
@@ -850,12 +878,14 @@ class _TextRowState extends State<_TextRow> {
         const SizedBox(height: 8),
         TextField(
           controller: _controller,
-          textCapitalization: TextCapitalization.characters,
-          maxLength: 16,
+          textCapitalization: widget.capitals ? TextCapitalization.characters : TextCapitalization.none,
+          maxLength: widget.maxLength,
           style: CyType.mono(size: 15, color: Cy.cyan),
           decoration: InputDecoration(
             isDense: true,
             counterText: '',
+            hintText: widget.placeholder,
+            hintStyle: CyType.mono(size: 15, color: Cy.ghost),
             contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             filled: true,
             fillColor: Cy.panelHi,

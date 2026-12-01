@@ -212,6 +212,39 @@ void _checks(String path) {
     }
   });
 
+  test('a line names the runner only through {callsign}, and fits with the longest one', () {
+    // A brace the app does not fill would be read out as it is.
+    final placeholder = RegExp(r'\{[^}]*\}');
+    for (final m in pack.missions) {
+      for (final beat in m.beats) {
+        for (final line in [...beat.lines, ...?beat.chase?.escapedLines, ...?beat.chase?.caughtLines]) {
+          final where = '${m.id}/${beat.id}: "${line.text}"';
+          expect(
+            placeholder.allMatches(line.text).map((p) => p[0]).toSet().difference({StoryLine.callsign}),
+            isEmpty,
+            reason: '$where: only {callsign} is filled in',
+          );
+          // With the longest callsign Settings takes.
+          expect(
+            line.text.replaceAll(StoryLine.callsign, 'X' * 16).length,
+            lessThan(260),
+            reason: '$where is too long to speak with a long callsign',
+          );
+        }
+      }
+    }
+  });
+
+  test('a signal never names the runner', () {
+    // Signals are fixed when scheduled, and archived by a hash of their text.
+    final pools = [pack.signals, for (final m in pack.missions) m.signals];
+    for (final pool in pools) {
+      for (final s in [...pool.reminder, ...pool.ambient, ...pool.debrief.met, ...pool.debrief.missed, ...pool.debrief.idle]) {
+        expect(s.text, isNot(contains('{')), reason: '"${s.text}"');
+      }
+    }
+  });
+
   test('every signal is sendable: a known speaker, short, and never repeated', () {
     // Signals are notifications, never spoken — but the speaker still has to
     // be someone the pack actually uses, or the name on the notification is

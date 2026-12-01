@@ -19,10 +19,27 @@ class StoryLine {
     this.original,
     this.originalLanguage,
     this.fromPack = false,
+    this.speech,
   });
 
+  /// Where a pack line names the runner; see [addressTo].
+  static const callsign = '{callsign}';
+
+  /// What the runner is called when they keep their callsign out of the
+  /// story, or never chose one: what the story always called them.
+  static const anonymous = 'runner';
+
   final String speaker;
+
+  /// The line as shown, and as said unless [speech] differs.
   final String text;
+
+  /// What is said, when it differs from [text]: a callsign shown one way and
+  /// pronounced another. Null to say [text].
+  final String? speech;
+
+  /// What the speech engine is given.
+  String get spoken => speech ?? text;
 
   /// The language [text] is in, null for English: a line the app wrote
   /// itself — a split readout, an intel notice — in the interface language,
@@ -58,6 +75,35 @@ class StoryLine {
     language: language,
     fromPack: true,
   );
+
+  /// This line as played to a runner called [name], said as [spoken], with
+  /// every [callsign] filled in. A null [name] — the runner keeps their
+  /// callsign out of the story — and the default RUNNER both read [anonymous].
+  StoryLine addressTo(String? name, {String? spoken}) {
+    if (!text.contains(callsign) && !(original?.contains(callsign) ?? false)) return this;
+    final shown = name == null || name.trim().isEmpty || name.toUpperCase() == 'RUNNER' ? anonymous : name.trim();
+    final said = name != null && spoken != null && spoken.trim().isNotEmpty ? spoken.trim() : shown;
+    return StoryLine(
+      speaker: speaker,
+      text: fillCallsign(text, shown),
+      speech: said == shown ? null : fillCallsign(text, said),
+      sfxBefore: sfxBefore,
+      sfxAfter: sfxAfter,
+      pauseAfterMs: pauseAfterMs,
+      language: language,
+      // Only ever spoken, so in the spoken spelling.
+      original: original == null ? null : fillCallsign(original!, said),
+      originalLanguage: originalLanguage,
+      fromPack: fromPack,
+    );
+  }
+
+  /// [line] with [name] at every [callsign], capitalised where it opens a
+  /// sentence: "runner" mid-line, "Runner" first.
+  static String fillCallsign(String line, String name) => line.replaceAllMapped(callsign, (m) {
+    final opens = RegExp(r'(^|[.!?…]\s+)$').hasMatch(line.substring(0, m.start));
+    return opens ? '${name[0].toUpperCase()}${name.substring(1)}' : name;
+  });
 
   Map<String, dynamic> toJson() => {
     'speaker': speaker,

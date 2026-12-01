@@ -108,7 +108,7 @@
           "lines": [
             {
               "speaker": "MARROW",
-              "text": "You're the courier. The one who walked out of Vantar with a heartbeat in a box. Don't answer, the channel's thin."
+              "text": "{callsign}. You're the courier. The one who walked out of Vantar with a heartbeat in a box. Don't answer, the channel's thin."
             },
             {
               "speaker": "MARROW",
@@ -2484,7 +2484,7 @@
             },
             {
               "speaker": "MARROW",
-              "text": "It's done. Come down. Take the lift. You've earned the lift."
+              "text": "It's done, {callsign}. Come down. Take the lift. You've earned the lift."
             },
             {
               "speaker": "LEVEE",

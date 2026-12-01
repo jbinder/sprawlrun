@@ -1,4 +1,5 @@
 import '../l10n/l10n.dart';
+import 'mission.dart' show StoryLine;
 import 'run_record.dart' show Activity;
 
 enum UnitSystem { metric, imperial }
@@ -205,6 +206,8 @@ class SignalSettings {
 class Profile {
   const Profile({
     this.callsign = 'RUNNER',
+    this.callsignSpoken = '',
+    this.addressByCallsign = true,
     this.language = '',
     this.weightKg = 72,
     this.heightCm = 0,
@@ -248,6 +251,18 @@ class Profile {
   });
 
   final String callsign;
+
+  /// How [callsign] is pronounced, spelled for the speech engine, or empty to
+  /// say it as written. Only ever spoken, never shown.
+  final String callsignSpoken;
+
+  /// Whether story lines may address the runner by [callsign]. Off, every
+  /// line plays in its form that names nobody.
+  final bool addressByCallsign;
+
+  /// [line] as this runner hears it: by callsign, or not at all.
+  StoryLine address(StoryLine line) =>
+      line.addressTo(addressByCallsign ? callsign : null, spoken: callsignSpoken);
 
   /// The interface language the runner picked, as a language code, or empty
   /// to follow the phone. Empty rather than null so [copyWith] can set it
@@ -451,6 +466,8 @@ class Profile {
 
   Profile copyWith({
     String? callsign,
+    String? callsignSpoken,
+    bool? addressByCallsign,
     String? language,
     double? weightKg,
     double? heightCm,
@@ -493,6 +510,8 @@ class Profile {
     String? releaseNotesSeen,
   }) => Profile(
     callsign: callsign ?? this.callsign,
+    callsignSpoken: callsignSpoken ?? this.callsignSpoken,
+    addressByCallsign: addressByCallsign ?? this.addressByCallsign,
     language: language ?? this.language,
     weightKg: weightKg ?? this.weightKg,
     heightCm: heightCm ?? this.heightCm,
@@ -537,6 +556,8 @@ class Profile {
 
   Map<String, dynamic> toJson() => {
     'callsign': callsign,
+    if (callsignSpoken.isNotEmpty) 'callsignSpoken': callsignSpoken,
+    'addressByCallsign': addressByCallsign,
     if (language.isNotEmpty) 'language': language,
     'weightKg': weightKg,
     if (heightCm > 0) 'heightCm': heightCm,
@@ -591,6 +612,8 @@ class Profile {
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
     callsign: json['callsign'] as String? ?? 'RUNNER',
+    callsignSpoken: json['callsignSpoken'] as String? ?? '',
+    addressByCallsign: json['addressByCallsign'] as bool? ?? true,
     language: json['language'] as String? ?? '',
     weightKg: (json['weightKg'] as num?)?.toDouble() ?? 72,
     heightCm: (json['heightCm'] as num?)?.toDouble() ?? 0,

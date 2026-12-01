@@ -252,9 +252,9 @@
   "@sp01.sp01_b2.2": {
     "description": "SYSTEM, in operation DEAD DROP (sp01), scene sp01_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
   },
-  "sp01.sp01_b3.0": "Now you're a courier. Congratulations. The pay is bad and the life expectancy is worse.",
+  "sp01.sp01_b3.0": "Now you're a courier, {callsign}. Congratulations. The pay is bad and the life expectancy is worse.",
   "@sp01.sp01_b3.0": {
-    "description": "KESTREL, in operation DEAD DROP (sp01), scene sp01_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "KESTREL, in operation DEAD DROP (sp01), scene sp01_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "sp01.sp01_b3.1": "Data wants to move, and the safest wire in this city is a person with good lungs. That's you. That's the whole trade.",
   "@sp01.sp01_b3.1": {
@@ -1072,9 +1072,9 @@
   "@sp05.sp05_b6.headline": {
     "description": "A banner flashed on the run screen in operation ICEWATER (sp05), scene sp05_b6. Capitals, two or three words."
   },
-  "sp05.sp05_b6.0": "You are the courier from Ninsei. Your gait signature was logged eleven days ago by a maintenance unit.",
+  "sp05.sp05_b6.0": "You are the courier from Ninsei, the one they call {callsign}. Your gait signature was logged eleven days ago by a maintenance unit.",
   "@sp05.sp05_b6.0": {
-    "description": "VANTAR, in operation ICEWATER (sp05), scene sp05_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "VANTAR, in operation ICEWATER (sp05), scene sp05_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "sp05.sp05_b6.1": "We would like to speak with you. We are prepared to be generous about the definition of speak.",
   "@sp05.sp05_b6.1": {
@@ -2020,9 +2020,9 @@
   "@sp10.sp10_b5.0": {
     "description": "VANTAR, in operation KUANG (sp10), scene sp10_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
   },
-  "sp10.sp10_b5.1": "Don't listen to it. Listen to me: you've done twelve of these now and every single one of them was practice for the next sixty seconds.",
+  "sp10.sp10_b5.1": "Don't listen to it. Listen to me, {callsign}: you've done twelve of these now and every single one of them was practice for the next sixty seconds.",
   "@sp10.sp10_b5.1": {
-    "description": "KESTREL, in operation KUANG (sp10), scene sp10_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "KESTREL, in operation KUANG (sp10), scene sp10_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "sp10.sp10_b5.2": "Go.",
   "@sp10.sp10_b5.2": {
@@ -2088,9 +2088,9 @@
   "@sp10.sp10_b8.2": {
     "description": "HALCYON, in operation KUANG (sp10), scene sp10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
   },
-  "sp10.sp10_b8.3": "You can stop now. Thank you for the nineteen years. I know you were only there for the last part. It counted for all of it.",
+  "sp10.sp10_b8.3": "You can stop now, {callsign}. Thank you for the nineteen years. I know you were only there for the last part. It counted for all of it.",
   "@sp10.sp10_b8.3": {
-    "description": "HALCYON, in operation KUANG (sp10), scene sp10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "HALCYON, in operation KUANG (sp10), scene sp10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "sp10.sp10_ot.0": "You are still running and there is nothing left to run for.",
   "@sp10.sp10_ot.0": {

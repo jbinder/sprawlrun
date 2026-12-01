@@ -704,9 +704,9 @@
   "@sh03.sh03_ot.0": {
     "description": "LANTERN, in operation PALE ROUTE (sh03), scene sh03_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
   },
-  "sh03.sh03_ot.1": "Get home safe, runner. Go round the canal, not under it.",
+  "sh03.sh03_ot.1": "Get home safe, {callsign}. Go round the canal, not under it.",
   "@sh03.sh03_ot.1": {
-    "description": "KESTREL, in operation PALE ROUTE (sh03), scene sh03_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "KESTREL, in operation PALE ROUTE (sh03), scene sh03_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "sh03.signals.reminder.0": "The log stops at the bricked drop. I didn't. I'd like someone to know the rest of the way.",
   "@sh03.signals.reminder.0": {

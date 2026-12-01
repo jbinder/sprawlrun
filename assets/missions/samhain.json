@@ -750,7 +750,7 @@
             },
             {
               "speaker": "KESTREL",
-              "text": "Get home safe, runner. Go round the canal, not under it."
+              "text": "Get home safe, {callsign}. Go round the canal, not under it."
             }
           ]
         }

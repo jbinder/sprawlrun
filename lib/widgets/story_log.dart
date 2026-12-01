@@ -13,10 +13,22 @@ import '../l10n/l10n.dart';
 /// The log stores references; the words come from [mission]. Without it — the
 /// pack was removed — the moments still show, just not what was said.
 class StoryLog extends StatelessWidget {
-  const StoryLog({super.key, required this.story, required this.mission, required this.codexTitle});
+  const StoryLog({
+    super.key,
+    required this.story,
+    required this.mission,
+    required this.codexTitle,
+    this.address = _asWritten,
+  });
 
   final List<StoryEvent> story;
   final Mission? mission;
+
+  /// A line as the runner hears it: addressed by callsign or not, as they
+  /// chose (`Profile.address`).
+  final StoryLine Function(StoryLine line) address;
+
+  static StoryLine _asWritten(StoryLine line) => line;
 
   /// Resolves a codex id to its title, across every pack.
   final String? Function(String id) codexTitle;
@@ -27,18 +39,31 @@ class StoryLog extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < story.length; i++)
-          _Moment(event: story[i], mission: mission, codexTitle: codexTitle, last: i == story.length - 1),
+          _Moment(
+            event: story[i],
+            mission: mission,
+            codexTitle: codexTitle,
+            address: address,
+            last: i == story.length - 1,
+          ),
       ],
     );
   }
 }
 
 class _Moment extends StatelessWidget {
-  const _Moment({required this.event, required this.mission, required this.codexTitle, required this.last});
+  const _Moment({
+    required this.event,
+    required this.mission,
+    required this.codexTitle,
+    required this.address,
+    required this.last,
+  });
 
   final StoryEvent event;
   final Mission? mission;
   final String? Function(String id) codexTitle;
+  final StoryLine Function(StoryLine line) address;
   final bool last;
 
   StoryBeat? get _beat {
@@ -64,7 +89,9 @@ class _Moment extends StatelessWidget {
       StoryEventKind.goal => (Cy.green, l.storyTargetReached),
     };
     final beat = _beat;
-    final lines = event.kind == StoryEventKind.beat ? (beat?.lines ?? const <StoryLine>[]) : const <StoryLine>[];
+    final lines = event.kind == StoryEventKind.beat
+        ? [...?beat?.lines.map(address)]
+        : const <StoryLine>[];
 
     return IntrinsicHeight(
       child: Row(

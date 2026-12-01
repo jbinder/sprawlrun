@@ -602,8 +602,8 @@ class AudioNarrator implements Narrator {
   Future<bool> _say(StoryLine line, double rate) async {
     _utteranceFailed = false;
     final ended = _utteranceEnded = Completer<void>();
-    await Future.any([_tts.speak(line.text), ended.future]).timeout(
-      speechBudget(line.text, rate),
+    await Future.any([_tts.speak(line.spoken), ended.future]).timeout(
+      speechBudget(line.spoken, rate),
       onTimeout: () async {
         debugPrint('TTS gave no answer for ${line.speaker}; moving on');
         await _tts.stop();

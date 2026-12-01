@@ -80,6 +80,8 @@ the ear, as with the rest of the spoken text.
   is translated; its codename (DEAD DROP) is not offered for translation at all.
 - **Keep every `{placeholder}` exactly as written.** `{count}`, `{pack}`,
   `{date}` are filled in by the app. Move them wherever your grammar needs them.
+  In the story, `{callsign}` is the runner's callsign, or "runner" if they
+  have none; it may be any word, so write around it without inflecting it.
 - **Plurals: keep the structure, fill in every branch.** A message like
   `{count, plural, =1{1 run} other{{count} runs}}` needs both the `=1` and the
   `other` text in your language. If your language has more plural forms, Weblate

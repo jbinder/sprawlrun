@@ -220,9 +220,9 @@
   "@nt01.nt01_b0.headline": {
     "description": "A banner flashed on the run screen in operation LOW WATER (nt01), scene nt01_b0. Capitals, two or three words."
   },
-  "nt01.nt01_b0.0": "You're the courier. The one who walked out of Vantar with a heartbeat in a box. Don't answer, the channel's thin.",
+  "nt01.nt01_b0.0": "{callsign}. You're the courier. The one who walked out of Vantar with a heartbeat in a box. Don't answer, the channel's thin.",
   "@nt01.nt01_b0.0": {
-    "description": "MARROW, in operation LOW WATER (nt01), scene nt01_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "MARROW, in operation LOW WATER (nt01), scene nt01_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "nt01.nt01_b0.1": "I'm Marrow. I broker salvage off the Drowned Mile, and I need a piece of paper carried across it before the sea comes home.",
   "@nt01.nt01_b0.1": {
@@ -1888,9 +1888,9 @@
   "@nt10.nt10_b8.1": {
     "description": "KESTREL, in operation SLACK TIDE (nt10), scene nt10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
   },
-  "nt10.nt10_b8.2": "It's done. Come down. Take the lift. You've earned the lift.",
+  "nt10.nt10_b8.2": "It's done, {callsign}. Come down. Take the lift. You've earned the lift.",
   "@nt10.nt10_b8.2": {
-    "description": "MARROW, in operation SLACK TIDE (nt10), scene nt10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+    "description": "MARROW, in operation SLACK TIDE (nt10), scene nt10_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
   },
   "nt10.nt10_b8.3": "The water is turning. It is coming in. It will be the last time I let it in this far.",
   "@nt10.nt10_b8.3": {

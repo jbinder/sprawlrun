@@ -128,7 +128,7 @@
           "id": "sp01_b3",
           "at": { "fraction": 0.34 },
           "lines": [
-            { "speaker": "KESTREL", "text": "Now you're a courier. Congratulations. The pay is bad and the life expectancy is worse." },
+            { "speaker": "KESTREL", "text": "Now you're a courier, {callsign}. Congratulations. The pay is bad and the life expectancy is worse." },
             { "speaker": "KESTREL", "text": "Data wants to move, and the safest wire in this city is a person with good lungs. That's you. That's the whole trade." }
           ],
           "unlocksCodex": "cdx_courier"
@@ -745,7 +745,7 @@
           "at": { "fraction": 0.7 },
           "headline": "COUNTERMEASURE",
           "lines": [
-            { "speaker": "VANTAR", "text": "You are the courier from Ninsei. Your gait signature was logged eleven days ago by a maintenance unit.", "sfxBefore": "heartbeat" },
+            { "speaker": "VANTAR", "text": "You are the courier from Ninsei, the one they call {callsign}. Your gait signature was logged eleven days ago by a maintenance unit.", "sfxBefore": "heartbeat" },
             { "speaker": "VANTAR", "text": "We would like to speak with you. We are prepared to be generous about the definition of speak." },
             { "speaker": "HALCYON", "text": "Do not slow down. That is all it wants. It wants one second of your attention and it will spend it well." }
           ]
@@ -1460,7 +1460,7 @@
           "headline": "SECOND WAVE",
           "lines": [
             { "speaker": "VANTAR", "text": "Sixty seconds of interruption is sufficient. We only need the runner to stop for sixty seconds.", "sfxBefore": "heartbeat" },
-            { "speaker": "KESTREL", "text": "Don't listen to it. Listen to me: you've done twelve of these now and every single one of them was practice for the next sixty seconds." },
+            { "speaker": "KESTREL", "text": "Don't listen to it. Listen to me, {callsign}: you've done twelve of these now and every single one of them was practice for the next sixty seconds." },
             { "speaker": "KESTREL", "text": "Go." }
           ],
           "chase": {
@@ -1505,7 +1505,7 @@
             { "speaker": "SYSTEM", "text": "Target reached. Link stable. Merge complete.", "sfxBefore": "goal_reached" },
             { "speaker": "HALCYON", "text": "...Oh." },
             { "speaker": "HALCYON", "text": "I am going to need a new name. And some time. I have never had any time that wasn't waiting." },
-            { "speaker": "HALCYON", "text": "You can stop now. Thank you for the nineteen years. I know you were only there for the last part. It counted for all of it." }
+            { "speaker": "HALCYON", "text": "You can stop now, {callsign}. Thank you for the nineteen years. I know you were only there for the last part. It counted for all of it." }
           ]
         },
         {

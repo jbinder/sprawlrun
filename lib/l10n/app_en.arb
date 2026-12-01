@@ -1730,6 +1730,22 @@
     "description": "The runner's name in the story."
   },
   "settingCallsignHint": "How your handlers address you",
+  "settingAddressByCallsign": "Use my callsign in the story",
+  "@settingAddressByCallsign": {
+    "description": "Settings switch: whether story characters may name the runner by their callsign."
+  },
+  "settingAddressByCallsignHint": "Characters call you by it in some of their lines. Off, they call you runner.",
+  "@settingAddressByCallsignHint": {
+    "description": "Under the callsign switch in Settings."
+  },
+  "settingCallsignSpoken": "Say it as",
+  "@settingCallsignSpoken": {
+    "description": "Settings field: how the voices should pronounce the callsign."
+  },
+  "settingCallsignSpokenHint": "Spell it the way it sounds, for the voices. Leave it empty to say it as written.",
+  "@settingCallsignSpokenHint": {
+    "description": "Under the pronunciation field in Settings. The text is only spoken, never shown."
+  },
   "settingBodyMass": "Body mass",
   "@settingBodyMass": {
     "description": "Weight, for calorie estimates."

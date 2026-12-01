@@ -269,6 +269,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                             story: run.story,
                             mission: context.read<AppState>().missionById(run.missionId!),
                             codexTitle: (id) => context.read<AppState>().codexEntry(id)?.title,
+                            address: context.select<AppState, Profile>((s) => s.profile).address,
                           ),
                         ),
                     ],

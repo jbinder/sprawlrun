@@ -283,6 +283,45 @@ void main() {
   });
 
   group('story beats', () {
+    group('a line that can name the runner', () {
+      const named = StoryLine(speaker: 'KESTREL', text: 'Good work, {callsign}.');
+      final mission = missionWith([
+        StoryBeat(id: 'b0', trigger: const BeatTrigger(fraction: 0), lines: const [named]),
+        StoryBeat(
+          id: 'b1',
+          trigger: const BeatTrigger(seconds: 10),
+          lines: const [StoryLine(speaker: 'SIX', text: 'Run.')],
+          chase: const ChaseSpec(
+            duration: Duration(seconds: 20),
+            paceFactor: 0.1,
+            escapedLines: [StoryLine(speaker: 'SIX', text: 'Clear, {callsign}.')],
+          ),
+        ),
+      ]);
+
+      List<StoryLine> heard(Profile profile) {
+        late List<StoryLine> lines;
+        fakeAsync((fake) {
+          final h = Harness(fake, mission: mission, goal: RunGoal.seconds(600), profile: profile)..begin();
+          h.steady(240, 3);
+          lines = [for (final beat in h.narrator.beats) ...beat];
+        });
+        return lines;
+      }
+
+      test('names them by callsign, said the way they spelled it, chase lines too', () {
+        final lines = heard(const Profile(callsign: 'JB', callsignSpoken: 'Jay Bee'));
+        expect(lines.map((l) => l.text), containsAllInOrder(['Good work, JB.', 'Clear, JB.']));
+        expect(lines.first.spoken, 'Good work, Jay Bee.');
+      });
+
+      test('calls them runner once they turn it off', () {
+        final lines = heard(const Profile(callsign: 'JB', callsignSpoken: 'Jay Bee', addressByCallsign: false));
+        expect(lines.map((l) => l.text), containsAllInOrder(['Good work, runner.', 'Clear, runner.']));
+        expect(lines.first.spoken, 'Good work, runner.');
+      });
+    });
+
     test('the opening beat fires immediately', () {
       fakeAsync((fake) {
         final h = Harness(

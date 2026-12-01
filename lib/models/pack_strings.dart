@@ -77,6 +77,9 @@ Set<String> translatedMissions(MissionPack pack, Map<String, String> translation
 typedef _Offer = String? Function(String key, String english, String note, String? missionId);
 
 const _spoken = 'Spoken aloud during a run, so write it for the ear. At most 260 characters.';
+const _named =
+    'Keep ${StoryLine.callsign} exactly as it is: the runner\'s callsign goes there, or "${StoryLine.anonymous}" '
+    'if they have none.';
 const _signal = 'A notification sent between runs; never spoken. At most 180 characters.';
 const _opener =
     'Opens the weekly debrief notification; the app appends the week\'s figures after it. '
@@ -90,9 +93,10 @@ MissionPack _walk(MissionPack pack, _Offer offer, {String? language}) {
   List<StoryLine> lines(String prefix, List<StoryLine> source, String where, String missionId) => [
     for (final (i, line) in source.indexed)
       () {
+        final named = line.text.contains(StoryLine.callsign) ? ' $_named' : '';
         final text = line.text.trim().isEmpty
             ? null
-            : offer('$prefix.$i', line.text, '${line.speaker}, $where. $_spoken', missionId);
+            : offer('$prefix.$i', line.text, '${line.speaker}, $where. $_spoken$named', missionId);
         return text != null
             ? StoryLine(
                 speaker: line.speaker,

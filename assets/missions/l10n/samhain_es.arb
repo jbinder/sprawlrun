@@ -176,7 +176,7 @@
     "sh03.sh03_b8.1": "No fue accidental. Voy a recordarlo en voz alta durante mucho tiempo.",
     "sh03.sh03_b8.2": "Una carrera más, entonces. El paquete. Antes de que termine la purga.",
     "sh03.sh03_ot.0": "Sigues corriendo. No tienes por qué hacerme compañía. Y aun así lo haces.",
-    "sh03.sh03_ot.1": "Llega a casa sano y salvo, runner. Rodea el canal, no pases por debajo.",
+    "sh03.sh03_ot.1": "Llega a casa sano y salvo, {callsign}. Rodea el canal, no pases por debajo.",
     "sh03.signals.reminder.0": "El registro se detiene en el punto de entrega tapiado. Yo no. Me gustaría que alguien supiera el resto del camino.",
     "sh03.signals.reminder.1": "Quiere enseñarte cómo terminó. Yo quiero saberlo. Prefiero no oírlo sola. Ve cuando puedas.",
     "sh03.signals.ambient.0": "Algo aquí dentro no para de preguntarme mi nombre. Yo se lo digo. Se le olvida. Creo que es la purga.",

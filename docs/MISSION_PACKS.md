@@ -150,7 +150,7 @@ going.
 ```jsonc
 {
   "speaker": "KESTREL",
-  "text": "Channel's clean. Good.",
+  "text": "Channel's clean. Good, {callsign}.",   // {callsign}: see below
   "sfxBefore": "alert",               // optional, filename in assets/sfx/
   "sfxAfter": null,
   "pauseAfterMs": 260
@@ -164,6 +164,15 @@ more. An unknown speaker still works — it just gets the neutral voice.
 
 Keep lines short. They are spoken aloud to someone who is running, and the tests
 enforce a 260-character ceiling.
+
+**Naming the runner.** Write `{callsign}` in a line where the runner's
+callsign goes. It is optional; a line without it plays as written. A runner
+who keeps their callsign out of the story (**Settings → Identity**), or never
+chose one, hears "runner" there instead, capitalised where it opens a
+sentence, so write the line to work both ways: "Get home safe, {callsign}."
+A runner can also tell the voices how to pronounce their callsign; the screen
+still shows it as they typed it. Use it sparingly — a name lands harder in one
+line of a mission than in every one. Signals never name the runner.
 
 Available effects are whatever `tool/gen_sfx.dart` produces: `alert`,
 `chase_start`, `chase_clear`, `chase_failed`, `glitch`, `objective`,
@@ -335,9 +344,9 @@ Because keys are positions, a translation keeps working after you fix a typo
 in the English. It goes wrong only if you insert or remove a line, which
 shifts the numbers after it.
 
-From a checkout of the repository, `dart run tool/pack_strings.dart
-my_pack.json` prints every key of your pack with its English and a note on
-where it appears. That is the list to translate.
+From a checkout of the repository, `flutter test
+--dart-define=PACK=my_pack.json tool/write_pack_strings_test.dart` prints
+every key of your pack with its English and a note on where it appears. That is the list to translate.
 
 **Names are never translated**: the pack's `title`, a mission's `codename`
 and `location`, speakers and pursuers. Runners talk to each other about these

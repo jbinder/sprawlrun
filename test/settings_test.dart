@@ -367,6 +367,42 @@ void main() {
     expect(state.songName('a_song_since_removed'), isNull);
   });
 
+  group('the callsign in the story', () {
+    testWidgets('is on until the runner turns it off', (tester) async {
+      final state = await pumpSettings(tester);
+      expect(state.profile.addressByCallsign, isTrue);
+      expect(find.text('Say it as'), findsOneWidget);
+
+      final row = find.ancestor(of: find.text('Use my callsign in the story'), matching: find.byType(SwitchRow));
+      await tester.tap(find.descendant(of: row, matching: find.byType(Switch)), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // The screen redraws after the save, which is real file I/O and never
+      // lands here; the next test starts from the switched-off profile.
+      expect(state.profile.addressByCallsign, isFalse);
+    });
+
+    testWidgets('switched off, it does not ask how to say the callsign', (tester) async {
+      await pumpSettings(tester, profile: const Profile(addressByCallsign: false));
+      expect(find.text('Use my callsign in the story'), findsOneWidget);
+      expect(find.text('Say it as'), findsNothing);
+    });
+
+    testWidgets('how to say it is kept as typed, and empty shows the callsign it falls back to', (tester) async {
+      final state = await pumpSettings(tester, profile: const Profile(callsign: 'JB'));
+      final field = find.descendant(
+        of: find.ancestor(of: find.text('Say it as'), matching: find.byType(Column)).first,
+        matching: find.byType(TextField),
+      );
+      expect(tester.widget<TextField>(field).decoration?.hintText, 'JB');
+
+      await tester.enterText(field, ' Jay Bee ');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(state.profile.callsignSpoken, 'Jay Bee');
+    });
+  });
+
   testWidgets('toggling the resume-music repair persists it', (tester) async {
     final state = await pumpSettings(tester);
     expect(state.profile.resumeMusic, isTrue, reason: 'on by default');

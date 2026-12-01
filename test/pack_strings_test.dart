@@ -35,11 +35,11 @@ void main() {
   test('each bundled pack\'s English source is current', () {
     for (final MapEntry(key: path, value: pack) in bundled.entries) {
       final file = File(MissionRepository.translationPath(path, 'en'));
-      expect(file.existsSync(), isTrue, reason: '${file.path} is missing — run: fvm dart run tool/pack_strings.dart');
+      expect(file.existsSync(), isTrue, reason: '${file.path} is missing — run: fvm flutter test tool/write_pack_strings_test.dart');
       expect(
         file.readAsStringSync(),
         packSourceArb(pack),
-        reason: '${file.path} is stale — run: fvm dart run tool/pack_strings.dart',
+        reason: '${file.path} is stale — run: fvm flutter test tool/write_pack_strings_test.dart',
       );
     }
   });
@@ -235,6 +235,9 @@ void main() {
                 ? 260
                 : null;
             if (limit != null) expect(value.length, lessThanOrEqualTo(limit), reason: '$key is too long');
+            if (strings[key]!.english.contains(StoryLine.callsign)) {
+              expect(value, contains(StoryLine.callsign), reason: '$key lost its placeholder');
+            }
           }
         });
       }

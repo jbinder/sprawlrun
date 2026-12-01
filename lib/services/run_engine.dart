@@ -1043,7 +1043,7 @@ class RunEngine extends ChangeNotifier {
     beatsHeard++;
     _log(StoryEventKind.beat, ref: beat.id);
 
-    var lines = beat.lines;
+    var lines = beat.lines.map(profile.address).toList();
     // Hearing the line *intercepts* the entry; it is only *recovered* — banked
     // in the codex — when the operation succeeds. An entry already in the codex
     // is neither announced nor flashed again; hearing the line is just the
@@ -1122,7 +1122,7 @@ class RunEngine extends ChangeNotifier {
     unawaited(narrator.sfx(escaped ? 'chase_clear' : 'chase_failed'));
     _events.add(ChaseEnded(escaped, chase.spec.pursuer));
 
-    final lines = escaped ? chase.spec.escapedLines : chase.spec.caughtLines;
+    final lines = (escaped ? chase.spec.escapedLines : chase.spec.caughtLines).map(profile.address).toList();
     if (lines.isNotEmpty) {
       _beatPlaying = true;
       unawaited(

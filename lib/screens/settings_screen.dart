@@ -27,6 +27,7 @@ import '../widgets/panels.dart';
 import '../widgets/setting_rows.dart';
 import '../widgets/theme_controls.dart';
 import '../l10n/l10n.dart';
+import '../models/mission.dart' show StoryLine;
 
 /// What the run music picker calls every way of playing the songs. Never stored.
 const String _songLibrary = 'library';
@@ -90,6 +91,23 @@ class SettingsScreen extends StatelessWidget {
                               capitals: false,
                               maxLength: 32,
                               onChanged: (v) => update(profile.copyWith(callsignSpoken: v.trim())),
+                              // As typed, before it is saved: hearing it is how
+                              // the spelling gets right.
+                              preview: profile.voiceEnabled
+                                  ? (typed) => state.narrator.speakBeat([
+                                      profile
+                                          .copyWith(callsignSpoken: typed.trim())
+                                          .address(
+                                            StoryLine(
+                                              speaker: 'KESTREL',
+                                              text: l.settingCallsignPreviewLine(StoryLine.callsign),
+                                              language: l10n.localeName,
+                                              fromPack: true,
+                                            ),
+                                          ),
+                                    ])
+                                  : null,
+                              previewTooltip: l.settingCallsignPreview,
                             ),
                           ],
                           const RowRule(),
@@ -840,6 +858,8 @@ class _TextRow extends StatefulWidget {
     this.placeholder,
     this.capitals = true,
     this.maxLength = 16,
+    this.preview,
+    this.previewTooltip,
   });
 
   final String label;
@@ -851,6 +871,10 @@ class _TextRow extends StatefulWidget {
   final bool capitals;
   final int maxLength;
   final ValueChanged<String> onChanged;
+
+  /// Plays the text as it stands in the field; null for no play button.
+  final ValueChanged<String>? preview;
+  final String? previewTooltip;
 
   @override
   State<_TextRow> createState() => _TextRowState();
@@ -886,6 +910,13 @@ class _TextRowState extends State<_TextRow> {
             counterText: '',
             hintText: widget.placeholder,
             hintStyle: CyType.mono(size: 15, color: Cy.ghost),
+            suffixIcon: widget.preview == null
+                ? null
+                : IconButton(
+                    onPressed: () => widget.preview!(_controller.text),
+                    tooltip: widget.previewTooltip,
+                    icon: Icon(Icons.play_arrow, color: Cy.cyan),
+                  ),
             contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             filled: true,
             fillColor: Cy.panelHi,

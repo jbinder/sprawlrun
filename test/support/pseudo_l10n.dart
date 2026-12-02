@@ -1077,6 +1077,12 @@ class PseudoL extends L {
   String get settingCallsignSpokenHint => pseudo(_en.settingCallsignSpokenHint);
 
   @override
+  String get settingCallsignPreview => pseudo(_en.settingCallsignPreview);
+
+  @override
+  String settingCallsignPreviewLine(String name) => pseudo(_en.settingCallsignPreviewLine(name));
+
+  @override
   String get settingBodyMass => pseudo(_en.settingBodyMass);
 
   @override

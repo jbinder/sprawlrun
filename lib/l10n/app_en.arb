@@ -1743,6 +1743,19 @@
     "description": "Settings field: how the voices should pronounce the callsign."
   },
   "settingCallsignSpokenHint": "Spell it the way it sounds, for the voices. Leave it empty to say it as written.",
+  "settingCallsignPreview": "Hear it",
+  "@settingCallsignPreview": {
+    "description": "Tooltip of the play button that speaks a sample line with the callsign as spelled."
+  },
+  "settingCallsignPreviewLine": "Get home safe, {name}.",
+  "@settingCallsignPreviewLine": {
+    "description": "Spoken by a story character when the runner tries out how their callsign sounds. {name} is the callsign as pronounced.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@settingCallsignSpokenHint": {
     "description": "Under the pronunciation field in Settings. The text is only spoken, never shown."
   },

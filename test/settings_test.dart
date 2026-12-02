@@ -388,6 +388,29 @@ void main() {
       expect(find.text('Say it as'), findsNothing);
     });
 
+    testWidgets('the play button says a line with the spelling as typed, before it is saved', (tester) async {
+      final narrator = FakeNarrator();
+      final state = await pumpSettings(tester, profile: const Profile(callsign: 'JB'), narrator: narrator);
+      final field = find.descendant(
+        of: find.ancestor(of: find.text('Say it as'), matching: find.byType(Column)).first,
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(field, 'Jay Bee');
+      await tester.tap(find.byTooltip('Hear it'));
+      await tester.pump(const Duration(seconds: 3));
+
+      final line = narrator.beats.single.single;
+      expect(line.text, 'Get home safe, JB.');
+      expect(line.spoken, 'Get home safe, Jay Bee.');
+      expect(state.profile.callsignSpoken, isEmpty, reason: 'only hearing it, not saving it');
+    });
+
+    testWidgets('there is nothing to hear with the story voice off', (tester) async {
+      await pumpSettings(tester, profile: const Profile(voiceEnabled: false));
+      expect(find.text('Say it as'), findsOneWidget);
+      expect(find.byTooltip('Hear it'), findsNothing);
+    });
+
     testWidgets('how to say it is kept as typed, and empty shows the callsign it falls back to', (tester) async {
       final state = await pumpSettings(tester, profile: const Profile(callsign: 'JB'));
       final field = find.descendant(

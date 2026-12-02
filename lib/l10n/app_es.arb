@@ -355,6 +355,8 @@
     "settingAddressByCallsignHint": "Los personajes te llaman así en algunas de sus frases. Desactivado, te llaman runner.",
     "settingCallsignSpoken": "Pronunciación",
     "settingCallsignSpokenHint": "Escríbelo como suena, para las voces. Déjalo vacío para que se diga tal como está escrito.",
+    "settingCallsignPreview": "Escúchalo",
+    "settingCallsignPreviewLine": "Llega a casa sano y salvo, {name}.",
     "settingBodyMass": "Peso corporal",
     "settingUnits": "Unidades",
     "unitsKm": "KM",

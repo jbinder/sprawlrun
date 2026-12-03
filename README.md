@@ -198,8 +198,8 @@ next October if you do not finish. One switch in Settings turns it all off.
 - Twenty missions across two campaigns, paced to the target you pick
 - Seasonal events: from 10 October to 2 November the app takes on a Halloween
   look and sound, with a four-mission operation of its own — switchable off
-- Eight colour themes to pick from in Settings — neon, synthwave, glacier and
-  volt, and from the community vanguard, toxic, mint and oxide — or make your own
+- Eight colour themes to pick from in Settings — neon, glacier, synthwave and
+  volt, and from the community mint, oxide, toxic and vanguard — or make your own
   in the app's theme editor, with a colour picker and a live readability check, or
   import one; a season dresses over them while it lasts
 - Optional reminders from your handler on the days and at the time you choose,

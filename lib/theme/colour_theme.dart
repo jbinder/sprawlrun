@@ -36,6 +36,13 @@ class ColourTheme {
 
   /// Who made it, if the file says.
   final String? author;
+
+  /// The [author] of the themes the app itself ships, as opposed to the ones
+  /// contributed by the community.
+  static const String appAuthor = 'SPRAWL//RUN';
+
+  /// Whether the app itself made it, rather than the community or the runner.
+  bool get isAppOwn => author == appAuthor;
   final CyPalette palette;
 
   static const neon = ColourTheme(id: 'neon', name: 'NEON', names: {'es': 'NEÓN'}, palette: CyPalette.standard);

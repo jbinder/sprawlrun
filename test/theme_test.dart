@@ -107,12 +107,15 @@ void main() {
     });
     tearDown(() => root.deleteSync(recursive: true));
 
-    test('offers NEON first, then the shipped themes by name', () async {
-      final names = (await repo.loadThemes()).map((t) => t.name).toList();
-      expect(names.first, 'NEON');
-      final shipped = names.skip(1).toList();
-      expect(shipped, [...shipped]..sort());
-      expect(shipped, containsAll(['GLACIER', 'VANGUARD']));
+    test("offers NEON first, then the app's own themes and the community's, each by name", () async {
+      final themes = await repo.loadThemes();
+      expect(themes.first.id, 'neon');
+      final own = [for (final t in themes.skip(1)) if (t.isAppOwn) t.name];
+      final community = [for (final t in themes.skip(1)) if (!t.isAppOwn) t.name];
+      expect([for (final t in themes.skip(1)) t.name], [...own, ...community]);
+      expect(own, ['GLACIER', 'SYNTHWAVE', 'VOLT']);
+      expect(community, [...community]..sort());
+      expect(community, containsAll(['MINT', 'OXIDE', 'TOXIC', 'VANGUARD']));
     });
 
     test('adds a theme after the shipped ones, replaces it on a re-import and removes it', () async {

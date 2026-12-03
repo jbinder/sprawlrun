@@ -35,8 +35,8 @@ class ThemeRepository {
   /// Ids an import may not take: NEON and every shipped theme.
   final Set<String> builtInIds = {ColourTheme.neon.id};
 
-  /// NEON first, then the shipped themes, then the imported ones, each group
-  /// by name.
+  /// NEON first, then the app's own shipped themes, the community's, and the
+  /// imported ones, each group by name.
   Future<List<ColourTheme>> loadThemes() async {
     loadErrors.clear();
     importedIds.clear();
@@ -67,7 +67,12 @@ class ThemeRepository {
     }
 
     int byName(ColourTheme a, ColourTheme b) => a.name.compareTo(b.name);
-    return [ColourTheme.neon, ...shipped..sort(byName), ...imported..sort(byName)];
+    return [
+      ColourTheme.neon,
+      ...shipped.where((t) => t.isAppOwn).toList()..sort(byName),
+      ...shipped.where((t) => !t.isAppOwn).toList()..sort(byName),
+      ...imported..sort(byName),
+    ];
   }
 
   Future<List<String>> _assetThemes() async {

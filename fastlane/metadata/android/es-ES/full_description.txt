@@ -28,6 +28,7 @@ Del 10 de octubre al 2 de noviembre, la ciudad cambia de aspecto con fantasmas, 
 
 - 20 misiones, ocho temas de color y editor integrado.
 - Avisos de distancia, parciales y tiempo total.
+- Tu alias en la historia, con la pronunciación que elijas, o sin él.
 - Música dinámica y archivos propios.
 - Controles de carrera desde la notificación y opción de reanudar.
 - Recordatorios, señales ambientales y registro de actividad.
@@ -36,7 +37,9 @@ Del 10 de octubre al 2 de noviembre, la ciudad cambia de aspecto con fantasmas, 
 - Modo caminata con misiones y logros propios.
 - Conteo opcional de pasos y cadencia; estimación de distancia si falla el GPS o en caminadora.
 - 48 entradas de códice desbloqueadas durante la historia.
-- Misiones propias en JSON; exportación e importación de datos.
+- EQUIPO: importa, exporta y edita temas, canciones y misiones propias en JSON.
+- Aparta los paquetes que ya no uses sin perder su progreso.
+- Exportación e importación de todos tus datos.
 - Registro GPS, reproducción de rutas y exportación GPX para OsmAnd.
 - Copias de seguridad opcionales y formularios para enviar sugerencias.
 - Inglés y español. Los nombres de lugares y personajes conservan su idioma original.

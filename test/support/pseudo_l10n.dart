@@ -2229,6 +2229,18 @@ class PseudoL extends L {
   String get release090Fixes => pseudo(_en.release090Fixes);
 
   @override
+  String get release0100Name => pseudo(_en.release0100Name);
+
+  @override
+  String get release0100Rig => pseudo(_en.release0100Rig);
+
+  @override
+  String get release0100Callsign => pseudo(_en.release0100Callsign);
+
+  @override
+  String get release0100Themes => pseudo(_en.release0100Themes);
+
+  @override
   String get rigTitle => pseudo(_en.rigTitle);
 
   @override

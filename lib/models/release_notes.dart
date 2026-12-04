@@ -28,6 +28,11 @@ class ReleaseNotes {
 
   static final List<ReleaseNote> all = [
     ReleaseNote(
+      version: '0.10.0',
+      name: (l) => l.release0100Name,
+      items: (l) => [l.release0100Rig, l.release0100Callsign, l.release0100Themes],
+    ),
+    ReleaseNote(
       version: '0.9.0',
       name: (l) => l.release090Name,
       items: (l) => [l.release090Music, l.release090Library, l.release090Fixes],

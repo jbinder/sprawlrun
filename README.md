@@ -213,12 +213,17 @@ next October if you do not finish. One switch in Settings turns it all off.
   your week back against your own target while there is still time to save it
 - Eleven characters across the packs, each with its own synthesised voice,
   generated on the device
+- Your callsign in the story: now and then a character calls you by it, and you
+  can tell the voices how to say it — or keep it out, and you are "runner"
 - Pursuits scaled to your own pace from the last three minutes — or switched off
 - A codex of forty-eight entries that unlock only once a character has mentioned them
 - Every run keeps a story log; cleared missions open onto a debriefing of every attempt
 - Importable mission packs: pick a JSON file and it appears; import a newer version to
   update it, remove it without losing progress; a pack can bring its own colours,
   which you can switch off
+- Shelve a pack you are done with: it leaves OPS and keeps its progress and history
+- RIG, one screen for your themes, songs and mission packs: import, export, edit and
+  remove them. The shipped ones export too, as a start for your own
 
 **Running**
 - GPS tracking that keeps going with the screen off, or with the app swiped away, with
@@ -275,7 +280,8 @@ next October if you do not finish. One switch in Settings turns it all off.
 - Place and character names stay as they are, so every runner calls them the same
 
 **Your data**
-- Export and import everything as one JSON file — profile, progress, runs, traces
+- Export and import everything as one JSON file — profile, progress, runs, traces,
+  and the themes, songs and mission packs you imported
 - Import either replaces this device or merges, and merging can never relock a mission
 - Optional automatic backup after every run to a folder you choose, keeping the three newest
 - A reminder to export once your log holds runs that exist nowhere else, dismissable
@@ -393,7 +399,7 @@ Android SDK notes, learned the hard way:
 
 ```bash
 flutter analyze                # clean
-flutter test                   # 987 tests
+flutter test                   # 1010 tests
 ```
 
 GitHub Actions runs both on every push and pull request (`.github/workflows/tests.yml`),

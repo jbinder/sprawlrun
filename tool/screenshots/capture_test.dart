@@ -44,6 +44,7 @@ import 'package:sprawl_run/screens/run_screen.dart';
 import 'package:sprawl_run/screens/song_library_screen.dart';
 import 'package:sprawl_run/screens/run_summary_screen.dart';
 import 'package:sprawl_run/screens/theme_editor_screen.dart';
+import 'package:sprawl_run/screens/themes_screen.dart';
 import 'package:sprawl_run/theme/theme_draft.dart';
 import 'package:sprawl_run/services/music_player.dart';
 import 'package:sprawl_run/services/run_engine.dart';
@@ -126,6 +127,7 @@ const Map<String, int> _storeOrder = {
   'codex': 8,
   'theme-editor': 9,
   'song-library': 10,
+  'themes': 11,
 };
 
 void main() {
@@ -167,6 +169,12 @@ void _shots() {
     await tester.runAsync(() => state.updateProfile(state.profile.copyWith(music: Profile.bestMatchMusic)));
     await _pump(tester, const SongLibraryScreen(), state);
     await _shoot(tester, 'song-library');
+  });
+
+  testWidgets('themes', (tester) async {
+    final state = await seedShowcase(tester, language: _storyLanguage);
+    await _pump(tester, const ThemesScreen(), state);
+    await _shoot(tester, 'themes');
   });
 
   testWidgets('mission brief', (tester) async {

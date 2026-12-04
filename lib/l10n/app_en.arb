@@ -3635,6 +3635,22 @@
   "@release090Fixes": {
     "description": "Release notes for 0.9.0, the bug fixes in one line. Keep it short."
   },
+  "release0100Name": "Custom Rig",
+  "@release0100Name": {
+    "description": "Name of version 0.10.0, shown next to its number in Settings and in the what's new popup. RIG is the new screen for themes, songs and packs."
+  },
+  "release0100Rig": "RIG, a new screen for your themes, songs and mission packs: import, export, edit and share them. Backups now carry them too.",
+  "@release0100Rig": {
+    "description": "Release notes for 0.10.0, item 1. RIG is the screen's name, as in rigTitle. Keep it short."
+  },
+  "release0100Callsign": "The story can call you by your callsign, and you can tell the voices how to say it. Switch it off in Settings → Identity.",
+  "@release0100Callsign": {
+    "description": "Release notes for 0.10.0, item 2. Settings → Identity is where the switch is: use the words of settingsTitle and sectionIdentity. Keep it short."
+  },
+  "release0100Themes": "Four community colour themes (Vanguard, Toxic, Mint and Oxide), and shelve a pack on OPS without losing its progress.",
+  "@release0100Themes": {
+    "description": "Release notes for 0.10.0, item 3. Vanguard, Toxic, Mint and Oxide are theme names. OPS is the name of the home tab, not translated. Keep it short."
+  },
   "rigTitle": "RIG",
   "@rigTitle": {
     "description": "Title of the screen that gathers everything a runner can make their own: colour themes, sound and music, mission packs. Cyberpunk slang for one's kit. Keep it short."

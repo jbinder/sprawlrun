@@ -230,7 +230,7 @@ Future<void> pumpShowcase(
         child: MaterialApp(
           localizationsDelegates: delegates,
           debugShowCheckedModeBanner: false,
-          theme: buildCyberTheme(),
+          theme: _withFallbackFont(buildCyberTheme()),
           scrollBehavior: const CyberScrollBehavior(),
           // Animations off, so anything that draws itself in — the route
           // trace, for one — is captured finished rather than mid-flight.
@@ -262,4 +262,27 @@ Future<void> loadFonts() async {
     }
     await loader.load();
   }
+  await _loadFallbackFont();
+}
+
+/// A phone draws a glyph the app's fonts lack (→ among them) from its system
+/// font; the harness has none and draws □. So the machine's DejaVu Sans is
+/// registered as [_fallbackFamily], which [_withFallbackFont] puts behind
+/// every text style. Not in the repo, so a machine without it keeps the boxes,
+/// with a warning.
+const String _fallbackFamily = 'ScreenshotFallback';
+
+ThemeData _withFallbackFont(ThemeData theme) => theme.copyWith(
+  textTheme: theme.textTheme.apply(fontFamilyFallback: const [_fallbackFamily]),
+  primaryTextTheme: theme.primaryTextTheme.apply(fontFamilyFallback: const [_fallbackFamily]),
+);
+
+Future<void> _loadFallbackFont() async {
+  final file = File('/usr/share/fonts/TTF/DejaVuSans.ttf');
+  if (!file.existsSync()) {
+    stderr.writeln('No ${file.path}: glyphs missing from the app fonts render as boxes.');
+    return;
+  }
+  final bytes = file.readAsBytesSync();
+  await (FontLoader(_fallbackFamily)..addFont(Future.value(ByteData.sublistView(bytes)))).load();
 }

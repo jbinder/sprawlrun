@@ -11,7 +11,7 @@ This file is only for things that will otherwise waste your time.
 
 ```bash
 fvm flutter analyze                                 # must stay clean
-fvm flutter test                                    # 1008 tests
+fvm flutter test                                    # 1010 tests
 fvm flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk   # never `flutter install`
 fvm dart run tool/gen_sfx.dart                      # assets/sfx/*.wav
@@ -78,6 +78,9 @@ These four cost an hour between them. All are harness behaviour, not app bugs:
   scrolling.
 - **The harness substitutes a placeholder font**, so icons render as `□`. The
   screenshot tool registers every family from `FontManifest.json` to fix this.
+  None of those has `→` or `–`, which a phone takes from its system font, so the
+  tool also puts the machine's DejaVu Sans behind every style as a fallback;
+  registering it under a family name the engine might look in does nothing.
 
 `tool/screenshots/capture_test.dart` is a tool, not a test. It lives outside
 `test/` so `flutter test` does not run it and write files as a side effect. Keep

@@ -1,0 +1,5 @@
+RIG, a new screen for your themes, songs and mission packs: import, export, edit and share them, shipped ones too. Backups now carry them.
+
+The story can call you by your callsign, and you can tell the voices how to say it; switch it off in Settings → Identity.
+
+Four colour themes from the community, and shelve a pack on OPS without losing its progress.

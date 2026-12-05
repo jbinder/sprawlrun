@@ -1,0 +1,33 @@
+name: Song
+description: Written a song for the app's synths? Send it in.
+title: "Song: "
+labels: [song]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A song that fits can ship with the app for every runner to run to. The song file is all it takes: in the app, open RIG → Songs and export yours with the share button. [The song format](https://github.com/jbinder/sprawlrun/blob/main/docs/SONGS.md) says what a song holds; importing the file in the app checks it. If you know git, a pull request that adds it to `assets/songs/` works just as well. To suggest someone else's track to run to, use [the music form](https://github.com/jbinder/sprawlrun/issues/new?template=music_suggestion.yml) instead.
+  - type: textarea
+    id: song
+    attributes:
+      label: The song
+      description: Drag the exported .json file into this box.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name the app shows as its author. Your GitHub name if you leave this empty.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Its mood, what kind of run it suits, how its levels are meant to sound.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Permission
+      options:
+        - label: I wrote this song, it copies no one else's music, and it may ship with the app under its MIT licence.
+          required: true

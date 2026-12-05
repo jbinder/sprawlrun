@@ -6,6 +6,7 @@ import '../services/project_links.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
+import 'open_link.dart';
 import 'panels.dart';
 import '../l10n/l10n.dart';
 
@@ -16,13 +17,7 @@ class ContributeControls extends StatelessWidget {
 
   final Future<bool> Function(Uri url) open;
 
-  Future<void> _go(BuildContext context, Uri url) async {
-    final messenger = ScaffoldMessenger.of(context);
-    if (await open(url)) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.contributeNoBrowser('$url'), style: CyType.body(size: 14, color: Cy.red))),
-    );
-  }
+  Future<void> _go(BuildContext context, Uri url) => openLinkOrSay(context, url, open: open);
 
   Future<void> _bug(BuildContext context) async {
     final english = context.read<AppState>().locale.languageCode == 'en';
@@ -70,6 +65,22 @@ class ContributeControls extends StatelessWidget {
           style: CyberButtonStyle.ghost,
           dense: true,
           onPressed: () => _go(context, ProjectLinks.submitTheme),
+        ),
+        const SizedBox(height: 8),
+        CyberButton(
+          label: l.contributePack,
+          icon: Icons.menu_book_outlined,
+          style: CyberButtonStyle.ghost,
+          dense: true,
+          onPressed: () => _go(context, ProjectLinks.submitPack),
+        ),
+        const SizedBox(height: 8),
+        CyberButton(
+          label: l.contributeSong,
+          icon: Icons.queue_music,
+          style: CyberButtonStyle.ghost,
+          dense: true,
+          onPressed: () => _go(context, ProjectLinks.submitSong),
         ),
         const SizedBox(height: 8),
         CyberButton(

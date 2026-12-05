@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../data/mission_repository.dart';
 import '../l10n/l10n.dart';
 import '../models/mission.dart';
+import '../services/project_links.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
@@ -68,6 +69,8 @@ class _PacksScreenState extends State<PacksScreen> {
       ],
       errors: repo.loadErrors,
       note: l.packExplainer,
+      submit: ProjectLinks.submitPack,
+      submitLabel: l.contributePack,
       actions: [
         CyberButton(
           label: _busy ? l.working : l.packImport,

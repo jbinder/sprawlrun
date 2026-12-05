@@ -12,6 +12,11 @@ list, and every value has a range, so a song can't run anything or be louder tha
 the master limiter allows. `Song.parse` in `lib/audio/song.dart` is the authority
 on all of this, and `test/song_test.dart` checks every shipped file.
 
+To hear one on a run, import it with **RIG → Songs → Import song**; exporting a
+shipped song there gives you a file to start from. To ship yours with the app,
+send it in with [the form](https://github.com/jbinder/sprawlrun/issues/new?template=song_submission.yml),
+or add the file to `assets/songs/` in a pull request.
+
 To hear a song without building the app:
 
 ```bash

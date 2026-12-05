@@ -20,6 +20,12 @@ class ProjectLinks {
   /// The form for sending in a colour theme to ship with the app.
   static final Uri submitTheme = Uri.https('github.com', '$_repo/issues/new', {'template': 'theme_submission.yml'});
 
+  /// The form for sending in a mission pack to ship with the app.
+  static final Uri submitPack = Uri.https('github.com', '$_repo/issues/new', {'template': 'pack_submission.yml'});
+
+  /// The form for sending in a song for the app's synths to ship with it.
+  static final Uri submitSong = Uri.https('github.com', '$_repo/issues/new', {'template': 'song_submission.yml'});
+
   /// Where to get music for a folder. The browser goes there; the app does not.
   static final Uri findMusic = Uri.https('github.com', '$_repo/blob/main/docs/FIND_MUSIC.md');
 

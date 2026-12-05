@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../data/theme_repository.dart';
 import '../l10n/l10n.dart';
+import '../services/project_links.dart';
 import '../state/app_state.dart';
 import '../theme/colour_theme.dart';
 import '../theme/cyber_palette.dart';
@@ -56,6 +57,8 @@ class _ThemesScreenState extends State<ThemesScreen> {
             ),
       ],
       errors: repo.loadErrors,
+      submit: ProjectLinks.submitTheme,
+      submitLabel: l.contributeTheme,
       actions: [
         CyberButton(
           label: l.themeMakeOwn,

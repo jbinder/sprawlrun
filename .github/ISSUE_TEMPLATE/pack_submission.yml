@@ -1,0 +1,33 @@
+name: Mission pack
+description: Written a mission pack you'd like everyone to run? Send it in.
+title: "Pack: "
+labels: [pack]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A pack that fits can ship with the app for every runner to play, and be translated on Weblate like the shipped campaigns. The pack file is all it takes: in the app, open RIG → Mission packs and export yours with the share button. [The pack format](https://github.com/jbinder/sprawlrun/blob/main/docs/MISSION_PACKS.md) says what a pack holds; importing the file in the app checks it. If you know git, a pull request works just as well; [the format](https://github.com/jbinder/sprawlrun/blob/main/docs/MISSION_PACKS.md#where-packs-are-loaded-from) says where a shipped pack is listed.
+  - type: textarea
+    id: pack
+    attributes:
+      label: The pack
+      description: Drag the exported .json file into this box. A pack is usually too long to paste.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name the app shows as its author. Your GitHub name if you leave this empty.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: What it is about, how long its missions run, a colour theme it belongs to.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Permission
+      options:
+        - label: I wrote this pack, and it may ship with the app under its MIT licence.
+          required: true

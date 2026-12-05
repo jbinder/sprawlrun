@@ -64,6 +64,25 @@ void main() {
       expect(File('docs/THEMES.md').readAsStringSync(), contains('\n## What every theme must pass\n'), reason: 'the form links to it');
     });
 
+    test('the pack and song forms ask for the file and the permission, and the docs lead to them', () {
+      for (final (link, file, docs) in [
+        (ProjectLinks.submitPack, 'pack', ['docs/MISSION_PACKS.md', 'CONTRIBUTING.md', 'README.md']),
+        (ProjectLinks.submitSong, 'song', ['docs/SONGS.md', 'CONTRIBUTING.md', 'README.md']),
+      ]) {
+        final template = link.queryParameters['template']!;
+        final source = form(template);
+        for (final field in [file, 'author', 'more', 'licence']) {
+          expect(source, contains('id: $field'), reason: '$template: $field');
+        }
+        expect('required: true'.allMatches(source).length, 2, reason: '$template: the file and the permission');
+        expect(source, contains('MIT'), reason: template);
+        expect(source, contains('pull request'), reason: '$template: the other way in');
+        for (final page in docs) {
+          expect(File(page).readAsStringSync(), contains('template=$template'), reason: page);
+        }
+      }
+    });
+
     test('every entry on the music page is complete', () {
       final page = File('docs/FIND_MUSIC.md').readAsStringSync();
       expect(page.indexOf('## Music runners suggest'), lessThan(page.indexOf('## Where to look')), reason: 'the people first');
@@ -128,9 +147,17 @@ void main() {
       await pump(tester, browser: true);
       await tester.tap(find.text(l10n.contributeIdea.toUpperCase()));
       await tester.tap(find.text(l10n.contributeTheme.toUpperCase()));
+      await tester.tap(find.text(l10n.contributePack.toUpperCase()));
+      await tester.tap(find.text(l10n.contributeSong.toUpperCase()));
       await tester.tap(find.text(l10n.contributeHow.toUpperCase()));
       await tester.pump();
-      expect(opened, [ProjectLinks.idea, ProjectLinks.submitTheme, ProjectLinks.contributing]);
+      expect(opened, [
+        ProjectLinks.idea,
+        ProjectLinks.submitTheme,
+        ProjectLinks.submitPack,
+        ProjectLinks.submitSong,
+        ProjectLinks.contributing,
+      ]);
     });
 
     testWidgets('says so when nothing can open it, with the address to copy', (tester) async {

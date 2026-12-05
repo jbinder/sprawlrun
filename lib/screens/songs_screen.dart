@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../audio/song.dart';
 import '../l10n/l10n.dart';
+import '../services/project_links.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../util/picked_text.dart';
@@ -48,6 +49,8 @@ class _SongsScreenState extends State<SongsScreen> {
             ),
       ],
       note: l.songExplainer,
+      submit: ProjectLinks.submitSong,
+      submitLabel: l.contributeSong,
       actions: [
         CyberButton(
           label: _busy ? l.working : l.songImport,

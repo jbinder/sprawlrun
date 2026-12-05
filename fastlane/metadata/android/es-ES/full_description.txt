@@ -24,6 +24,10 @@ Elige cuándo recibir mensajes del contacto sobre la próxima operación. Activa
 
 Del 10 de octubre al 2 de noviembre, la ciudad cambia de aspecto con fantasmas, cementerio, campanas y susurros. **Samhain Protocol** es una operación de cuatro carreras sobre un mensajero muerto cuya última entrega sigue pendiente. Puedes desactivarla en Configuración.
 
+**HAZLA TUYA**
+
+Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de temas. Escribe tu propio paquete de misiones, en cualquier idioma. Deja que la historia te llame por tu alias. EQUIPO reúne tus temas, canciones y paquetes de misiones en una pantalla para importarlos, exportarlos, editarlos y compartirlos, también los incluidos, como punto de partida para los tuyos. ¿Hiciste algo que otros corredores deberían tener? Envíalo desde EQUIPO y podrá incluirse en la app.
+
 **FUNCIONES**
 
 - 20 misiones, ocho temas de color y editor integrado.
@@ -41,7 +45,7 @@ Del 10 de octubre al 2 de noviembre, la ciudad cambia de aspecto con fantasmas, 
 - Aparta los paquetes que ya no uses sin perder su progreso.
 - Exportación e importación de todos tus datos.
 - Registro GPS, reproducción de rutas y exportación GPX para OsmAnd.
-- Copias de seguridad opcionales y formularios para enviar sugerencias.
+- Copias de seguridad opcionales y formularios para enviar sugerencias, temas, canciones y paquetes de misiones.
 - Inglés y español. Los nombres de lugares y personajes conservan su idioma original.
 - Sin permiso de almacenamiento: se usa el menú para compartir y el selector de documentos.
 
@@ -53,6 +57,6 @@ Android podría copiar los datos a Google si activaste las copias de seguridad d
 
 **VOCES**
 
-Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. RHVoice o eSpeak NG habilitan las voces. Los recordatorios y señales ambientales nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
+Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. RHVoice, eSpeak NG u Offline Translator habilitan las voces. Los recordatorios y señales ambientales nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
 
 Software libre con licencia MIT. La música, los efectos y el arte se generan con código del repositorio.

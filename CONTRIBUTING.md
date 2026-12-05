@@ -1,7 +1,8 @@
 # Contributing to SPRAWL//RUN
 
-Thanks for wanting to help. There are four ways in, and none of them needs
-Flutter installed.
+Thanks for wanting to help. There are several ways in, and only code needs
+Flutter installed. Whatever you send in, a form or a pull request both work:
+use whichever suits you.
 
 ## Translate the interface
 
@@ -18,12 +19,24 @@ too, one component per campaign.
 
 ## Write missions
 
-A mission pack is one JSON file. Import it in the app with **Settings → Mission
-packs → Import pack** and play it, with no build needed.
+A mission pack is one JSON file. Import it in the app with **RIG → Mission
+packs → Import pack** and play it, with no build needed. To ship it with the
+app, send it in with [the form](https://github.com/jbinder/sprawlrun/issues/new?template=pack_submission.yml),
+or add it in a pull request.
 **[docs/MISSION_PACKS.md](docs/MISSION_PACKS.md)** describes the format, and
 `assets/missions/sprawl_prime.json` is a worked example. A pack can bring its
 own colours too, worn while it is selected: name a theme or carry one whole in
 its `theme` field.
+
+## Write a song
+
+The app's songs are JSON files of notes, played live by its own synths, with
+no recordings. **[docs/SONGS.md](docs/SONGS.md)** describes the format;
+export a shipped song from **RIG → Songs** to start from, and import yours
+there to hear it on a run. To ship it with the app, send it in with
+[the form](https://github.com/jbinder/sprawlrun/issues/new?template=song_submission.yml),
+or add the file to `assets/songs/` in a pull request. It has to be your own
+music, not a copy of someone else's.
 
 ## Make a colour theme
 

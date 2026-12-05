@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../l10n/l10n.dart';
-import '../services/project_links.dart';
+import 'open_link.dart';
 import 'panels.dart';
 
 import '../theme/cyber_palette.dart';
@@ -94,17 +93,9 @@ class LinkRow extends StatelessWidget {
   final String label;
   final Uri url;
 
-  Future<void> _open(BuildContext context) async {
-    final messenger = ScaffoldMessenger.of(context);
-    if (await openInBrowser(url)) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.contributeNoBrowser('$url'), style: CyType.body(size: 14, color: Cy.red))),
-    );
-  }
-
   @override
   Widget build(BuildContext context) => InkWell(
-    onTap: () => _open(context),
+    onTap: () => openLinkOrSay(context, url),
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(

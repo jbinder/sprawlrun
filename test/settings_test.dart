@@ -16,9 +16,12 @@ import 'package:sprawl_run/screens/themes_screen.dart';
 import 'package:sprawl_run/screens/settings_screen.dart';
 import 'package:sprawl_run/screens/missions_screen.dart';
 import 'package:sprawl_run/screens/packs_screen.dart';
+import 'package:sprawl_run/screens/songs_screen.dart';
+import 'package:sprawl_run/services/project_links.dart';
 import 'package:sprawl_run/state/app_state.dart';
 import 'package:sprawl_run/theme/cyber_theme.dart';
 import 'package:sprawl_run/util/clock.dart';
+import 'package:sprawl_run/widgets/library_list.dart';
 import 'package:sprawl_run/widgets/setting_rows.dart';
 
 import 'support/fakes.dart';
@@ -136,6 +139,20 @@ void main() {
     expect(find.text('EXPORT BACKUP'), findsOneWidget);
     expect(find.text('IMPORT BACKUP'), findsOneWidget);
     expect(find.text('RESET ALL PROGRESS'), findsOneWidget);
+  });
+
+  testWidgets('each RIG screen leads to the form that sends one of its kind in', (tester) async {
+    for (final (screen, form, label) in [
+      (const ThemesScreen() as Widget, ProjectLinks.submitTheme, l10n.contributeTheme),
+      (const SongsScreen(), ProjectLinks.submitSong, l10n.contributeSong),
+      (const PacksScreen(), ProjectLinks.submitPack, l10n.contributePack),
+    ]) {
+      await pumpSettings(tester, home: screen);
+      final library = tester.widget<LibraryScreen>(find.byType(LibraryScreen));
+      expect(library.submit, form, reason: '$screen');
+      expect(library.submitLabel, label, reason: '$screen');
+      expect(find.text(label.toUpperCase()), findsOneWidget, reason: '$screen');
+    }
   });
 
   testWidgets('packs are imported, marked as such, and removable — the shipped ones are not', (tester) async {

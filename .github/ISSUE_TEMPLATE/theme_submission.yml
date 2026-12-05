@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Themes that fit can ship with the app, credited to you. The theme file is all it takes: in the app, open RIG → Themes and export yours with the share button. [What every theme must pass](https://github.com/jbinder/sprawlrun/blob/main/docs/THEMES.md#what-every-theme-must-pass) says what is checked; importing the file in the app checks most of it.
+        A theme that fits can ship with the app for every runner to wear. The theme file is all it takes: in the app, open RIG → Themes and export yours with the share button. [What every theme must pass](https://github.com/jbinder/sprawlrun/blob/main/docs/THEMES.md#what-every-theme-must-pass) says what is checked; importing the file in the app checks most of it. If you know git, a pull request that adds it to `assets/themes/` works just as well.
   - type: textarea
     id: theme
     attributes:
@@ -18,8 +18,8 @@ body:
   - type: input
     id: author
     attributes:
-      label: Credit
-      description: The name to show as the author in the app. Your GitHub name if you leave this empty.
+      label: Author
+      description: The name the app shows as its author. Your GitHub name if you leave this empty.
   - type: input
     id: names
     attributes:

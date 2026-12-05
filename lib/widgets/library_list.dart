@@ -7,13 +7,14 @@ import 'package:share_plus/share_plus.dart';
 import '../l10n/l10n.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
+import 'open_link.dart';
 import 'panels.dart';
 import 'sub_screen.dart';
 
 /// A RIG screen: one kind of importable data, as a list.
 ///
 /// Every kind is laid out the same way — where it is chosen, the items, what
-/// failed to load, how to add more — so a runner who has learnt one knows them
+/// failed to load, how to add more, how to send one in to ship with the app — so a runner who has learnt one knows them
 /// all, and the next kind gets this screen for free. Nothing here changes what
 /// the app does: choosing is a setting, and settings live in Settings, which
 /// an import's snackbar opens through [openAction].
@@ -26,6 +27,8 @@ class LibraryScreen extends StatelessWidget {
     this.errors = const [],
     this.note,
     required this.actions,
+    required this.submit,
+    required this.submitLabel,
   });
 
   final String title;
@@ -36,6 +39,10 @@ class LibraryScreen extends StatelessWidget {
   final List<String> errors;
   final String? note;
   final List<Widget> actions;
+
+  /// The form for sending one in to ship with the app, in the browser.
+  final Uri submit;
+  final String submitLabel;
 
   @override
   Widget build(BuildContext context) => SubScreen(
@@ -63,6 +70,14 @@ class LibraryScreen extends StatelessWidget {
         Text(note!, style: CyType.body(size: 13, color: Cy.ghost, height: 1.4)),
       ],
       for (final action in actions) ...[const SizedBox(height: 10), action],
+      const SizedBox(height: 10),
+      CyberButton(
+        label: submitLabel,
+        icon: Icons.open_in_new,
+        style: CyberButtonStyle.ghost,
+        dense: true,
+        onPressed: () => openLinkOrSay(context, submit),
+      ),
     ],
   );
 }

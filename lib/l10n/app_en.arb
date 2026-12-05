@@ -300,7 +300,7 @@
   "packExplainer": "Add a pack by importing its .json file. Importing a newer version of a pack you already have replaces it, and your progress through it is kept. See docs/MISSION_PACKS.md for the format.",
   "packImport": "Import pack",
   "@packImport": {
-    "description": "Settings → Mission packs: button that imports a pack file."
+    "description": "RIG → Mission packs: button that imports a pack file."
   },
   "packFileType": "Mission pack",
   "@packFileType": {
@@ -1069,7 +1069,7 @@
   "@allPacks": {
     "description": "Link to the list of all mission packs (campaigns)."
   },
-  "noPacksBundledFailed": "The bundled campaign failed to load. Check Settings → Mission packs.",
+  "noPacksBundledFailed": "The bundled campaign failed to load. Check RIG → Mission packs.",
   "freeRunButton": "Free run — no mission",
   "@freeRunButton": {
     "description": "Button starting a run without a story."
@@ -2061,7 +2061,15 @@
   },
   "contributeTheme": "Submit a theme",
   "@contributeTheme": {
-    "description": "Button in Settings, Contribute: opens a form in the browser to send in a colour theme the runner made, to ship with the app."
+    "description": "Button in Settings, Contribute, and on RIG, Themes: opens a form in the browser to send in a colour theme the runner made, to ship with the app."
+  },
+  "contributePack": "Submit a mission pack",
+  "@contributePack": {
+    "description": "Button in Settings, Contribute, and on RIG, Mission packs: opens a form in the browser to send in a mission pack the runner wrote, to ship with the app."
+  },
+  "contributeSong": "Submit a song",
+  "@contributeSong": {
+    "description": "Button in Settings, Contribute, and on RIG, Songs: opens a form in the browser to send in a song the runner wrote for the app's synthesisers, to ship with the app. Not for suggesting someone else's music (contributeMusic)."
   },
   "musicFindMusic": "Where to find music",
   "@musicFindMusic": {

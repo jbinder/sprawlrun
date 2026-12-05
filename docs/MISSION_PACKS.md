@@ -10,7 +10,7 @@ you add later, so it doubles as a worked example.
 1. **Bundled**: every path listed in `MissionRepository.bundledPacks`
    (`lib/data/mission_repository.dart`) and declared under `assets:` in
    `pubspec.yaml`.
-2. **Imported**: **Settings → Mission packs → Import pack** opens the system
+2. **Imported**: **RIG → Mission packs → Import pack** opens the system
    file picker. No rebuild, no app update, no storage permission.
 
 An imported pack is stored under its own `id`, so importing a revised version
@@ -371,3 +371,12 @@ The packs that ship with the app keep their translations in separate files,
 `test/campaign_test.dart` checks the shipped campaign for ordering, dangling
 codex references, missing sound effects, over-long lines, malformed chases and
 more. Point it at your own file to get the same checks.
+
+## Sharing a pack
+
+Export a pack from **RIG → Mission packs** with the share button beside it,
+and anyone can import the file. To ship it with the app, for every runner,
+send it in with [the form](https://github.com/jbinder/sprawlrun/issues/new?template=pack_submission.yml),
+or open a pull request that adds the file to `assets/missions/`, lists it in
+`MissionRepository.bundledPacks` and declares it in `pubspec.yaml`. Once it
+ships, its text can be translated on Weblate like the other packs.

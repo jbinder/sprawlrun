@@ -5,6 +5,7 @@ import '../models/release_notes.dart';
 import '../services/project_links.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
+import 'open_link.dart';
 import 'panels.dart';
 
 /// Shows what [notes] brought, newest first: after an update, every version
@@ -30,14 +31,7 @@ class ReleaseNotesDialog extends StatelessWidget {
   Uri get _fullNotes =>
       notes.length == 1 ? ProjectLinks.release(notes.single.version) : ProjectLinks.releases;
 
-  Future<void> _openFull(BuildContext context) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final url = _fullNotes;
-    if (await open(url)) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.contributeNoBrowser('$url'), style: CyType.body(size: 14, color: Cy.red))),
-    );
-  }
+  Future<void> _openFull(BuildContext context) => openLinkOrSay(context, _fullNotes, open: open);
 
   @override
   Widget build(BuildContext context) {

@@ -1257,6 +1257,12 @@ class PseudoL extends L {
   String get contributeTheme => pseudo(_en.contributeTheme);
 
   @override
+  String get contributePack => pseudo(_en.contributePack);
+
+  @override
+  String get contributeSong => pseudo(_en.contributeSong);
+
+  @override
   String get musicFindMusic => pseudo(_en.musicFindMusic);
 
   @override

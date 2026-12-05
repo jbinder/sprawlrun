@@ -118,6 +118,30 @@ still counts, and your handler will have something to say about it.
 </tr>
 </table>
 
+## Make it yours
+
+<table>
+<tr>
+<td width="42%"><img src="docs/screenshots/themes.png" alt="Colour themes on RIG"></td>
+<td width="58%">
+
+Pick from eight colour themes, four of them made by other runners, or build
+your own in the theme editor, with a live check that the text stays readable.
+Write a mission pack of your own, in any language: one JSON file, in
+[a documented format](docs/MISSION_PACKS.md), and it plays like the shipped
+ones. Let the story call you by your callsign, and tell the voices how to say it.
+
+**RIG** keeps it all on one screen: themes, songs and mission packs, each to
+import, export, edit or remove. The shipped ones export too, as a start for
+your own, and a backup carries everything you imported.
+
+Made one other runners should have? Each RIG screen leads to a form that sends
+it in to ship with the app, or [open a pull request](#contributing).
+
+</td>
+</tr>
+</table>
+
 ## The numbers, when you want them
 
 <table>
@@ -292,6 +316,8 @@ next October if you do not finish. One switch in Settings turns it all off.
 - Any single route exports as a GPX 1.1 track for OsmAnd, Strava or Komoot
 - Report a bug or suggest an idea from Settings: the form opens in your browser
   with the app version already filled in
+- Send in a theme, song or mission pack you made, from its RIG screen or Settings,
+  to ship with the app
 - No accounts, no ads, no analytics, no network permission, no Play Services
 
 ---
@@ -308,8 +334,9 @@ next October if you do not finish. One switch in Settings turns it all off.
 
 # Contributing
 
-Translations, mission packs, colour themes, music to run to, bug reports and code
-are all welcome, and only code needs Flutter installed. **[CONTRIBUTING.md](CONTRIBUTING.md)** says how.
+Translations, mission packs, songs, colour themes, music to run to, bug reports and code
+are all welcome, and only code needs Flutter installed. Send things in with the forms
+the app and CONTRIBUTING link to, or as a pull request, whichever suits you. **[CONTRIBUTING.md](CONTRIBUTING.md)** says how.
 Translators go straight to **[docs/TRANSLATING.md](docs/TRANSLATING.md)**. Got a track
 that keeps you running? **[Suggest it](https://github.com/jbinder/sprawlrun/issues/new?template=music_suggestion.yml)**.
 [See what others run to](docs/FIND_MUSIC.md).
@@ -328,10 +355,12 @@ libre project for free.
 
 ## Adding missions
 
-A mission pack is one JSON file. Import it with **Settings → Mission packs →
+A mission pack is one JSON file. Import it with **RIG → Mission packs →
 Import pack** — no rebuild, no app update, no storage permission. See **[docs/MISSION_PACKS.md](docs/MISSION_PACKS.md)** for
 the format, and `assets/missions/sprawl_prime.json` or `null_tide.json` for a
-worked example.
+worked example. To ship one with the app,
+[submit it with the form](https://github.com/jbinder/sprawlrun/issues/new?template=pack_submission.yml)
+or in a pull request.
 
 Every pack is its own campaign with its own chain of missions. The ops screen
 shows one at a time; **All packs** lists them all, grouped into active and done,
@@ -346,7 +375,9 @@ for [the list runners build together](docs/FIND_MUSIC.md), and vote on the ones 
 
 The app's own songs are JSON files of notes in `assets/songs/`, in the format in
 **[docs/SONGS.md](docs/SONGS.md)**, played by synths written in Dart. Adding a file adds
-a song.
+a song. Import one with **RIG → Songs → Import song** to hear it on a run, and to ship it
+with the app, [submit it with the form](https://github.com/jbinder/sprawlrun/issues/new?template=song_submission.yml)
+or in a pull request.
 
 ## Adding colour themes
 
@@ -403,7 +434,7 @@ Android SDK notes, learned the hard way:
 
 ```bash
 flutter analyze                # clean
-flutter test                   # 1010 tests
+flutter test                   # 1012 tests
 ```
 
 GitHub Actions runs both on every push and pull request (`.github/workflows/tests.yml`),

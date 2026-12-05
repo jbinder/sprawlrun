@@ -3647,7 +3647,7 @@
   "@release0100Name": {
     "description": "Name of version 0.10.0, shown next to its number in Settings and in the what's new popup. RIG is the new screen for themes, songs and packs."
   },
-  "release0100Rig": "RIG, a new screen for your themes, songs and mission packs: import, export, edit and share them. Backups now carry them too.",
+  "release0100Rig": "RIG, a new screen for your themes, songs and mission packs: import, export, edit and share them. Backups now carry them too. Made one worth sharing? Send it in from RIG.",
   "@release0100Rig": {
     "description": "Release notes for 0.10.0, item 1. RIG is the screen's name, as in rigTitle. Keep it short."
   },

@@ -266,6 +266,10 @@ next October if you do not finish. One switch in Settings turns it all off.
 - Adjustable speech rate and effects volume; story voice can be silenced
 - Every character can share one voice, told apart by pitch, for better performance;
   the default on Android Go phones
+- The voices come from whichever speech engine the phone is set to. Without Google's,
+  [Offline Translator](https://f-droid.org/packages/dev.davidv.translator/) on F-Droid
+  is a free one with offline voices for many languages; a runner found it lighter and
+  quicker to start than Google's
 
 **Language**
 - English and Spanish, following the phone's language or picked in Settings; the

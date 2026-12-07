@@ -362,6 +362,19 @@ void _checks(String path) {
     expect(Season.values.map((s) => s.id), contains(pack.season));
   });
 
+  test('a mission that opens on a day is in a seasonal pack, on a day of its window, and not the first', () {
+    for (final (i, m) in pack.missions.indexed) {
+      final date = m.opensOn;
+      if (date == null) continue;
+      final season = Season.byId(pack.season);
+      expect(season, isNotNull, reason: '${m.id}: only a seasonal pack has a calendar to open on');
+      expect(i, greaterThan(0), reason: '${m.id}: the first mission waiting would leave the pack with nothing to run');
+      // Any year will do: the window is the same every year.
+      expect(season!.contains(DateTime(2030, date.month, date.day)), isTrue, reason: '${m.id} opens outside its season');
+      expect(DateTime(2030, date.month, date.day).month, date.month, reason: '${m.id}: no such day');
+    }
+  });
+
   test('a pack\'s colours are a theme every phone has, or one that passes on its own', () {
     // A shipped pack can count only on the themes that ship with it: an
     // imported one may be on this phone and not the next.

@@ -84,7 +84,7 @@ Don't want that? Switch pursuits off. The story still plays.
 
 ## Music that runs with you
 
-Six songs of ten minutes each, from a melancholic walk in the rain to a wall of
+Seven songs of ten minutes each, from a melancholic walk in the rain to a wall of
 distorted power chords. There are no recordings: **your phone plays them live**, from
 small files of notes, so the download barely grew.
 
@@ -158,7 +158,7 @@ ACSM metabolic equations and your body mass — no invented multipliers.</td>
 <td>The long view: distance per month since day one, and every month as a dot
 calendar lit by how far you ran. Tap a month or a day to see the runs behind
 it.</td>
-<td><b>73 achievements</b> across eight categories and four tiers. Progress is
+<td><b>78 achievements</b> across eight categories and four tiers. Progress is
 recomputed from your run log every time, so it can never drift out of step with
 what you actually did.</td>
 </tr>
@@ -199,7 +199,7 @@ that nobody admits exists.
 Entries unlock only once a character has actually mentioned them to you — the
 codex is a record of what you have been told, not a wiki you can read ahead in.
 
-Forty-eight entries across the three packs.
+Sixty entries across the four packs.
 
 </td>
 <td width="42%"><img src="docs/screenshots/codex.png" alt="Codex"></td>
@@ -216,12 +216,25 @@ courier three years dead whose last delivery is still on the board. Its
 handlers cut in on whichever campaign you are playing, and progress keeps until
 next October if you do not finish. One switch in Settings turns it all off.
 
+## Every December, the undelivered come out
+
+From 1 December to Twelfth Night the city is snowed in: gold and holly on
+midnight blue, fairy lights strung between the towers, frost on the lettering,
+an Advent calendar of 24 candles that light one a day, a corporate star
+stuttering on the tallest tower, and a delivery drone in a Christmas hat
+peeking in at the edge of the screen. **RAUHNACHT** opens for the season: six deliveries out of
+the Dead Letter Office before the year-end burn, one story across all six,
+about the night the lowlands went dark twenty-two years ago and the letters
+nobody was meant to read. The last chapter opens on Christmas Day. It brings
+its own song, *Dead Letters*, which stays in the library all year.
+
 ## Everything it does
 
 **Story**
 - Twenty missions across two campaigns, paced to the target you pick
 - Seasonal events: from 10 October to 2 November the app takes on a Halloween
-  look and sound, with a four-mission operation of its own — switchable off
+  look and sound, with a four-mission operation of its own, and from 1 December
+  to 6 January a Christmas one, with six missions and a song — switchable off
 - Eight colour themes to pick from in Settings — neon, glacier, synthwave and
   volt, and from the community mint, oxide, toxic and vanguard — or make your own
   in the app's theme editor, with a colour picker and a live readability check, or
@@ -235,12 +248,12 @@ next October if you do not finish. One switch in Settings turns it all off.
   and a dot on its icon says a signal came in since you last looked
 - A weekly debrief on Sunday evening — on by default, switchable off — reading
   your week back against your own target while there is still time to save it
-- Eleven characters across the packs, each with its own synthesised voice,
+- Fourteen characters across the packs, each with its own synthesised voice,
   generated on the device
 - Your callsign in the story: now and then a character calls you by it, and you
   can tell the voices how to say it — or keep it out, and you are "runner"
 - Pursuits scaled to your own pace from the last three minutes — or switched off
-- A codex of forty-eight entries that unlock only once a character has mentioned them
+- A codex of sixty entries that unlock only once a character has mentioned them
 - Every run keeps a story log; cleared missions open onto a debriefing of every attempt
 - Importable mission packs: pick a JSON file and it appears; import a newer version to
   update it, remove it without losing progress; a pack can bring its own colours,
@@ -278,13 +291,13 @@ next October if you do not finish. One switch in Settings turns it all off.
 **Progress**
 - This week and this month at a glance, steppable back to your first run
 - A long-term history: distance per month, and every month as a dot calendar
-- 73 achievements across eight categories and four tiers — walks earn their own
+- 78 achievements across eight categories and four tiers — walks earn their own
 - A weekly streak you define yourself — minutes, kilometres or missions
 - Full run log, grouped by month, with every run's detail and trace
 
 **Audio**
 - Your music ducks for a transmission and is forced back if the player sulks
-- Six optional ten-minute songs, played live by the phone during a run with no audio files, written as data ([docs/SONGS.md](docs/SONGS.md)); choose one, shuffle them, let the app match the song to the run, or play your own files from a folder ([where to find music](docs/FIND_MUSIC.md)); it thins out and slows when you ease off, and lifts when you push, get chased or reach your goal
+- Seven optional ten-minute songs, played live by the phone during a run with no audio files, written as data ([docs/SONGS.md](docs/SONGS.md)); choose one, shuffle them, let the app match the song to the run, or play your own files from a folder ([where to find music](docs/FIND_MUSIC.md)); it thins out and slows when you ease off, and lifts when you push, get chased or reach your goal
 - A song library with a switch per song, and the song, its progress and the level being heard on the run screen
 - Optional ambient synth bed for when you bring no music of your own
 - Adjustable speech rate and effects volume; story voice can be silenced
@@ -434,7 +447,7 @@ Android SDK notes, learned the hard way:
 
 ```bash
 flutter analyze                # clean
-flutter test                   # 1012 tests
+flutter test                   # 1063 tests
 ```
 
 GitHub Actions runs both on every push and pull request (`.github/workflows/tests.yml`),

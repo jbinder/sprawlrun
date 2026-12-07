@@ -51,13 +51,15 @@ language, so the intel notice and split readouts stay in whatever language
 the runner picked.
 
 `season` makes a pack a seasonal event. It is offered only while that season
-is in force — `samhain` runs from 10 October to 2 November — and only if the
+is in force — `samhain` runs from 10 October to 2 November, `rauhnacht` from
+1 December to 6 January — and only if the
 runner has seasonal events switched on; outside it the pack is hidden, but
 progress through it is kept and carries on the next year. While it is hidden
 nothing changes for a run already recorded against it. A seasonal pack's
 `signals` cut in on whichever campaign the runner is playing rather than
 replacing it. A season the app does not know is never in force, so a pack naming one imports but is never offered; `campaign_test` checks the id. Leave the field out
-for an ordinary campaign. The shipped example is `assets/missions/samhain.json`.
+for an ordinary campaign. The shipped examples are `assets/missions/samhain.json`
+and `assets/missions/rauhnacht.json`.
 
 `theme` dresses the app in the pack's own colours while it is the selected
 pack. It takes one of two forms:
@@ -91,6 +93,7 @@ ship with the app.
   "brief": "Pre-run text. Newlines are fine.",
   "debrief": "Shown after a successful run.",
   "epilogue": "Optional. Shown after the last mission of a pack.",
+  "opensOn": { "month": 12, "day": 25 }, // optional; seasonal packs only
   "suggestedGoal": { "type": "time", "value": 900 },
   "codex": [ /* CodexEntry */ ],
   "beats": [ /* StoryBeat */ ]
@@ -107,6 +110,14 @@ independent — clearing one never gates another — and the runner chooses whic
 pack the ops screen shows from **All packs**. When the last mission of a pack is
 cleared, the debrief offers the next pack in load order that still has missions
 open.
+
+`opensOn` holds a mission of a seasonal pack back until a day of its season:
+RAUHNACHT's finale opens on 25 December. Once the mission before it is cleared it
+shows as waiting, with its date, rather than locked, and its own signals wait with
+it. From that day to the season's end it is open, and outside the season it never
+waits, so a runner who comes back to the pack later is not held up by last
+year's date. `campaign_test` checks that the day is in the pack's season and
+that the first mission does not wait.
 
 ### StoryBeat
 

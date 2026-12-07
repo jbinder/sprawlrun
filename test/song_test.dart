@@ -63,6 +63,7 @@ Map<String, dynamic> minimal() => {
 const _sounds = {
   'black_ice.json': 0x1d813b58,
   'cold_boot.json': 0x27aea344,
+  'dead_letters.json': 0x5a6e8e84,
   'neon_pursuit.json': 0xd210e1b5,
   'skyline_breach.json': 0xfdf3cfd0,
   'sodium_rain.json': 0x7eb0d8a7,

@@ -393,6 +393,7 @@ class Mission {
     this.codex = const [],
     this.epilogue,
     this.signals = const SignalPool(),
+    this.opensOn,
   });
 
   final String id;
@@ -424,6 +425,11 @@ class Mission {
 
   /// Messages sent while this mission is the one waiting to be run.
   final SignalPool signals;
+
+  /// For a seasonal pack's mission: the day of the season's window it opens
+  /// on, every year. Until then it is next in line but cannot be played
+  /// (`MissionState.waiting`), so a finale can wait for the days it is set in.
+  final ({int month, int day})? opensOn;
 
   /// Every beat that carries a chase, in trigger order.
   Iterable<StoryBeat> get chaseBeats => beats.where((b) => b.chase != null);
@@ -463,6 +469,10 @@ class Mission {
         .map((e) => CodexEntry.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList(),
     signals: _pool(json['signals']),
+    opensOn: switch (json['opensOn']) {
+      {'month': final num month, 'day': final num day} => (month: month.toInt(), day: day.toInt()),
+      _ => null,
+    },
   );
 }
 

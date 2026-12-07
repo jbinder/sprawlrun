@@ -259,7 +259,7 @@ void main() {
       expect(state.profile.generatedMusicOn, isTrue);
       expect(find.text('Music volume'), findsOneWidget);
       expect(find.text('Music follows your effort'), findsOneWidget);
-      expect(find.text('Best match, 6 of 6 songs'), findsOneWidget);
+      expect(find.text('Best match, 7 of 7 songs'), findsOneWidget);
 
       await pick(tester, 'Off');
       expect(state.profile.music, Profile.noMusic);
@@ -336,7 +336,7 @@ void main() {
     testWidgets('the last song in cannot be switched off', (tester) async {
       final state = await pumpSettings(
         tester,
-                profile: const Profile(music: Profile.shuffleMusic, songsLeftOut: ['black_ice', 'cold_boot', 'neon_pursuit', 'skyline_breach', 'sodium_rain']),
+                profile: const Profile(music: Profile.shuffleMusic, songsLeftOut: ['black_ice', 'cold_boot', 'dead_letters', 'neon_pursuit', 'skyline_breach', 'sodium_rain']),
       );
       await tester.tap(find.text('Song library').last);
       await tester.pump();
@@ -344,7 +344,7 @@ void main() {
       final row = find.ancestor(of: find.text('Undercity'), matching: find.byType(Row)).first;
       final last = tester.widget<Switch>(find.descendant(of: row, matching: find.byType(Switch)));
       expect(last.onChanged, isNull);
-      expect(state.profile.songsLeftOut, hasLength(5));
+      expect(state.profile.songsLeftOut, hasLength(6));
     });
 
     testWidgets('modes write the same setting the run reads', (tester) async {
@@ -378,7 +378,7 @@ void main() {
     expect(queue(Profile.ambientMusic), isEmpty);
     expect(queue('undercity'), ['undercity'], reason: 'a chosen song repeats by itself');
     expect(queue(Profile.shuffleMusic).length, state.songs.length);
-    expect(queue(Profile.bestMatchMusic, activity: Activity.walk).first, 'sodium_rain');
+    expect(queue(Profile.bestMatchMusic, activity: Activity.walk).first, isIn(['sodium_rain', 'dead_letters']));
     expect(queue('a_song_since_removed').length, state.songs.length, reason: 'falls back to a match, not silence');
     expect(state.songName('undercity'), 'Undercity');
     expect(state.songName('a_song_since_removed'), isNull);

@@ -2,7 +2,7 @@ Tu app para correr no debería parecer una hoja de cálculo. Debería perseguirt
 
 **SPRAWL//RUN** es un rastreador de running con dos campañas cyberpunk de diez misiones. En **Sprawl Prime**, eres mensajero en una megaciudad lluviosa: un encargo en Ninsei Strip te enfrenta a algo que no deja de transmitir y a una inteligencia que lleva diecinueve años contando un latido inexistente. En **Null Tide**, los distritos del sur están inundados. Algo en una estación de bombeo se disculpa cada noche y un intermediario necesita que lleves un documento por Drowned Mile antes de que vuelva el mar.
 
-Escucha tu música. Cada pocos minutos, una interferencia la baja para que hable tu contacto. Once personajes tienen voces distintas.
+Escucha tu música. Cada pocos minutos, una interferencia la baja para que hable tu contacto. Catorce personajes tienen voces distintas.
 
 **ALGUIEN TE PERSIGUE**
 
@@ -10,7 +10,7 @@ Un dron detecta tu ritmo. Para escapar, supera tu ritmo de los últimos tres min
 
 **MÚSICA QUE SIGUE TU RITMO**
 
-Seis temas de diez minutos, generados en vivo por el teléfono. La música se suaviza cuando bajas el ritmo y gana intensidad al acelerar, durante persecuciones o al llegar a la meta. Elige, mezcla, deja que la app decida o reproduce tus archivos. También puedes usar tu reproductor habitual.
+Siete temas de diez minutos, generados en vivo por el teléfono. La música se suaviza cuando bajas el ritmo y gana intensidad al acelerar, durante persecuciones o al llegar a la meta. Elige, mezcla, deja que la app decida o reproduce tus archivos. También puedes usar tu reproductor habitual.
 
 **TÚ ELIGES LA META**
 
@@ -24,6 +24,10 @@ Elige cuándo recibir mensajes del contacto sobre la próxima operación. Activa
 
 Del 10 de octubre al 2 de noviembre, la ciudad cambia de aspecto con fantasmas, cementerio, campanas y susurros. **Samhain Protocol** es una operación de cuatro carreras sobre un mensajero muerto cuya última entrega sigue pendiente. Puedes desactivarla en Configuración.
 
+**CADA DICIEMBRE, SALE LO QUE NUNCA SE ENTREGÓ**
+
+Del 1 de diciembre al 6 de enero, la ciudad se cubre de nieve: oro y acebo sobre azul noche, guirnaldas de luces entre las torres, escarcha en las letras, un calendario de Adviento de 24 velas que se encienden una cada día, una estrella corporativa que falla en la torre más alta y un dron de reparto con gorro navideño que se asoma al borde de la pantalla. **Rauhnacht** son seis entregas desde la Oficina de Cartas Muertas antes de la quema de fin de año, una sola historia cuyo último capítulo se abre el día de Navidad. Trae su propia canción, Cartas muertas. Si no la terminas, te espera el próximo diciembre.
+
 **HAZLA TUYA**
 
 Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de temas. Escribe tu propio paquete de misiones, en cualquier idioma. Deja que la historia te llame por tu alias. EQUIPO reúne tus temas, canciones y paquetes de misiones en una pantalla para importarlos, exportarlos, editarlos y compartirlos, también los incluidos, como punto de partida para los tuyos. ¿Hiciste algo que otros corredores deberían tener? Envíalo desde EQUIPO y podrá incluirse en la app.
@@ -31,16 +35,17 @@ Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de tem
 **FUNCIONES**
 
 - 20 misiones, ocho temas de color y editor integrado.
+- Eventos de temporada en Halloween y Navidad, con operaciones propias; se pueden desactivar.
 - Avisos de distancia, parciales y tiempo total.
 - Tu alias en la historia, con la pronunciación que elijas, o sin él.
 - Música dinámica y archivos propios.
 - Controles de carrera desde la notificación y opción de reanudar.
 - Recordatorios, señales ambientales y registro de actividad.
-- Resumen semanal, 73 logros y rachas por minutos, kilómetros o misiones.
+- Resumen semanal, 78 logros y rachas por minutos, kilómetros o misiones.
 - Estadísticas, historial y calendario; calorías estimadas con ecuaciones de ACSM.
 - Modo caminata con misiones y logros propios.
 - Conteo opcional de pasos y cadencia; estimación de distancia si falla el GPS o en caminadora.
-- 48 entradas de códice desbloqueadas durante la historia.
+- 60 entradas de códice desbloqueadas durante la historia.
 - EQUIPO: importa, exporta y edita temas, canciones y misiones propias en JSON.
 - Aparta los paquetes que ya no uses sin perder su progreso.
 - Exportación e importación de todos tus datos.

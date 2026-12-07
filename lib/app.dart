@@ -255,7 +255,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Rout
           ),
         ),
       ),
-      bottomNavigationBar: PumpkinPerch(
+      bottomNavigationBar: SeasonPerch(
         left: 14,
         size: 23,
         child: _NavBar(

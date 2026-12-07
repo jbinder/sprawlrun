@@ -57,6 +57,15 @@ class VoiceProfile {
     // everything like an inscription.
     'OSSUARY': VoiceProfile(pitch: 0.56, rateScale: 0.76),
 
+    // -- RAUHNACHT -------------------------------------------------------------
+    // The dead letter office's caretaker. Polite, tired, exact; never hurried,
+    // because nobody has hurried the post in twenty-two years.
+    'POSTMASTER': VoiceProfile(pitch: 0.96, rateScale: 0.88),
+    // Leads the Hunt. Calm, courteous, slower than anyone chasing you should be.
+    'PERCHTA': VoiceProfile(pitch: 1.12, rateScale: 0.8),
+    // The old grid controller. Low, slow, and out of practice at talking.
+    'VOSS': VoiceProfile(pitch: 0.72, rateScale: 0.82),
+
     // The app's own readout voice.
     'SYSTEM': VoiceProfile(pitch: 1.0, rateScale: 1.06),
   };

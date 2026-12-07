@@ -128,6 +128,7 @@ abstract final class StatsService {
     final sortedByDate = List<RunRecord>.from(scoring)..sort((a, b) => a.startedAt.compareTo(b.startedAt));
     final completed = scoring.where((r) => r.isMission && r.isSuccess).map((r) => r.missionId!).toSet();
     final samhain = scoring.where((r) => Season.samhain.contains(r.startedAt)).toList();
+    final rauhnacht = scoring.where((r) => Season.rauhnacht.contains(r.startedAt)).toList();
 
     return LifetimeStats(
       totalRuns: scoring.length,
@@ -156,7 +157,10 @@ abstract final class StatsService {
           .length,
       hallowsEveRuns: scoring.where((r) => r.startedAt.month == 10 && r.startedAt.day == 31).length,
       samhainRuns: samhain.length,
-      samhainYears: samhain.map((r) => r.startedAt.year).toSet().length,
+      samhainYears: samhain.map((r) => Season.samhain.seasonYear(r.startedAt)).toSet().length,
+      christmasEveRuns: scoring.where((r) => r.startedAt.month == 12 && r.startedAt.day == 24).length,
+      rauhnachtRuns: rauhnacht.length,
+      rauhnachtYears: rauhnacht.map((r) => Season.rauhnacht.seasonYear(r.startedAt)).toSet().length,
       walks: walks.length,
       walkedMeters: walked,
       firstRunAt: sortedByDate.first.startedAt,

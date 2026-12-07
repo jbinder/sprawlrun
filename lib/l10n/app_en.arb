@@ -1122,9 +1122,37 @@
   "@samhainLineLate": {
     "description": "Samhain event flavour line, 21–24 h."
   },
+  "rauhnachtLineNight": "The longest nights of the year. The snow keeps falling where nobody is looking.",
+  "@rauhnachtLineNight": {
+    "description": "Home screen flavour line during the Christmas (RAUHNACHT) event, 0–5 h. Snowy, moody, a little warm. RAUHNACHT is the name of the event; keep it."
+  },
+  "rauhnachtLineDawn": "Fresh snow on the lowland line. The first footprints in it are a courier's. Make the second.",
+  "@rauhnachtLineDawn": {
+    "description": "RAUHNACHT event flavour line, 5–8 h. Place names (the lowland line, the strip, …) stay in English in every language."
+  },
+  "rauhnachtLineMorning": "Daylight, briefly. The winter market is setting up, and the chestnut man is already arguing with a drone.",
+  "@rauhnachtLineMorning": {
+    "description": "RAUHNACHT event flavour line, 8–12 h."
+  },
+  "rauhnachtLineAfternoon": "Sponsored tinsel on the ration stalls. Someone has hung a real pine branch over the tram stop. Nobody owns up.",
+  "@rauhnachtLineAfternoon": {
+    "description": "RAUHNACHT event flavour line, 12–17 h."
+  },
+  "rauhnachtLineEvening": "The star is lit on Vantar Tower. In the lowlands they light candles instead. Run between the two.",
+  "@rauhnachtLineEvening": {
+    "description": "RAUHNACHT event flavour line, 17–21 h. Vantar Tower is a name; keep it."
+  },
+  "rauhnachtLineLate": "Bells somewhere south of the wall. Carol singers, probably. Probably.",
+  "@rauhnachtLineLate": {
+    "description": "RAUHNACHT event flavour line, 21–24 h. The repeated \"probably\" is deliberate: something else rings bells in this event."
+  },
   "salutationSamhain": "GOOD HUNTING",
   "@salutationSamhain": {
     "description": "Greeting before the runner's callsign during the Halloween event, evenings."
+  },
+  "salutationRauhnacht": "RUN WARM",
+  "@salutationRauhnacht": {
+    "description": "Greeting before the runner's callsign during the Christmas event, evenings, like \"stay warm\"."
   },
   "salutationNight": "STILL AWAKE",
   "@salutationNight": {
@@ -1161,6 +1189,28 @@
     }
   },
   "seasonLastDays": "Last days. Unfinished operations resume next October.",
+  "seasonLastDaysRauhnacht": "Last nights. Unfinished deliveries resume next December.",
+  "@seasonLastDaysRauhnacht": {
+    "description": "Shown on the RAUHNACHT (Christmas) event card in its last three days."
+  },
+  "missionOpensOn": "OPENS {date}",
+  "@missionOpensOn": {
+    "description": "Label on a story mission that is next in line but waits for a date, e.g. OPENS 25 DEC.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missionOpensOnHint": "The last delivery waits for the rough nights. It opens on {date}.",
+  "@missionOpensOnHint": {
+    "description": "Explains why the next mission of the Christmas event cannot be played yet. The rough nights are the twelve nights between Christmas and Epiphany in Alpine folklore.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "openPack": "Open {pack}",
   "@openPack": {
     "description": "Button switching the home screen to a mission pack.",
@@ -2214,9 +2264,9 @@
   "@settingSeasonalEvents": {
     "description": "Setting: take part in seasonal events such as Halloween."
   },
-  "settingSeasonalEventsHint": "The city dresses for the time of year — its look, sounds, handler traffic and a limited operation. Halloween: SAMHAIN PROTOCOL",
+  "settingSeasonalEventsHint": "The city dresses for the time of year — its look, sounds, handler traffic and a limited operation. Halloween: SAMHAIN PROTOCOL. Christmas: RAUHNACHT",
   "@settingSeasonalEventsHint": {
-    "description": "SAMHAIN PROTOCOL is the name of the Halloween event; keep it."
+    "description": "SAMHAIN PROTOCOL is the name of the Halloween event and RAUHNACHT that of the Christmas event; keep both."
   },
   "sectionSignals": "SIGNALS",
   "@sectionSignals": {
@@ -3000,6 +3050,46 @@
   "@achSamhainYears2Desc": {
     "description": "What achievement \"Returning Spirit\" asks for."
   },
+  "achRn1Title": "Side Door",
+  "@achRn1Title": {
+    "description": "Achievement name (rn_1). A playful cyberpunk title; translate the spirit rather than word for word."
+  },
+  "achRn1Desc": "Complete your first RAUHNACHT delivery.",
+  "@achRn1Desc": {
+    "description": "What achievement \"Side Door\" asks for."
+  },
+  "achRn6Title": "Retry Count Zero",
+  "@achRn6Title": {
+    "description": "Achievement name (rn_6). A playful cyberpunk title; translate the spirit rather than word for word."
+  },
+  "achRn6Desc": "Complete all six RAUHNACHT deliveries.",
+  "@achRn6Desc": {
+    "description": "What achievement \"Retry Count Zero\" asks for."
+  },
+  "achChristmasEveTitle": "Silent Night Shift",
+  "@achChristmasEveTitle": {
+    "description": "Achievement name (christmas_eve). A playful cyberpunk title; translate the spirit rather than word for word."
+  },
+  "achChristmasEveDesc": "Run on the 24th of December.",
+  "@achChristmasEveDesc": {
+    "description": "What achievement \"Silent Night Shift\" asks for."
+  },
+  "achRauhnacht5Title": "Snowblind",
+  "@achRauhnacht5Title": {
+    "description": "Achievement name (rauhnacht_5). A playful cyberpunk title; translate the spirit rather than word for word."
+  },
+  "achRauhnacht5Desc": "Run five times between 1 December and 6 January.",
+  "@achRauhnacht5Desc": {
+    "description": "What achievement \"Snowblind\" asks for."
+  },
+  "achRauhnachtYears2Title": "Twelve Nights Twice",
+  "@achRauhnachtYears2Title": {
+    "description": "Achievement name (rauhnacht_years_2). A playful cyberpunk title; translate the spirit rather than word for word."
+  },
+  "achRauhnachtYears2Desc": "Run between 1 December and 6 January in two different winters.",
+  "@achRauhnachtYears2Desc": {
+    "description": "What achievement \"Twelve Nights Twice\" asks for."
+  },
   "achWalkFirstTitle": "Street Level",
   "@achWalkFirstTitle": {
     "description": "Achievement name (walk_first). A playful cyberpunk title; translate the spirit rather than word for word."
@@ -3658,6 +3748,22 @@
   "release0100Themes": "Four community colour themes (Vanguard, Toxic, Mint and Oxide), and shelve a pack on OPS without losing its progress.",
   "@release0100Themes": {
     "description": "Release notes for 0.10.0, item 3. Vanguard, Toxic, Mint and Oxide are theme names. OPS is the name of the home tab, not translated. Keep it short."
+  },
+  "release0110Name": "Rough Nights",
+  "@release0110Name": {
+    "description": "Name of version 0.11.0, shown next to its number in Settings and in the what's new popup. The rough nights are the twelve nights after Christmas in Alpine folklore (Rauhnächte); use the same words as the glossary's 'the rough nights'."
+  },
+  "release0110Season": "RAUHNACHT, from 1 December to 6 January: a snowed-in city and six deliveries out of the Dead Letter Office, one story, its last chapter opening on Christmas Day.",
+  "@release0110Season": {
+    "description": "Release notes for 0.11.0, item 1. RAUHNACHT is the Christmas event's name, not translated. Dead Letter Office as in the glossary. Keep it short."
+  },
+  "release0110Song": "Dead Letters, a song for the season with a music box, bells and sleigh bells, in the song library all year.",
+  "@release0110Song": {
+    "description": "Release notes for 0.11.0, item 2. Dead Letters is the song's name; use its translated name if the song has one in your language. Keep it short."
+  },
+  "release0110Achievements": "Five achievements for the season, one of them for a run on Christmas Eve.",
+  "@release0110Achievements": {
+    "description": "Release notes for 0.11.0, item 3. Keep it short."
   },
   "rigTitle": "RIG",
   "@rigTitle": {

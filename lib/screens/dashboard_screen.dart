@@ -45,7 +45,7 @@ class DashboardScreen extends StatelessWidget {
         // Room for the pumpkin perched on the card, clear of the greeting.
         SizedBox(height: state.seasonalPack == null ? 16 : 30),
         if (state.seasonalPack case final event?) ...[
-          PumpkinPerch(
+          SeasonPerch(
             right: 54,
             size: 26,
             child: _SeasonCard(
@@ -61,7 +61,7 @@ class DashboardScreen extends StatelessWidget {
           _InterruptedRunCard(saved: saved),
           const SizedBox(height: 16),
         ],
-        PumpkinPerch(left: 40, size: 21, child: _StreakCard(streak: state.streak)),
+        SeasonPerch(left: 40, size: 21, child: _StreakCard(streak: state.streak)),
         const SizedBox(height: 16),
         _WeekStrip(week: state.week, units: state.profile.units),
         const SizedBox(height: 22),
@@ -157,6 +157,7 @@ class _Greeting extends StatelessWidget {
   String get _line {
     final hour = appNow().hour;
     if (season == Season.samhain) return _samhainLine(hour);
+    if (season == Season.rauhnacht) return _rauhnachtLine(hour);
     if (hour < 5) return l10n.greetingLineNight;
     if (hour < 8) return l10n.greetingLineDawn;
     if (hour < 12) return l10n.greetingLineMorning;
@@ -175,9 +176,20 @@ class _Greeting extends StatelessWidget {
     return l10n.samhainLineLate;
   }
 
+  /// The same clock, in the longest nights of the year.
+  static String _rauhnachtLine(int hour) {
+    if (hour < 5) return l10n.rauhnachtLineNight;
+    if (hour < 8) return l10n.rauhnachtLineDawn;
+    if (hour < 12) return l10n.rauhnachtLineMorning;
+    if (hour < 17) return l10n.rauhnachtLineAfternoon;
+    if (hour < 21) return l10n.rauhnachtLineEvening;
+    return l10n.rauhnachtLineLate;
+  }
+
   String get _salutation {
     final hour = appNow().hour;
     if (season == Season.samhain && hour >= 18) return l10n.salutationSamhain;
+    if (season == Season.rauhnacht && hour >= 18) return l10n.salutationRauhnacht;
     if (hour < 5) return l10n.salutationNight;
     if (hour < 12) return l10n.salutationMorning;
     if (hour < 18) return l10n.salutationAfternoon;
@@ -235,8 +247,7 @@ class _SeasonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final until = season.until;
-    final last = DateTime(appNow().year, until.month, until.day);
+    final last = season.lastDay(appNow());
     return NeonPanel(
       accent: Cy.magenta,
       lit: true,
@@ -245,7 +256,7 @@ class _SeasonCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.nights_stay_outlined, size: 16, color: Cy.magenta),
+              Icon(season.icon, size: 16, color: Cy.magenta),
               const SizedBox(width: 8),
               Expanded(
                 child: GlitchText(
@@ -262,12 +273,16 @@ class _SeasonCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(pack.tagline, style: CyType.body(size: 15, color: Cy.inkDim, height: 1.35)),
+          if (season == Season.rauhnacht) ...[
+            const SizedBox(height: 10),
+            const AdventCandles(),
+          ],
           // Progress is kept across years, but nothing else tells the runner
           // so; without this the card simply vanishes mid-story.
           if (!finished && season.daysLeft(appNow()) <= 3) ...[
             const SizedBox(height: 8),
             Text(
-              L.of(context).seasonLastDays,
+              season == Season.rauhnacht ? L.of(context).seasonLastDaysRauhnacht : L.of(context).seasonLastDays,
               style: CyType.body(size: 13, color: Cy.amber, height: 1.35),
             ),
           ],
@@ -275,7 +290,7 @@ class _SeasonCard extends StatelessWidget {
             const SizedBox(height: 12),
             CyberButton(
               label: L.of(context).openPack(pack.title),
-              icon: Icons.nights_stay_outlined,
+              icon: season.icon,
               dense: true,
               onPressed: () => context.read<AppState>().selectPack(pack.id),
             ),
@@ -414,6 +429,50 @@ class _WeekStrip extends StatelessWidget {
   }
 }
 
+/// The next operation while it waits for its day: what it is and when it
+/// opens, with nothing to tap until then.
+class _WaitingOpCard extends StatelessWidget {
+  const _WaitingOpCard({required this.mission, required this.opens});
+
+  final Mission mission;
+  final DateTime opens;
+
+  @override
+  Widget build(BuildContext context) {
+    final date = Fmt.date(opens);
+    return NeonPanel(
+      accent: Cy.amber,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                L.of(context).opNumber(mission.order.toString().padLeft(2, '0')),
+                style: CyType.mono(size: 12, color: Cy.amber, letterSpacing: 2),
+              ),
+              CyberTag(L.of(context).missionOpensOn(date), color: Cy.amber),
+            ],
+          ),
+          const SizedBox(height: 12),
+          GlitchText(
+            mission.codename,
+            style: CyType.display(size: 22, color: Cy.ink, shadows: textGlow(Cy.amber, blur: 14)),
+          ),
+          const SizedBox(height: 6),
+          Text(mission.title, style: CyType.body(size: 16, color: Cy.inkDim)),
+          const SizedBox(height: 14),
+          Text(L.of(context).missionOpensOnHint(date), style: CyType.body(size: 15, height: 1.4)),
+        ],
+      ),
+    );
+  }
+}
+
 class _NextOpCard extends StatelessWidget {
   const _NextOpCard({required this.progress});
 
@@ -422,6 +481,9 @@ class _NextOpCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mission = progress.mission;
+    if (progress.opensOn case final opens? when progress.state == MissionState.waiting) {
+      return _WaitingOpCard(mission: mission, opens: opens);
+    }
     return NeonPanel(
       accent: Cy.magenta,
       lit: true,
@@ -603,11 +665,13 @@ class _MissionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mission = progress.mission;
-    final locked = progress.state == MissionState.locked;
+    final waiting = progress.state == MissionState.waiting;
+    final locked = progress.state == MissionState.locked || waiting;
     final done = progress.state == MissionState.completed;
     final accent = switch (progress.state) {
       MissionState.completed => Cy.green,
       MissionState.available => Cy.magenta,
+      MissionState.waiting => Cy.amber,
       MissionState.locked => Cy.rule,
     };
 
@@ -659,7 +723,7 @@ class _MissionRow extends StatelessWidget {
                       child: Text(
                         // A locked mission's codename is redacted so the story
                         // is not spoiled by the list itself.
-                        locked ? '█████████' : mission.codename,
+                        progress.state == MissionState.locked ? '█████████' : mission.codename,
                         overflow: TextOverflow.ellipsis,
                         style: CyType.display(
                           size: 13,
@@ -671,10 +735,13 @@ class _MissionRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  locked
+                  waiting
+                      ? L.of(context).missionOpensOnHint(Fmt.date(progress.opensOn!))
+                      : locked
                       ? L.of(context).classified
                       : mission.title,
                   overflow: TextOverflow.ellipsis,
+                  maxLines: waiting ? 2 : 1,
                   style: CyType.body(
                     size: 13,
                     color: locked ? Cy.ghost : Cy.inkDim,
@@ -686,6 +753,8 @@ class _MissionRow extends StatelessWidget {
           const SizedBox(width: 8),
           if (done)
             CyberTag(L.of(context).tagCleared, color: Cy.green)
+          else if (waiting)
+            CyberTag(L.of(context).missionOpensOn(Fmt.date(progress.opensOn!)), color: Cy.amber)
           else if (!locked)
             CyberTag(L.of(context).activeTag, color: Cy.magenta, filled: true)
           else

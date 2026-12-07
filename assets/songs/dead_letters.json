@@ -1,0 +1,939 @@
+{
+  "format": 1,
+  "id": "dead_letters",
+  "name": "Dead Letters",
+  "names": { "es": "Cartas muertas" },
+  "author": "SPRAWL//RUN",
+  "bpm": 156,
+  "lowTempo": 0.9,
+  "highTempo": 1.08,
+  "key": "Dm",
+  "moods": ["melancholic", "atmospheric"],
+  "energy": 0.45,
+  "seed": 25,
+  "bars": 384,
+  "loopFrom": 16,
+  "sections": [
+    { "name": "first snow", "from": 0 },
+    { "name": "lamps", "from": 8 },
+    { "name": "the pulse", "from": 16 },
+    { "name": "theme", "from": 32 },
+    { "name": "clearing", "from": 48 },
+    { "name": "rising", "from": 56 },
+    { "name": "theme, doubled", "from": 64 },
+    { "name": "second theme", "from": 80 },
+    { "name": "drift", "from": 96 },
+    { "name": "gathering", "from": 104 },
+    { "name": "theme, wide", "from": 112 },
+    { "name": "afterglow", "from": 128 },
+    { "name": "the pulse returns", "from": 144 },
+    { "name": "second theme, doubled", "from": 160 },
+    { "name": "theme, again", "from": 176 },
+    { "name": "clearing again", "from": 192 },
+    { "name": "rising again", "from": 200 },
+    { "name": "theme, a step up", "from": 208 },
+    { "name": "second theme, a step up", "from": 224 },
+    { "name": "theme, wide, a step up", "from": 240 },
+    { "name": "long night", "from": 256 },
+    { "name": "gathering again", "from": 272 },
+    { "name": "theme, highest", "from": 280 },
+    { "name": "second theme, highest", "from": 296 },
+    { "name": "last clearing", "from": 312 },
+    { "name": "turning", "from": 320 },
+    { "name": "home", "from": 328 },
+    { "name": "home, doubled", "from": 344 },
+    { "name": "candles", "from": 360 },
+    { "name": "first snow again", "from": 376 }
+  ],
+  "buses": [
+    { "id": "dry" },
+    { "id": "pad", "effects": [{ "type": "reverb", "room": 0.9, "damp": 0.3, "mix": 0.5 }] },
+    { "id": "snare", "effects": [{ "type": "reverb", "room": 0.9, "damp": 0.35, "mix": 0.5 }] },
+    { "id": "jingle", "effects": [{ "type": "spread", "ms": 14 }] },
+    {
+      "id": "box",
+      "effects": [
+        { "type": "echo", "phase": 0.75, "decay": 3, "mix": 0.3 },
+        { "type": "reverb", "room": 0.85, "damp": 0.4, "mix": 0.45 }
+      ]
+    },
+    { "id": "bells", "effects": [{ "type": "reverb", "room": 0.97, "damp": 0.25, "mix": 0.65 }] },
+    {
+      "id": "lead",
+      "effects": [
+        { "type": "echo", "phase": 0.75, "decay": 3, "mix": 0.2 },
+        { "type": "reverb", "room": 0.95, "damp": 0.35, "mix": 0.5 }
+      ]
+    },
+    { "id": "strings", "effects": [{ "type": "reverb", "room": 0.97, "damp": 0.2, "mix": 0.65 }] }
+  ],
+  "patterns": {
+    "strike": [{ "hits": "x..............." }],
+    "heartbeat": [{ "hits": "x.......x......." }],
+    "kickFour": [{ "hits": "x...x...x...x..." }],
+    "backbeat": [{ "hits": "....x.......x..." }],
+    "hats": [{ "hits": "..x...x...x...x." }],
+    "jingle": [{ "hits": "xxxxxxxxxxxxxxxx", "amp": 0.35, "ampStep": 0.03 }],
+    "jingleDrive": [{ "hits": "xxxxxxxxxxxxxxxx", "amp": 0.6 }],
+    "gallop": [{ "hits": "x..x..x.x..x..x." }],
+    "swell": [
+      { "notes": ["d3"], "every": 4 },
+      { "rest": true, "repeat": 7 }
+    ],
+    "boxMinor": [
+      { "notes": ["d5", "a5", "f5", "a5", "d6", "a5", "f5", "a5"] },
+      { "notes": ["bb4", "f5", "d5", "f5", "bb5", "f5", "d5", "f5"] },
+      { "notes": ["f5", "c6", "a5", "c6", "f6", "c6", "a5", "c6"] },
+      { "notes": ["c5", "g5", "e5", "g5", "c6", "g5", "e5", "g5"] },
+      { "notes": ["g4", "d5", "bb4", "d5", "g5", "d5", "bb4", "d5"] },
+      { "notes": ["bb4", "f5", "d5", "f5", "bb5", "f5", "d5", "f5"] },
+      { "notes": ["a4", "e5", "c#5", "e5", "a5", "e5", "c#5", "e5"] },
+      { "notes": ["a4", "e5", "c#5", "e5", "a5", "e5", "c#5", "e5"] }
+    ],
+    "boxLift": [
+      { "notes": ["bb4", "f5", "d5", "f5", "bb5", "f5", "d5", "f5"] },
+      { "notes": ["f5", "c6", "a5", "c6", "f6", "c6", "a5", "c6"] },
+      { "notes": ["c5", "g5", "e5", "g5", "c6", "g5", "e5", "g5"] },
+      { "notes": ["d5", "a5", "f5", "a5", "d6", "a5", "f5", "a5"] },
+      { "notes": ["bb4", "f5", "d5", "f5", "bb5", "f5", "d5", "f5"] },
+      { "notes": ["f5", "c6", "a5", "c6", "f6", "c6", "a5", "c6"] },
+      { "notes": ["g4", "d5", "bb4", "d5", "g5", "d5", "bb4", "d5"] },
+      { "notes": ["a4", "e5", "c#5", "e5", "a5", "e5", "c#5", "e5"] }
+    ],
+    "boxMajor": [
+      { "notes": ["d5", "a5", "f#5", "a5", "d6", "a5", "f#5", "a5"] },
+      { "notes": ["g4", "d5", "b4", "d5", "g5", "d5", "b4", "d5"] },
+      { "notes": ["b4", "f#5", "d5", "f#5", "b5", "f#5", "d5", "f#5"] },
+      { "notes": ["a4", "e5", "c#5", "e5", "a5", "e5", "c#5", "e5"] },
+      { "notes": ["g4", "d5", "b4", "d5", "g5", "d5", "b4", "d5"] },
+      { "notes": ["d5", "a5", "f#5", "a5", "d6", "a5", "f#5", "a5"] },
+      { "notes": ["e5", "b5", "g5", "b5", "e6", "b5", "g5", "b5"] },
+      { "notes": ["a4", "e5", "c#5", "e5", "a5", "e5", "c#5", "e5"] }
+    ],
+    "boxSparse": [
+      { "notes": ["d5", null, "a5", null, "f5", null, null, null] },
+      { "notes": ["bb4", null, "f5", null, "d5", null, null, null] },
+      { "notes": ["f5", null, "c6", null, "a5", null, null, null] },
+      { "notes": ["c5", null, "g5", null, "e5", null, null, null] },
+      { "notes": ["g4", null, "d5", null, "bb4", null, null, null] },
+      { "notes": ["bb4", null, "f5", null, "d5", null, null, null] },
+      { "notes": ["a4", null, "e5", null, "c#5", null, null, null] },
+      { "notes": ["a4", null, "e5", null, "c#5", null, null, null] }
+    ],
+    "bassMinor": [
+      { "notes": ["d2", "d2", "d3", "d2", "d2", "d2", "d3", "d2"] },
+      { "notes": ["bb2", "bb2", "bb3", "bb2", "bb2", "bb2", "bb3", "bb2"] },
+      { "notes": ["f2", "f2", "f3", "f2", "f2", "f2", "f3", "f2"] },
+      { "notes": ["c2", "c2", "c3", "c2", "c2", "c2", "c3", "c2"] },
+      { "notes": ["g2", "g2", "g3", "g2", "g2", "g2", "g3", "g2"] },
+      { "notes": ["bb2", "bb2", "bb3", "bb2", "bb2", "bb2", "bb3", "bb2"] },
+      { "notes": ["a2", "a2", "a3", "a2", "a2", "a2", "a3", "a2"] },
+      { "notes": ["a2", "a2", "a3", "a2", "a2", "a2", "a3", "a2"] }
+    ],
+    "bassLift": [
+      { "notes": ["bb2", "bb2", "bb3", "bb2", "bb2", "bb2", "bb3", "bb2"] },
+      { "notes": ["f2", "f2", "f3", "f2", "f2", "f2", "f3", "f2"] },
+      { "notes": ["c2", "c2", "c3", "c2", "c2", "c2", "c3", "c2"] },
+      { "notes": ["d2", "d2", "d3", "d2", "d2", "d2", "d3", "d2"] },
+      { "notes": ["bb2", "bb2", "bb3", "bb2", "bb2", "bb2", "bb3", "bb2"] },
+      { "notes": ["f2", "f2", "f3", "f2", "f2", "f2", "f3", "f2"] },
+      { "notes": ["g2", "g2", "g3", "g2", "g2", "g2", "g3", "g2"] },
+      { "notes": ["a2", "a2", "a3", "a2", "a2", "a2", "a3", "a2"] }
+    ],
+    "bassMajor": [
+      { "notes": ["d2", "d2", "d3", "d2", "d2", "d2", "d3", "d2"] },
+      { "notes": ["g2", "g2", "g3", "g2", "g2", "g2", "g3", "g2"] },
+      { "notes": ["b2", "b2", "b3", "b2", "b2", "b2", "b3", "b2"] },
+      { "notes": ["a2", "a2", "a3", "a2", "a2", "a2", "a3", "a2"] },
+      { "notes": ["g2", "g2", "g3", "g2", "g2", "g2", "g3", "g2"] },
+      { "notes": ["d2", "d2", "d3", "d2", "d2", "d2", "d3", "d2"] },
+      { "notes": ["e2", "e2", "e3", "e2", "e2", "e2", "e3", "e2"] },
+      { "notes": ["a2", "a2", "a3", "a2", "a2", "a2", "a3", "a2"] }
+    ],
+    "bassLongMinor": [
+      { "phrase": [["d2", 4]] },
+      { "phrase": [["bb2", 4]] },
+      { "phrase": [["f2", 4]] },
+      { "phrase": [["c2", 4]] },
+      { "phrase": [["g2", 4]] },
+      { "phrase": [["bb2", 4]] },
+      { "phrase": [["a2", 4]] },
+      { "phrase": [["a2", 4]] }
+    ],
+    "bassLongLift": [
+      { "phrase": [["bb2", 4]] },
+      { "phrase": [["f2", 4]] },
+      { "phrase": [["c2", 4]] },
+      { "phrase": [["d2", 4]] },
+      { "phrase": [["bb2", 4]] },
+      { "phrase": [["f2", 4]] },
+      { "phrase": [["g2", 4]] },
+      { "phrase": [["a2", 4]] }
+    ],
+    "bassLongMajor": [
+      { "phrase": [["d2", 4]] },
+      { "phrase": [["g2", 4]] },
+      { "phrase": [["b2", 4]] },
+      { "phrase": [["a2", 4]] },
+      { "phrase": [["g2", 4]] },
+      { "phrase": [["d2", 4]] },
+      { "phrase": [["e2", 4]] },
+      { "phrase": [["a2", 4]] }
+    ],
+    "padMinor": [
+      { "chord": ["d3", "f3", "a3", "d4"] },
+      { "chord": ["bb3", "d4", "f4", "bb4"] },
+      { "chord": ["f3", "a3", "c4", "f4"] },
+      { "chord": ["c3", "e3", "g3", "c4"] },
+      { "chord": ["g3", "bb3", "d4", "g4"] },
+      { "chord": ["bb3", "d4", "f4", "bb4"] },
+      { "chord": ["a3", "c#4", "e4", "a4"] },
+      { "chord": ["a3", "c#4", "e4", "a4"] }
+    ],
+    "padLift": [
+      { "chord": ["bb3", "d4", "f4", "bb4"] },
+      { "chord": ["f3", "a3", "c4", "f4"] },
+      { "chord": ["c3", "e3", "g3", "c4"] },
+      { "chord": ["d3", "f3", "a3", "d4"] },
+      { "chord": ["bb3", "d4", "f4", "bb4"] },
+      { "chord": ["f3", "a3", "c4", "f4"] },
+      { "chord": ["g3", "bb3", "d4", "g4"] },
+      { "chord": ["a3", "c#4", "e4", "a4"] }
+    ],
+    "padMajor": [
+      { "chord": ["d3", "f#3", "a3", "d4"] },
+      { "chord": ["g3", "b3", "d4", "g4"] },
+      { "chord": ["b3", "d4", "f#4", "b4"] },
+      { "chord": ["a3", "c#4", "e4", "a4"] },
+      { "chord": ["g3", "b3", "d4", "g4"] },
+      { "chord": ["d3", "f#3", "a3", "d4"] },
+      { "chord": ["e3", "g3", "b3", "e4"] },
+      { "chord": ["a3", "c#4", "e4", "a4"] }
+    ],
+    "stringsMinor": [
+      { "chord": ["d4", "f4", "a4"] },
+      { "chord": ["bb4", "d5", "f5"] },
+      { "chord": ["f4", "a4", "c5"] },
+      { "chord": ["c4", "e4", "g4"] },
+      { "chord": ["g4", "bb4", "d5"] },
+      { "chord": ["bb4", "d5", "f5"] },
+      { "chord": ["a4", "c#5", "e5"] },
+      { "chord": ["a4", "c#5", "e5"] }
+    ],
+    "stringsLift": [
+      { "chord": ["bb4", "d5", "f5"] },
+      { "chord": ["f4", "a4", "c5"] },
+      { "chord": ["c4", "e4", "g4"] },
+      { "chord": ["d4", "f4", "a4"] },
+      { "chord": ["bb4", "d5", "f5"] },
+      { "chord": ["f4", "a4", "c5"] },
+      { "chord": ["g4", "bb4", "d5"] },
+      { "chord": ["a4", "c#5", "e5"] }
+    ],
+    "stringsMajor": [
+      { "chord": ["d4", "f#4", "a4"] },
+      { "chord": ["g4", "b4", "d5"] },
+      { "chord": ["b4", "d5", "f#5"] },
+      { "chord": ["a4", "c#5", "e5"] },
+      { "chord": ["g4", "b4", "d5"] },
+      { "chord": ["d4", "f#4", "a4"] },
+      { "chord": ["e4", "g4", "b4"] },
+      { "chord": ["a4", "c#5", "e5"] }
+    ],
+    "bellsMinor": [
+      { "phrase": [["d4", 4]] },
+      { "rest": true },
+      { "phrase": [["f4", 4]] },
+      { "rest": true },
+      { "phrase": [["g4", 4]] },
+      { "rest": true },
+      { "phrase": [["a4", 4]] },
+      { "rest": true }
+    ],
+    "bellsLift": [
+      { "phrase": [["bb4", 4]] },
+      { "rest": true },
+      { "phrase": [["c4", 4]] },
+      { "rest": true },
+      { "phrase": [["bb4", 4]] },
+      { "rest": true },
+      { "phrase": [["g4", 4]] },
+      { "rest": true }
+    ],
+    "bellsMajor": [
+      { "phrase": [["d4", 4]] },
+      { "rest": true },
+      { "phrase": [["b4", 4]] },
+      { "rest": true },
+      { "phrase": [["g4", 4]] },
+      { "rest": true },
+      { "phrase": [["e4", 4]] },
+      { "rest": true }
+    ],
+    "theme": [
+      {
+        "phrase": [
+          ["a4", 1],
+          ["d5", 1],
+          ["e5", 1],
+          ["f5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["f5", 1.5],
+          ["e5", 0.5],
+          ["d5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["c5", 1],
+          ["f5", 1],
+          ["a5", 1.5],
+          ["g5", 0.5]
+        ]
+      },
+      {
+        "phrase": [
+          ["g5", 3],
+          [null, 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["bb4", 1],
+          ["d5", 1],
+          ["g5", 1.5],
+          ["f5", 0.5]
+        ]
+      },
+      {
+        "phrase": [
+          ["f5", 1],
+          ["e5", 1],
+          ["d5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["e5", 1],
+          ["c#5", 1],
+          ["a4", 1],
+          ["e5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["a4", 3],
+          [null, 1]
+        ]
+      }
+    ],
+    "second": [
+      {
+        "phrase": [
+          ["d5", 2],
+          ["f5", 1],
+          ["bb5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["a5", 2],
+          ["c6", 1],
+          ["a5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["g5", 1.5],
+          ["e5", 0.5],
+          ["c5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["d5", 2],
+          ["f5", 1],
+          ["a5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["bb5", 1.5],
+          ["a5", 0.5],
+          ["g5", 1],
+          ["f5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["a5", 2],
+          ["f5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["g5", 1],
+          ["bb5", 1],
+          ["d6", 1],
+          ["c6", 0.5],
+          ["bb5", 0.5]
+        ]
+      },
+      {
+        "phrase": [
+          ["a5", 3],
+          [null, 1]
+        ]
+      }
+    ],
+    "home": [
+      {
+        "phrase": [
+          ["a4", 1],
+          ["d5", 1],
+          ["e5", 1],
+          ["f#5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["g5", 1.5],
+          ["f#5", 0.5],
+          ["d5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["d5", 1],
+          ["f#5", 1],
+          ["b5", 1.5],
+          ["a5", 0.5]
+        ]
+      },
+      {
+        "phrase": [
+          ["a5", 3],
+          [null, 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["b4", 1],
+          ["d5", 1],
+          ["g5", 1.5],
+          ["f#5", 0.5]
+        ]
+      },
+      {
+        "phrase": [
+          ["f#5", 1],
+          ["e5", 1],
+          ["d5", 2]
+        ]
+      },
+      {
+        "phrase": [
+          ["e5", 1],
+          ["g5", 1],
+          ["b5", 1],
+          ["g5", 1]
+        ]
+      },
+      {
+        "phrase": [
+          ["a5", 3],
+          [null, 1]
+        ]
+      }
+    ],
+    "descant": [
+      { "phrase": [["d6", 4]] },
+      {
+        "phrase": [
+          ["d6", 2],
+          ["c6", 2]
+        ]
+      },
+      { "phrase": [["c6", 4]] },
+      {
+        "phrase": [
+          ["c6", 2],
+          ["bb5", 2]
+        ]
+      },
+      { "phrase": [["bb5", 4]] },
+      {
+        "phrase": [
+          ["a5", 2],
+          ["bb5", 2]
+        ]
+      },
+      { "phrase": [["c#6", 4]] },
+      { "phrase": [["e6", 4]] }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "splash",
+      "bus": "dry",
+      "voice": { "type": "drum", "drum": "splash", "amp": 0.28 },
+      "clips": [
+        { "from": 32, "to": 33, "pattern": "strike" },
+        { "from": 64, "to": 65, "pattern": "strike" },
+        { "from": 80, "to": 81, "pattern": "strike" },
+        { "from": 112, "to": 113, "pattern": "strike" },
+        { "from": 160, "to": 161, "pattern": "strike" },
+        { "from": 176, "to": 177, "pattern": "strike" },
+        { "from": 208, "to": 209, "pattern": "strike" },
+        { "from": 224, "to": 225, "pattern": "strike" },
+        { "from": 240, "to": 241, "pattern": "strike" },
+        { "from": 280, "to": 281, "pattern": "strike" },
+        { "from": 296, "to": 297, "pattern": "strike" },
+        { "from": 328, "to": 329, "pattern": "strike" },
+        { "from": 344, "to": 345, "pattern": "strike" }
+      ]
+    },
+    {
+      "id": "boom",
+      "bus": "dry",
+      "voice": { "type": "drum", "drum": "boom", "amp": 0.5 },
+      "clips": [
+        { "from": 63, "to": 64, "pattern": "strike" },
+        { "from": 111, "to": 112, "pattern": "strike" },
+        { "from": 207, "to": 208, "pattern": "strike" },
+        { "from": 279, "to": 280, "pattern": "strike" },
+        { "from": 327, "to": 328, "pattern": "strike" }
+      ]
+    },
+    {
+      "id": "kick",
+      "bus": "dry",
+      "level": "normal",
+      "voice": { "type": "drum", "drum": "kick", "cutoff": 85, "amp": 0.75 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "heartbeat" },
+        { "from": 32, "to": 48, "pattern": "heartbeat" },
+        { "from": 56, "to": 64, "pattern": "kickFour" },
+        { "from": 64, "to": 80, "pattern": "heartbeat" },
+        { "from": 80, "to": 96, "pattern": "heartbeat" },
+        { "from": 104, "to": 112, "pattern": "kickFour" },
+        { "from": 112, "to": 128, "pattern": "heartbeat" },
+        { "from": 144, "to": 160, "pattern": "heartbeat" },
+        { "from": 160, "to": 176, "pattern": "heartbeat" },
+        { "from": 176, "to": 192, "pattern": "heartbeat" },
+        { "from": 200, "to": 208, "pattern": "kickFour" },
+        { "from": 208, "to": 224, "pattern": "heartbeat" },
+        { "from": 224, "to": 240, "pattern": "heartbeat" },
+        { "from": 240, "to": 256, "pattern": "heartbeat" },
+        { "from": 272, "to": 280, "pattern": "kickFour" },
+        { "from": 280, "to": 296, "pattern": "heartbeat" },
+        { "from": 296, "to": 312, "pattern": "heartbeat" },
+        { "from": 320, "to": 328, "pattern": "kickFour" },
+        { "from": 328, "to": 344, "pattern": "heartbeat" },
+        { "from": 344, "to": 360, "pattern": "heartbeat" }
+      ]
+    },
+    {
+      "id": "kickDriven",
+      "bus": "dry",
+      "level": "high",
+      "voice": { "type": "drum", "drum": "kick", "cutoff": 85, "amp": 0.45 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "kickFour" },
+        { "from": 32, "to": 48, "pattern": "kickFour" },
+        { "from": 56, "to": 64, "pattern": "kickFour" },
+        { "from": 64, "to": 80, "pattern": "kickFour" },
+        { "from": 80, "to": 96, "pattern": "kickFour" },
+        { "from": 104, "to": 112, "pattern": "kickFour" },
+        { "from": 112, "to": 128, "pattern": "kickFour" },
+        { "from": 144, "to": 160, "pattern": "kickFour" },
+        { "from": 160, "to": 176, "pattern": "kickFour" },
+        { "from": 176, "to": 192, "pattern": "kickFour" },
+        { "from": 200, "to": 208, "pattern": "kickFour" },
+        { "from": 208, "to": 224, "pattern": "kickFour" },
+        { "from": 224, "to": 240, "pattern": "kickFour" },
+        { "from": 240, "to": 256, "pattern": "kickFour" },
+        { "from": 272, "to": 280, "pattern": "kickFour" },
+        { "from": 280, "to": 296, "pattern": "kickFour" },
+        { "from": 296, "to": 312, "pattern": "kickFour" },
+        { "from": 320, "to": 328, "pattern": "kickFour" },
+        { "from": 328, "to": 344, "pattern": "kickFour" },
+        { "from": 344, "to": 360, "pattern": "kickFour" }
+      ]
+    },
+    {
+      "id": "gallop",
+      "bus": "snare",
+      "level": "high",
+      "voice": { "type": "drum", "drum": "taiko", "amp": 0.42 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "gallop" },
+        { "from": 32, "to": 48, "pattern": "gallop" },
+        { "from": 56, "to": 64, "pattern": "gallop" },
+        { "from": 64, "to": 80, "pattern": "gallop" },
+        { "from": 80, "to": 96, "pattern": "gallop" },
+        { "from": 104, "to": 112, "pattern": "gallop" },
+        { "from": 112, "to": 128, "pattern": "gallop" },
+        { "from": 144, "to": 160, "pattern": "gallop" },
+        { "from": 160, "to": 176, "pattern": "gallop" },
+        { "from": 176, "to": 192, "pattern": "gallop" },
+        { "from": 200, "to": 208, "pattern": "gallop" },
+        { "from": 208, "to": 224, "pattern": "gallop" },
+        { "from": 224, "to": 240, "pattern": "gallop" },
+        { "from": 240, "to": 256, "pattern": "gallop" },
+        { "from": 272, "to": 280, "pattern": "gallop" },
+        { "from": 280, "to": 296, "pattern": "gallop" },
+        { "from": 296, "to": 312, "pattern": "gallop" },
+        { "from": 320, "to": 328, "pattern": "gallop" },
+        { "from": 328, "to": 344, "pattern": "gallop" },
+        { "from": 344, "to": 360, "pattern": "gallop" }
+      ]
+    },
+    {
+      "id": "hats",
+      "bus": "dry",
+      "level": "normal",
+      "voice": { "type": "drum", "drum": "hat", "amp": 0.2, "rate": 1.2 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "hats" },
+        { "from": 32, "to": 48, "pattern": "hats" },
+        { "from": 64, "to": 80, "pattern": "hats" },
+        { "from": 80, "to": 96, "pattern": "hats" },
+        { "from": 112, "to": 128, "pattern": "hats" },
+        { "from": 144, "to": 160, "pattern": "hats" },
+        { "from": 160, "to": 176, "pattern": "hats" },
+        { "from": 176, "to": 192, "pattern": "hats" },
+        { "from": 208, "to": 224, "pattern": "hats" },
+        { "from": 224, "to": 240, "pattern": "hats" },
+        { "from": 240, "to": 256, "pattern": "hats" },
+        { "from": 280, "to": 296, "pattern": "hats" },
+        { "from": 296, "to": 312, "pattern": "hats" },
+        { "from": 328, "to": 344, "pattern": "hats" },
+        { "from": 344, "to": 360, "pattern": "hats" }
+      ]
+    },
+    {
+      "id": "jingle",
+      "bus": "jingle",
+      "level": "normal",
+      "voice": { "type": "drum", "drum": "hat", "amp": 0.22, "rate": 2.4 },
+      "clips": [
+        { "from": 32, "to": 48, "pattern": "jingle" },
+        { "from": 64, "to": 80, "pattern": "jingle" },
+        { "from": 80, "to": 96, "pattern": "jingle" },
+        { "from": 112, "to": 128, "pattern": "jingle" },
+        { "from": 160, "to": 176, "pattern": "jingle" },
+        { "from": 176, "to": 192, "pattern": "jingle" },
+        { "from": 208, "to": 224, "pattern": "jingle" },
+        { "from": 224, "to": 240, "pattern": "jingle" },
+        { "from": 240, "to": 256, "pattern": "jingle" },
+        { "from": 280, "to": 296, "pattern": "jingle" },
+        { "from": 296, "to": 312, "pattern": "jingle" },
+        { "from": 328, "to": 344, "pattern": "jingle" },
+        { "from": 344, "to": 360, "pattern": "jingle" }
+      ]
+    },
+    {
+      "id": "jingleDriven",
+      "bus": "jingle",
+      "level": "high",
+      "voice": { "type": "drum", "drum": "hat", "amp": 0.2, "rate": 2.8 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "jingleDrive" },
+        { "from": 32, "to": 48, "pattern": "jingleDrive" },
+        { "from": 56, "to": 64, "pattern": "jingleDrive" },
+        { "from": 64, "to": 80, "pattern": "jingleDrive" },
+        { "from": 80, "to": 96, "pattern": "jingleDrive" },
+        { "from": 104, "to": 112, "pattern": "jingleDrive" },
+        { "from": 112, "to": 128, "pattern": "jingleDrive" },
+        { "from": 144, "to": 160, "pattern": "jingleDrive" },
+        { "from": 160, "to": 176, "pattern": "jingleDrive" },
+        { "from": 176, "to": 192, "pattern": "jingleDrive" },
+        { "from": 200, "to": 208, "pattern": "jingleDrive" },
+        { "from": 208, "to": 224, "pattern": "jingleDrive" },
+        { "from": 224, "to": 240, "pattern": "jingleDrive" },
+        { "from": 240, "to": 256, "pattern": "jingleDrive" },
+        { "from": 272, "to": 280, "pattern": "jingleDrive" },
+        { "from": 280, "to": 296, "pattern": "jingleDrive" },
+        { "from": 296, "to": 312, "pattern": "jingleDrive" },
+        { "from": 320, "to": 328, "pattern": "jingleDrive" },
+        { "from": 328, "to": 344, "pattern": "jingleDrive" },
+        { "from": 344, "to": 360, "pattern": "jingleDrive" }
+      ]
+    },
+    {
+      "id": "snare",
+      "bus": "snare",
+      "level": "normal",
+      "voice": { "type": "drum", "drum": "dubSnare", "amp": 0.42 },
+      "clips": [
+        { "from": 32, "to": 48, "pattern": "backbeat" },
+        { "from": 64, "to": 80, "pattern": "backbeat" },
+        { "from": 80, "to": 96, "pattern": "backbeat" },
+        { "from": 112, "to": 128, "pattern": "backbeat" },
+        { "from": 160, "to": 176, "pattern": "backbeat" },
+        { "from": 176, "to": 192, "pattern": "backbeat" },
+        { "from": 208, "to": 224, "pattern": "backbeat" },
+        { "from": 224, "to": 240, "pattern": "backbeat" },
+        { "from": 240, "to": 256, "pattern": "backbeat" },
+        { "from": 280, "to": 296, "pattern": "backbeat" },
+        { "from": 296, "to": 312, "pattern": "backbeat" },
+        { "from": 328, "to": 344, "pattern": "backbeat" },
+        { "from": 344, "to": 360, "pattern": "backbeat" }
+      ]
+    },
+    {
+      "id": "bassLong",
+      "bus": "dry",
+      "voice": { "type": "dsaw", "sustain": 3.2, "release": 0.8, "detune": 0.1, "cutoff": 62, "amp": 0.34 },
+      "clips": [
+        { "from": 8, "to": 16, "pattern": "bassLongMinor" },
+        { "from": 16, "to": 32, "pattern": "bassLongMinor" },
+        { "from": 32, "to": 48, "pattern": "bassLongMinor" },
+        { "from": 48, "to": 56, "pattern": "bassLongMinor" },
+        { "from": 56, "to": 64, "pattern": "bassLongMinor" },
+        { "from": 64, "to": 80, "pattern": "bassLongMinor" },
+        { "from": 80, "to": 96, "pattern": "bassLongLift" },
+        { "from": 96, "to": 104, "pattern": "bassLongMinor" },
+        { "from": 104, "to": 112, "pattern": "bassLongMinor" },
+        { "from": 112, "to": 128, "pattern": "bassLongMinor" },
+        { "from": 128, "to": 144, "pattern": "bassLongLift" },
+        { "from": 144, "to": 160, "pattern": "bassLongMinor" },
+        { "from": 160, "to": 176, "pattern": "bassLongLift" },
+        { "from": 176, "to": 192, "pattern": "bassLongMinor" },
+        { "from": 192, "to": 200, "pattern": "bassLongMinor" },
+        { "from": 200, "to": 208, "pattern": "bassLongMinor" },
+        { "from": 208, "to": 224, "pattern": "bassLongMinor", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "bassLongLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "bassLongMinor", "transpose": 2 },
+        { "from": 256, "to": 272, "pattern": "bassLongMinor" },
+        { "from": 272, "to": 280, "pattern": "bassLongMinor" },
+        { "from": 280, "to": 296, "pattern": "bassLongMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "bassLongLift", "transpose": 3 },
+        { "from": 312, "to": 320, "pattern": "bassLongMinor" },
+        { "from": 320, "to": 328, "pattern": "bassLongMajor" },
+        { "from": 328, "to": 344, "pattern": "bassLongMajor" },
+        { "from": 344, "to": 360, "pattern": "bassLongMajor" },
+        { "from": 360, "to": 376, "pattern": "bassLongMajor" }
+      ]
+    },
+    {
+      "id": "bass",
+      "bus": "dry",
+      "level": "normal",
+      "voice": { "type": "dsaw", "sustain": 0.25, "release": 0.25, "detune": 0.08, "cutoff": 78, "amp": 0.42 },
+      "clips": [
+        { "from": 16, "to": 32, "pattern": "bassMinor" },
+        { "from": 32, "to": 48, "pattern": "bassMinor" },
+        { "from": 56, "to": 64, "pattern": "bassMinor" },
+        { "from": 64, "to": 80, "pattern": "bassMinor" },
+        { "from": 80, "to": 96, "pattern": "bassLift" },
+        { "from": 104, "to": 112, "pattern": "bassMinor" },
+        { "from": 112, "to": 128, "pattern": "bassMinor" },
+        { "from": 144, "to": 160, "pattern": "bassMinor" },
+        { "from": 160, "to": 176, "pattern": "bassLift" },
+        { "from": 176, "to": 192, "pattern": "bassMinor" },
+        { "from": 200, "to": 208, "pattern": "bassMinor" },
+        { "from": 208, "to": 224, "pattern": "bassMinor", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "bassLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "bassMinor", "transpose": 2 },
+        { "from": 272, "to": 280, "pattern": "bassMinor" },
+        { "from": 280, "to": 296, "pattern": "bassMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "bassLift", "transpose": 3 },
+        { "from": 320, "to": 328, "pattern": "bassMajor" },
+        { "from": 328, "to": 344, "pattern": "bassMajor" },
+        { "from": 344, "to": 360, "pattern": "bassMajor" }
+      ]
+    },
+    {
+      "id": "pad",
+      "bus": "pad",
+      "voice": { "type": "prophet", "attack": 0.8, "sustain": 2.6, "release": 1.6, "cutoff": 84, "amp": 0.3 },
+      "clips": [
+        { "from": 8, "to": 16, "pattern": "padMinor" },
+        { "from": 16, "to": 32, "pattern": "padMinor" },
+        { "from": 32, "to": 48, "pattern": "padMinor" },
+        { "from": 48, "to": 56, "pattern": "padMinor" },
+        { "from": 56, "to": 64, "pattern": "padMinor" },
+        { "from": 64, "to": 80, "pattern": "padMinor" },
+        { "from": 80, "to": 96, "pattern": "padLift" },
+        { "from": 96, "to": 104, "pattern": "padMinor" },
+        { "from": 104, "to": 112, "pattern": "padMinor" },
+        { "from": 112, "to": 128, "pattern": "padMinor" },
+        { "from": 128, "to": 144, "pattern": "padLift" },
+        { "from": 144, "to": 160, "pattern": "padMinor" },
+        { "from": 160, "to": 176, "pattern": "padLift" },
+        { "from": 176, "to": 192, "pattern": "padMinor" },
+        { "from": 192, "to": 200, "pattern": "padMinor" },
+        { "from": 200, "to": 208, "pattern": "padMinor" },
+        { "from": 208, "to": 224, "pattern": "padMinor", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "padLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "padMinor", "transpose": 2 },
+        { "from": 256, "to": 272, "pattern": "padMinor" },
+        { "from": 272, "to": 280, "pattern": "padMinor" },
+        { "from": 280, "to": 296, "pattern": "padMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "padLift", "transpose": 3 },
+        { "from": 312, "to": 320, "pattern": "padMinor" },
+        { "from": 320, "to": 328, "pattern": "padMajor" },
+        { "from": 328, "to": 344, "pattern": "padMajor" },
+        { "from": 344, "to": 360, "pattern": "padMajor" },
+        { "from": 360, "to": 376, "pattern": "padMajor" }
+      ]
+    },
+    {
+      "id": "box",
+      "bus": "box",
+      "voice": { "type": "sub", "sustain": 0, "release": 1.4, "amp": 0.3 },
+      "clips": [
+        { "from": 0, "to": 8, "pattern": "boxSparse" },
+        { "from": 8, "to": 16, "pattern": "boxMinor" },
+        { "from": 16, "to": 32, "pattern": "boxMinor" },
+        { "from": 32, "to": 48, "pattern": "boxMinor" },
+        { "from": 48, "to": 56, "pattern": "boxMinor" },
+        { "from": 56, "to": 64, "pattern": "boxMinor" },
+        { "from": 64, "to": 80, "pattern": "boxMinor" },
+        { "from": 80, "to": 96, "pattern": "boxLift" },
+        { "from": 96, "to": 104, "pattern": "boxSparse" },
+        { "from": 104, "to": 112, "pattern": "boxMinor" },
+        { "from": 112, "to": 128, "pattern": "boxMinor" },
+        { "from": 128, "to": 144, "pattern": "boxLift" },
+        { "from": 144, "to": 160, "pattern": "boxMinor" },
+        { "from": 160, "to": 176, "pattern": "boxLift" },
+        { "from": 176, "to": 192, "pattern": "boxMinor" },
+        { "from": 192, "to": 200, "pattern": "boxSparse" },
+        { "from": 200, "to": 208, "pattern": "boxMinor" },
+        { "from": 208, "to": 224, "pattern": "boxMinor", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "boxLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "boxMinor", "transpose": 2 },
+        { "from": 256, "to": 272, "pattern": "boxSparse" },
+        { "from": 272, "to": 280, "pattern": "boxMinor" },
+        { "from": 280, "to": 296, "pattern": "boxMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "boxLift", "transpose": 3 },
+        { "from": 312, "to": 320, "pattern": "boxMinor" },
+        { "from": 320, "to": 328, "pattern": "boxMajor" },
+        { "from": 328, "to": 344, "pattern": "boxMajor" },
+        { "from": 344, "to": 360, "pattern": "boxMajor" },
+        { "from": 360, "to": 376, "pattern": "boxMajor" },
+        { "from": 376, "to": 384, "pattern": "boxSparse" }
+      ]
+    },
+    {
+      "id": "bells",
+      "bus": "bells",
+      "voice": { "type": "sub", "attack": 0, "sustain": 0, "release": 7, "amp": 0.34 },
+      "clips": [
+        { "from": 0, "to": 8, "pattern": "bellsMinor" },
+        { "from": 8, "to": 16, "pattern": "bellsMinor" },
+        { "from": 16, "to": 32, "pattern": "bellsMinor" },
+        { "from": 32, "to": 48, "pattern": "bellsMinor" },
+        { "from": 48, "to": 56, "pattern": "bellsMinor" },
+        { "from": 56, "to": 64, "pattern": "bellsMinor" },
+        { "from": 64, "to": 80, "pattern": "bellsMinor" },
+        { "from": 80, "to": 96, "pattern": "bellsLift" },
+        { "from": 96, "to": 104, "pattern": "bellsMinor" },
+        { "from": 104, "to": 112, "pattern": "bellsMinor" },
+        { "from": 112, "to": 128, "pattern": "bellsMinor" },
+        { "from": 128, "to": 144, "pattern": "bellsLift" },
+        { "from": 144, "to": 160, "pattern": "bellsMinor" },
+        { "from": 160, "to": 176, "pattern": "bellsLift" },
+        { "from": 176, "to": 192, "pattern": "bellsMinor" },
+        { "from": 192, "to": 200, "pattern": "bellsMinor" },
+        { "from": 200, "to": 208, "pattern": "bellsMinor" },
+        { "from": 208, "to": 224, "pattern": "bellsMinor", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "bellsLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "bellsMinor", "transpose": 2 },
+        { "from": 256, "to": 272, "pattern": "bellsMinor" },
+        { "from": 272, "to": 280, "pattern": "bellsMinor" },
+        { "from": 280, "to": 296, "pattern": "bellsMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "bellsLift", "transpose": 3 },
+        { "from": 312, "to": 320, "pattern": "bellsMinor" },
+        { "from": 320, "to": 328, "pattern": "bellsMajor" },
+        { "from": 328, "to": 344, "pattern": "bellsMajor" },
+        { "from": 344, "to": 360, "pattern": "bellsMajor" },
+        { "from": 360, "to": 376, "pattern": "bellsMajor" },
+        { "from": 376, "to": 384, "pattern": "bellsMinor" }
+      ]
+    },
+    {
+      "id": "lead",
+      "bus": "lead",
+      "level": "normal",
+      "voice": { "type": "blade", "attackOfNote": 0.15, "sustainOfNote": 0.7, "releaseOfNote": 0.9, "vibratoRate": 5, "vibratoDepth": 0.12, "amp": 0.42 },
+      "clips": [
+        { "from": 32, "to": 48, "pattern": "theme" },
+        { "from": 64, "to": 80, "pattern": "theme" },
+        { "from": 80, "to": 96, "pattern": "second" },
+        { "from": 112, "to": 128, "pattern": "theme" },
+        { "from": 160, "to": 176, "pattern": "second" },
+        { "from": 176, "to": 192, "pattern": "theme" },
+        { "from": 208, "to": 224, "pattern": "theme", "transpose": 2 },
+        { "from": 224, "to": 240, "pattern": "second", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "theme", "transpose": 2 },
+        { "from": 280, "to": 296, "pattern": "theme", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "second", "transpose": 3 },
+        { "from": 328, "to": 344, "pattern": "home" },
+        { "from": 344, "to": 360, "pattern": "home" }
+      ]
+    },
+    {
+      "id": "leadDouble",
+      "bus": "lead",
+      "level": "normal",
+      "voice": { "type": "pulse", "duty": 0.25, "attackOfNote": 0.05, "sustainOfNote": 0.6, "releaseOfNote": 0.6, "amp": 0.13 },
+      "clips": [
+        { "from": 64, "to": 80, "pattern": "theme", "transpose": -12 },
+        { "from": 160, "to": 176, "pattern": "second", "transpose": -12 },
+        { "from": 208, "to": 224, "pattern": "theme", "transpose": -10 },
+        { "from": 280, "to": 296, "pattern": "theme", "transpose": -9 },
+        { "from": 344, "to": 360, "pattern": "home", "transpose": -12 }
+      ]
+    },
+    {
+      "id": "strings",
+      "bus": "strings",
+      "level": "normal",
+      "voice": { "type": "blade", "attack": 2, "sustain": 2, "release": 3, "vibratoRate": 4.5, "vibratoDepth": 0.1, "amp": 0.26 },
+      "clips": [
+        { "from": 104, "to": 112, "pattern": "stringsMinor" },
+        { "from": 112, "to": 128, "pattern": "stringsMinor" },
+        { "from": 128, "to": 144, "pattern": "stringsLift" },
+        { "from": 176, "to": 192, "pattern": "stringsMinor" },
+        { "from": 224, "to": 240, "pattern": "stringsLift", "transpose": 2 },
+        { "from": 240, "to": 256, "pattern": "stringsMinor", "transpose": 2 },
+        { "from": 272, "to": 280, "pattern": "stringsMinor" },
+        { "from": 280, "to": 296, "pattern": "stringsMinor", "transpose": 3 },
+        { "from": 296, "to": 312, "pattern": "stringsLift", "transpose": 3 },
+        { "from": 320, "to": 328, "pattern": "stringsMajor" },
+        { "from": 328, "to": 344, "pattern": "stringsMajor" },
+        { "from": 344, "to": 360, "pattern": "stringsMajor" },
+        { "from": 360, "to": 376, "pattern": "stringsMajor" }
+      ]
+    },
+    {
+      "id": "descant",
+      "bus": "strings",
+      "level": "normal",
+      "voice": { "type": "blade", "attackOfNote": 0.3, "sustainOfNote": 0.6, "releaseOfNote": 0.8, "vibratoRate": 5, "vibratoDepth": 0.1, "amp": 0.16 },
+      "clips": [
+        { "from": 112, "to": 128, "pattern": "descant" },
+        { "from": 240, "to": 256, "pattern": "descant", "transpose": 2 },
+        { "from": 296, "to": 312, "pattern": "descant", "transpose": 3 }
+      ]
+    },
+    {
+      "id": "riser",
+      "bus": "dry",
+      "voice": { "type": "riser", "attack": 30, "sustain": 0.2, "release": 1, "cutoff": 60, "cutoffTo": 115, "slide": 32, "amp": 0.2 },
+      "clips": [
+        { "from": 56, "to": 57, "pattern": "swell" },
+        { "from": 104, "to": 105, "pattern": "swell" },
+        { "from": 200, "to": 201, "pattern": "swell" },
+        { "from": 272, "to": 273, "pattern": "swell" },
+        { "from": 320, "to": 321, "pattern": "swell" }
+      ]
+    }
+  ]
+}

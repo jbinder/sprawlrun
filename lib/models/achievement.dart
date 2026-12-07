@@ -673,6 +673,46 @@ const List<AchievementDef> kAchievements = [
     metric: _samhainYears,
     format: _count,
   ),
+  AchievementDef(
+    id: 'rn_1',
+    category: AchCategory.seasonal,
+    tier: AchTier.street,
+    target: 1,
+    metric: _rauhnachtMissions,
+    format: _count,
+  ),
+  AchievementDef(
+    id: 'rn_6',
+    category: AchCategory.seasonal,
+    tier: AchTier.ice,
+    target: 6,
+    metric: _rauhnachtMissions,
+    format: _count,
+  ),
+  AchievementDef(
+    id: 'christmas_eve',
+    category: AchCategory.seasonal,
+    tier: AchTier.chrome,
+    target: 1,
+    metric: _christmasEve,
+    format: _count,
+  ),
+  AchievementDef(
+    id: 'rauhnacht_5',
+    category: AchCategory.seasonal,
+    tier: AchTier.chrome,
+    target: 5,
+    metric: _rauhnachtRuns,
+    format: _count,
+  ),
+  AchievementDef(
+    id: 'rauhnacht_years_2',
+    category: AchCategory.seasonal,
+    tier: AchTier.legend,
+    target: 2,
+    metric: _rauhnachtYears,
+    format: _count,
+  ),
 
   // ---- Walking ------------------------------------------------------------
   // The only achievements a walk earns; every other one counts runs alone.
@@ -722,6 +762,10 @@ double _samhainMissions(LifetimeStats s) => _packMissions(s, 'samhain');
 double _hallowsEve(LifetimeStats s) => s.hallowsEveRuns.toDouble();
 double _samhainRuns(LifetimeStats s) => s.samhainRuns.toDouble();
 double _samhainYears(LifetimeStats s) => s.samhainYears.toDouble();
+double _rauhnachtMissions(LifetimeStats s) => _packMissions(s, 'rauhnacht');
+double _christmasEve(LifetimeStats s) => s.christmasEveRuns.toDouble();
+double _rauhnachtRuns(LifetimeStats s) => s.rauhnachtRuns.toDouble();
+double _rauhnachtYears(LifetimeStats s) => s.rauhnachtYears.toDouble();
 double _walks(LifetimeStats s) => s.walks.toDouble();
 double _walked(LifetimeStats s) => s.walkedMeters;
 
@@ -734,7 +778,12 @@ double _packMissions(LifetimeStats s, String packId) {
 }
 
 /// Mission id prefix per pack, e.g. `sp01` for SPRAWL PRIME.
-const Map<String, String> kPackMissionPrefixes = {'sprawl_prime': 'sp', 'null_tide': 'nt', 'samhain': 'sh'};
+const Map<String, String> kPackMissionPrefixes = {
+  'sprawl_prime': 'sp',
+  'null_tide': 'nt',
+  'samhain': 'sh',
+  'rauhnacht': 'rn',
+};
 double _beats(LifetimeStats s) => s.beatsHeard.toDouble();
 double _perfect(LifetimeStats s) => s.perfectMissions.toDouble();
 double _evaded(LifetimeStats s) => s.chasesEvaded.toDouble();
@@ -821,6 +870,11 @@ String achievementTitle(L l, String id) => switch (id) {
   'hallows_eve' => l.achHallowsEveTitle,
   'samhain_5' => l.achSamhain5Title,
   'samhain_years_2' => l.achSamhainYears2Title,
+  'rn_1' => l.achRn1Title,
+  'rn_6' => l.achRn6Title,
+  'christmas_eve' => l.achChristmasEveTitle,
+  'rauhnacht_5' => l.achRauhnacht5Title,
+  'rauhnacht_years_2' => l.achRauhnachtYears2Title,
   'walk_first' => l.achWalkFirstTitle,
   'walk_10k' => l.achWalk10kTitle,
   'walk_50k' => l.achWalk50kTitle,
@@ -899,6 +953,11 @@ String achievementDescription(L l, String id) => switch (id) {
   'hallows_eve' => l.achHallowsEveDesc,
   'samhain_5' => l.achSamhain5Desc,
   'samhain_years_2' => l.achSamhainYears2Desc,
+  'rn_1' => l.achRn1Desc,
+  'rn_6' => l.achRn6Desc,
+  'christmas_eve' => l.achChristmasEveDesc,
+  'rauhnacht_5' => l.achRauhnacht5Desc,
+  'rauhnacht_years_2' => l.achRauhnachtYears2Desc,
   'walk_first' => l.achWalkFirstDesc,
   'walk_10k' => l.achWalk10kDesc,
   'walk_50k' => l.achWalk50kDesc,

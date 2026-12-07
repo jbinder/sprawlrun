@@ -225,6 +225,7 @@ class _UnlockRevealState extends State<UnlockReveal> with TickerProviderStateMix
                           boot: _boot.value,
                           accent: accent,
                           rings: 2 + unlock.intensity,
+                          frost: Season.active == Season.rauhnacht,
                         ),
                 ),
               ),
@@ -455,12 +456,22 @@ class _EmblemPainter extends CustomPainter {
 /// Concentric hexagons drifting outward from the emblem for as long as the
 /// screen is up, a burst on boot, and a scanline crawling down the screen.
 class _HaloPainter extends CustomPainter {
-  const _HaloPainter({required this.ambient, required this.boot, required this.accent, required this.rings});
+  const _HaloPainter({
+    required this.ambient,
+    required this.boot,
+    required this.accent,
+    required this.rings,
+    this.frost = false,
+  });
 
   final double ambient;
   final double boot;
   final Color accent;
   final int rings;
+
+  /// RAUHNACHT: the rings are a snowflake's, six arms grown out to them, and
+  /// a few flakes fall through the light.
+  final bool frost;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -492,6 +503,39 @@ class _HaloPainter extends CustomPainter {
       );
     }
 
+    if (frost) {
+      final grow = Curves.easeOutCubic.transform(boot.clamp(0.0, 1.0));
+      final arm = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = Cy.amber.withValues(alpha: 0.18);
+      final r = 100 + (reach * 0.55 - 100) * grow;
+      for (var i = 0; i < 6; i++) {
+        // A sixth of a turn per loop: the flake is the same after it, so no jump.
+        final a = -pi / 2 + i * pi / 3 + ambient * pi / 3;
+        final dir = Offset(cos(a), sin(a));
+        canvas.drawLine(centre + dir * 96, centre + dir * r, arm);
+        for (final along in [0.45, 0.7]) {
+          final p = centre + dir * (96 + (r - 96) * along);
+          final len = (r - 96) * 0.12;
+          for (final side in [-1.0, 1.0]) {
+            final b = a + side * pi / 4;
+            canvas.drawLine(p, p + Offset(cos(b), sin(b)) * len, arm);
+          }
+        }
+      }
+      final rnd = Random(6);
+      final flake = Paint();
+      for (var i = 0; i < 24; i++) {
+        final x = rnd.nextDouble() * size.width;
+        final y0 = rnd.nextDouble();
+        // One fall per four-second loop at most, or it reads as sleet.
+        final y = ((y0 + ambient) % 1.0) * size.height;
+        flake.color = Cy.ink.withValues(alpha: 0.12 + 0.1 * (i % 3));
+        canvas.drawCircle(Offset(x + sin(ambient * 2 * pi + i) * 8, y), 1 + 0.6 * (i % 3), flake);
+      }
+    }
+
     // Scanline.
     final y = size.height * ((ambient * 1.7) % 1.0);
     canvas.drawRect(
@@ -502,7 +546,11 @@ class _HaloPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HaloPainter old) =>
-      old.ambient != ambient || old.boot != boot || old.accent != accent || old.rings != rings;
+      old.ambient != ambient ||
+      old.boot != boot ||
+      old.accent != accent ||
+      old.rings != rings ||
+      old.frost != frost;
 }
 
 /// SAMHAIN PROTOCOL's version of [_HaloPainter]: a ring of candles around the

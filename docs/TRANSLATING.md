@@ -73,7 +73,8 @@ the ear, as with the rest of the spoken text.
 - **Names stay as they are, in every language.** Places, characters, campaigns,
   mission codenames, gangs and organisations — the Sprawl, the Ninsei strip, the
   Drowned Mile, Ossuary Row, Pump House Seven, KESTREL, SPRAWL PRIME, NULL TIDE,
-  PANTHER MODERN, SAMHAIN PROTOCOL, Vantar, the Harbour Authority, the Dredge,
+  PANTHER MODERN, SAMHAIN PROTOCOL, RAUHNACHT, POSTMASTER, PERCHTA, Vantar,
+  the Harbour Authority, the Dredge,
   SPRAWL//RUN itself. Runners talk to each other about these places; they should
   all call them the same thing. Grammar around a name is yours to adapt ("el
   Sprawl", "la Harbour Authority"). A mission's *title* ("Dead Drop on Ninsei")
@@ -116,6 +117,13 @@ handled. Add your language's column in Weblate's glossary.
 | the Sprawl | keep | el Sprawl | the city; a name |
 | THE WIRE | keep | THE WIRE | the scrollback of everything; a name |
 | SAMHAIN PROTOCOL | keep | SAMHAIN PROTOCOL | the Halloween event; a name |
+| RAUHNACHT | keep | RAUHNACHT | the Christmas event, after the Alpine "rough nights"; a name |
+| the rough nights | translate | las noches crudas | the twelve nights after Christmas |
+| the Long Night | translate | la Noche Larga | the blackout, 22 years ago |
+| the Hunt | translate | la Cacería | the masked crew that hunts the courier |
+| the Concession | translate | la Concesión | the corporation holding freight and power |
+| Dead Letter Office | translate | Oficina de Cartas Muertas | where undeliverable post ends up |
+| the write-off | translate | la baja de fin de año | the yearly burning of unclaimed post |
 | runner | keep or translate | runner | how characters address the player |
 | handler | translate | contacto | the character who runs your missions |
 | operation / OPS | translate | operación / OPS | a mission; OPS is also the home tab |

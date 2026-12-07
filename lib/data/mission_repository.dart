@@ -32,6 +32,7 @@ class MissionRepository {
     'assets/missions/null_tide.json',
     // Offered only while its season is in force; see `MissionPack.season`.
     'assets/missions/samhain.json',
+    'assets/missions/rauhnacht.json',
   ];
 
   /// Where side-loaded packs live. Created lazily; missing is not an error.
@@ -374,17 +375,21 @@ class MissionRepository {
 }
 
 /// The campaign chain: which missions are done, which one is live, which are
-/// still dark.
-enum MissionState { completed, available, locked }
+/// still dark — and, for a seasonal finale, which one is next but waits for its
+/// date (`Mission.opensOn`).
+enum MissionState { completed, available, waiting, locked }
 
 class MissionProgress {
-  const MissionProgress({required this.mission, required this.state, required this.attempts});
+  const MissionProgress({required this.mission, required this.state, required this.attempts, this.opensOn});
 
   final Mission mission;
   final MissionState state;
   final int attempts;
 
-  bool get isPlayable => state != MissionState.locked;
+  /// The day a [MissionState.waiting] mission opens; null otherwise.
+  final DateTime? opensOn;
+
+  bool get isPlayable => state == MissionState.completed || state == MissionState.available;
 
   /// How the runner has got on with it, independent of whether it is reachable.
   MissionStatus get status => state == MissionState.completed
@@ -433,30 +438,32 @@ class PackProgress {
 
 /// Resolves the locked/available/completed chain for one pack.
 ///
-/// Exactly one mission is [MissionState.available] at a time: the lowest-order
-/// mission that has not been completed. Everything after it stays locked, which
-/// is what keeps the story in order.
+/// Exactly one mission is next at a time: the lowest-order mission that has
+/// not been completed. It is [MissionState.available], or
+/// [MissionState.waiting] while [opensOn] gives a day it has not reached.
+/// Everything after it stays locked, which is what keeps the story in order.
 List<MissionProgress> resolveChain(
   List<Mission> missions,
   Set<String> completed,
-  Map<String, int> attempts,
-) {
+  Map<String, int> attempts, {
+  DateTime? Function(Mission mission)? opensOn,
+}) {
   final ordered = List<Mission>.from(missions)..sort((a, b) => a.order.compareTo(b.order));
   var nextFound = false;
   return [
     for (final mission in ordered)
-      MissionProgress(
-        mission: mission,
-        attempts: attempts[mission.id] ?? 0,
-        state: () {
-          if (completed.contains(mission.id)) return MissionState.completed;
-          if (!nextFound) {
-            nextFound = true;
-            return MissionState.available;
-          }
-          return MissionState.locked;
-        }(),
-      ),
+      () {
+        var state = MissionState.locked;
+        DateTime? opens;
+        if (completed.contains(mission.id)) {
+          state = MissionState.completed;
+        } else if (!nextFound) {
+          nextFound = true;
+          opens = opensOn?.call(mission);
+          state = opens == null ? MissionState.available : MissionState.waiting;
+        }
+        return MissionProgress(mission: mission, attempts: attempts[mission.id] ?? 0, state: state, opensOn: opens);
+      }(),
   ];
 }
 

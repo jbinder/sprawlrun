@@ -78,6 +78,28 @@ class CyPalette {
     ink: Color(0xFFEFE3D6),
     inkDim: Color(0xFF9C8C9E),
   );
+
+  /// RAUHNACHT: gold and holly on a midnight indigo, the hairlines gilded.
+  /// Candle gold is "you", frost is the story voice, crimson is kept for the
+  /// Hunt and anything hostile, and success is a holly green — red and green
+  /// stay apart by role, never side by side as a pair to tell apart. Failure
+  /// moves to a rose so it never reads as the Hunt's crimson.
+  static const rauhnacht = CyPalette(
+    v0id: Color(0xFF05070F),
+    panel: Color(0xFF0C1022),
+    panelHi: Color(0xFF151A33),
+    rule: Color(0xFF3D3424),
+    cyan: Color(0xFFFFC547),
+    cyanDim: Color(0xFFA0711E),
+    magenta: Color(0xFFFF2E4C),
+    magentaDim: Color(0xFF7E1426),
+    amber: Color(0xFFD2ECFF),
+    green: Color(0xFF45E88A),
+    red: Color(0xFFFF6CB9),
+    ghost: Color(0xFF474D6A),
+    ink: Color(0xFFF4F1EA),
+    inkDim: Color(0xFF9A9FB8),
+  );
 }
 
 /// The whole app draws from this palette. Nothing else defines raw colours.

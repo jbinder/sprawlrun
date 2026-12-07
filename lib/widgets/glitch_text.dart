@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,8 @@ import '../theme/season.dart';
 ///
 /// Under SAMHAIN PROTOCOL the tear becomes a haunting: instead of splitting
 /// sideways into colour, the text sheds pale copies of itself that rise off it
-/// and fade, as if something were leaving it.
+/// and fade, as if something were leaving it. Under RAUHNACHT the letters are
+/// frosted along their tops, and the tear is a glint of light across them.
 class GlitchText extends StatefulWidget {
   const GlitchText(
     this.text, {
@@ -137,20 +139,335 @@ class _GlitchTextState extends State<GlitchText> with SingleTickerProviderStateM
             // it is. _offset falls as the glitch plays out, so they sink back.
             layer(Cy.green, 0.3 * _offset, dy: -2.4 * _offset, alpha: 0.05 * _offset),
             layer(Cy.magenta, -0.2 * _offset, dy: -1.2 * _offset, alpha: 0.08 * _offset),
+          ] else if (Season.active == Season.rauhnacht) ...[
+            // Nothing beside the text: the glint plays inside the ice.
           ] else ...[
             layer(Cy.magenta, -_offset),
             layer(Cy.cyan, _offset),
           ],
-        Text(
-          widget.text,
-          style: style,
-          textAlign: widget.textAlign,
-          maxLines: widget.maxLines,
-          overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
-        ),
+        if (Season.active == Season.rauhnacht)
+          _frosted(context, style)
+        else
+          Text(
+            widget.text,
+            style: style,
+            textAlign: widget.textAlign,
+            maxLines: widget.maxLines,
+            overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
+          ),
       ],
     );
   }
+
+  /// Under RAUHNACHT the letters are frozen: rime crusted over their upper
+  /// half, snow lying along their tops and icicles hanging from a few, the
+  /// rest warming to candle gold at their foot. A glitch becomes a glint of
+  /// light running across them that sets the ice sparkling.
+  Widget _frosted(BuildContext context, TextStyle style) {
+    final resolved = DefaultTextStyle.of(context).style.merge(style);
+    final ink = resolved.color ?? Cy.ink;
+    final scaler = MediaQuery.textScalerOf(context);
+    final probe = TextPainter(
+      text: TextSpan(text: 'X', style: resolved),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+    )..layout();
+    final line = probe.preferredLineHeight;
+    probe.dispose();
+    // The copies layered on top carry no glow, or the ice would form in the
+    // halo around the letters rather than on them.
+    Widget text({bool bare = false}) => Text(
+      widget.text,
+      style: bare ? style.copyWith(shadows: const []) : style,
+      textAlign: widget.textAlign,
+      maxLines: widget.maxLines,
+      overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
+    );
+    final fontSize = scaler.scale(resolved.fontSize ?? 14);
+    // Every per-line shader repeats down the text, so a title that wraps is
+    // frozen on each of its lines.
+    Shader perLine(List<Color> colors, List<double> stops, Rect bounds) => LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      tileMode: TileMode.repeated,
+      colors: colors,
+      stops: stops,
+    ).createShader(Rect.fromLTWH(0, 0, bounds.width, line));
+    // Steely ice at the top of the letters, deep enough for the rime to show
+    // on it, warming to candle gold at their foot.
+    final steel = Color.lerp(Cy.amber, Cy.rule, 0.5)!;
+    final body = ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (bounds) => perLine(
+        [steel, Color.lerp(steel, Cy.amber, 0.5)!, ink, Color.lerp(ink, Cy.cyan, 0.55)!],
+        const [0.2, 0.42, 0.66, 0.9],
+        bounds,
+      ),
+      child: text(),
+    );
+    // Rime: a crust of specks and tiny crystals inside the letters, thick at
+    // their tops and thinning out by the middle.
+    final tile = _Rime.tile(Cy.ink);
+    final rime = ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => perLine(
+        [Cy.ink, Cy.ink, Cy.ink.withValues(alpha: 0), Cy.ink.withValues(alpha: 0)],
+        const [0.0, 0.36, 0.72, 1.0],
+        bounds,
+      ),
+      child: ShaderMask(
+        blendMode: BlendMode.srcIn,
+        shaderCallback: (bounds) => ImageShader(tile, TileMode.repeated, TileMode.repeated, _Rime.scale),
+        child: text(bare: true),
+      ),
+    );
+    // Snow lying on the letters: a white copy lifted a hair, kept only at the
+    // top of each line, so it shows as a rim along every upper edge.
+    final snow = Positioned(
+      left: 0,
+      right: 0,
+      top: -fontSize * 0.11,
+      child: ShaderMask(
+        blendMode: BlendMode.srcIn,
+        shaderCallback: (bounds) => perLine(
+          [Cy.ink, Cy.ink, Cy.ink.withValues(alpha: 0), Cy.ink.withValues(alpha: 0)],
+          const [0.0, 0.3, 0.36, 1.0],
+          bounds,
+        ),
+        child: text(bare: true),
+      ),
+    );
+    // The glint: 0..1 across the text while a glitch plays out, else none.
+    final at = _offset > 0.05 ? _controller.value * 1.4 - 0.2 : null;
+    final ice = Positioned.fill(
+      child: IgnorePointer(
+        child: CustomPaint(
+          painter: _IcePainter(
+            text: widget.text,
+            style: resolved,
+            textAlign: widget.textAlign ?? TextAlign.start,
+            textDirection: Directionality.of(context),
+            maxLines: widget.maxLines,
+            scaler: scaler,
+            glint: at,
+          ),
+        ),
+      ),
+    );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        body,
+        Positioned.fill(child: rime),
+        snow,
+        if (at != null)
+          Positioned.fill(
+            child: ShaderMask(
+              blendMode: BlendMode.srcIn,
+              shaderCallback: (bounds) => LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [Cy.cyan.withValues(alpha: 0), Cy.ink, Cy.cyan.withValues(alpha: 0)],
+                stops: [(at - 0.15).clamp(0.0, 1.0), at.clamp(0.0, 1.0), (at + 0.15).clamp(0.0, 1.0)],
+              ).createShader(Offset.zero & bounds.size),
+              child: text(bare: true),
+            ),
+          ),
+        ice,
+      ],
+    );
+  }
+}
+
+/// The texture of rime: specks of ice and six-armed crystals on a faint
+/// milky ground, drawn once into a tile that repeats seamlessly.
+abstract final class _Rime {
+  static const double _size = 64;
+  static ui.Image? _tile;
+  static Color? _tileInk;
+
+  /// Drawn at twice the size and shown at half, so the specks stay fine.
+  static final scale = (Matrix4.identity()..scaleByDouble(0.5, 0.5, 1, 1)).storage;
+
+  /// The tile in [ink]; redrawn only when the palette's ink changes.
+  static ui.Image tile(Color ink) {
+    if (_tile != null && _tileInk == ink) return _tile!;
+    const px = _size * 2;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    canvas.drawRect(const Rect.fromLTWH(0, 0, px, px), Paint()..color = ink.withValues(alpha: 0.3));
+    final rnd = Random(1712);
+    final paint = Paint();
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    // Each mark is drawn at every wrap of the tile, so its edges meet.
+    void wrapped(void Function(Offset p) draw, Offset p) {
+      for (final dx in const [-px, 0.0, px]) {
+        for (final dy in const [-px, 0.0, px]) {
+          draw(p + Offset(dx, dy));
+        }
+      }
+    }
+
+    for (var i = 0; i < 380; i++) {
+      final p = Offset(rnd.nextDouble() * px, rnd.nextDouble() * px);
+      final r = 0.8 + rnd.nextDouble() * 1.6;
+      paint.color = ink.withValues(alpha: 0.35 + rnd.nextDouble() * 0.65);
+      wrapped((q) => canvas.drawCircle(q, r, paint), p);
+    }
+    for (var i = 0; i < 22; i++) {
+      final p = Offset(rnd.nextDouble() * px, rnd.nextDouble() * px);
+      final arm = 4 + rnd.nextDouble() * 6;
+      final turn = rnd.nextDouble() * pi / 3;
+      stroke
+        ..strokeWidth = 1.1
+        ..color = ink.withValues(alpha: 0.75 + rnd.nextDouble() * 0.25);
+      wrapped((q) {
+        for (var k = 0; k < 6; k++) {
+          final a = turn + k * pi / 3;
+          final dir = Offset(cos(a), sin(a));
+          final tip = q + dir * arm;
+          canvas.drawLine(q, tip, stroke);
+          // A pair of barbs half-way out, as a crystal grows them.
+          final mid = q + dir * arm * 0.55;
+          for (final side in const [-1.0, 1.0]) {
+            final b = a + side * pi / 4;
+            canvas.drawLine(mid, mid + Offset(cos(b), sin(b)) * arm * 0.32, stroke);
+          }
+        }
+      }, p);
+    }
+    final picture = recorder.endRecording();
+    _tile?.dispose();
+    _tile = picture.toImageSync(px.toInt(), px.toInt());
+    _tileInk = ink;
+    picture.dispose();
+    return _tile!;
+  }
+}
+
+/// Icicles hanging from the foot of a few letters, and, while the glint
+/// passes, a sparkle on each one it touches.
+///
+/// Lays the text out again the way [Text] does, to find where each letter
+/// stands. Only on letters whose foot reaches both corners, so an icicle never
+/// hangs from thin air under a V.
+class _IcePainter extends CustomPainter {
+  _IcePainter({
+    required this.text,
+    required this.style,
+    required this.textAlign,
+    required this.textDirection,
+    required this.maxLines,
+    required this.scaler,
+    required this.glint,
+  });
+
+  final String text;
+  final TextStyle style;
+  final TextAlign textAlign;
+  final TextDirection textDirection;
+  final int? maxLines;
+  final TextScaler scaler;
+  final double? glint;
+
+  static const _footed = 'ABDEHKLMNRSUXZ023568';
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textAlign: textAlign,
+      textDirection: textDirection,
+      maxLines: maxLines,
+      ellipsis: maxLines != null ? '\u2026' : null,
+      textScaler: scaler,
+    )..layout(maxWidth: size.width);
+    final lines = painter.computeLineMetrics();
+    final fontSize = scaler.scale(style.fontSize ?? 14);
+    final spacing = scaler.scale(style.letterSpacing ?? 0);
+    final ice = Paint();
+    final shine = Paint()
+      ..strokeWidth = max(0.6, fontSize * 0.02)
+      ..strokeCap = StrokeCap.round;
+    // A stable hash of the text, so the same title always grows the same ice.
+    var seed = 0x811c9dc5;
+    for (final unit in text.codeUnits) {
+      seed = ((seed ^ unit) * 0x01000193) & 0xffffffff;
+    }
+    for (var i = 0; i < text.length; i++) {
+      if (!_footed.contains(text[i].toUpperCase())) continue;
+      final roll = ((seed ^ (i * 2654435761)) * 0x01000193 & 0xffffffff) / 0xffffffff;
+      if (roll > 0.7) continue;
+      final boxes = painter.getBoxesForSelection(TextSelection(baseOffset: i, extentOffset: i + 1));
+      if (boxes.isEmpty) continue;
+      final box = boxes.first;
+      final baseline = lines
+          .where((l) => box.top < l.baseline && l.baseline <= box.bottom + 0.5)
+          .map((l) => l.baseline)
+          .firstOrNull;
+      if (baseline == null) continue;
+      final glyphRight = box.right - spacing;
+      final glyphWidth = glyphRight - box.left;
+      if (glyphWidth <= 0) continue;
+      // At the left or the right stem, and sometimes both.
+      final stems = [
+        if (roll < 0.36) box.left + glyphWidth * 0.12,
+        if (roll >= 0.18) glyphRight - glyphWidth * 0.12,
+      ];
+      for (final (k, x) in stems.indexed) {
+        final r = ((roll * 9973 + k * 0.37) % 1.0);
+        final length = fontSize * (0.24 + 0.4 * r);
+        final width = fontSize * (0.08 + 0.05 * r);
+        final top = baseline - fontSize * 0.02;
+        final tip = Offset(x + width * 0.1, top + length);
+        final icicle = Path()
+          ..moveTo(x - width / 2, top)
+          ..quadraticBezierTo(x - width * 0.3, top + length * 0.5, tip.dx, tip.dy)
+          ..quadraticBezierTo(x + width * 0.25, top + length * 0.45, x + width / 2, top)
+          ..close();
+        ice.shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Cy.amber.withValues(alpha: 0.95), Cy.amber.withValues(alpha: 0.25)],
+        ).createShader(Rect.fromLTWH(x - width, top, width * 2, length));
+        canvas.drawPath(icicle, ice);
+        shine.color = Cy.ink.withValues(alpha: 0.7);
+        canvas.drawLine(Offset(x - width * 0.15, top + length * 0.1), Offset(x - width * 0.05, top + length * 0.5), shine);
+        final at = glint;
+        if (at == null) continue;
+        // Lit as the glint passes over it.
+        final near = 1 - ((tip.dx / size.width - at).abs() * 7).clamp(0.0, 1.0);
+        if (near <= 0) continue;
+        _sparkle(canvas, tip, fontSize * 0.34 * near, Cy.ink.withValues(alpha: near));
+      }
+    }
+    painter.dispose();
+  }
+
+  /// A four-pointed glint of light.
+  static void _sparkle(Canvas canvas, Offset c, double r, Color color) {
+    final star = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx + r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy + r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx - r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy - r)
+      ..close();
+    canvas
+      ..drawCircle(c, r * 0.5, Paint()..color = color.withValues(alpha: color.a * 0.25))
+      ..drawPath(star, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_IcePainter old) =>
+      old.text != text ||
+      old.style != style ||
+      old.glint != glint ||
+      old.maxLines != maxLines ||
+      old.textAlign != textAlign ||
+      old.scaler != scaler;
 }
 
 /// Reveals text character by character, like a terminal printing it.

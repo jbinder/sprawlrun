@@ -51,6 +51,18 @@ void main(List<String> args) {
     'mission_success': samhainMissionSuccess(),
   };
 
+  // RAUHNACHT's, the same way. The list must match `Season.sfxVariants` too.
+  final rauhnacht = <String, List<double>>{
+    'drone': rauhnachtDrone(),
+    'comm_open': rauhnachtCommOpen(),
+    'comm_close': rauhnachtCommClose(),
+    'chase_start': rauhnachtChaseStart(),
+    'chase_clear': rauhnachtChaseClear(),
+    'goal_reached': rauhnachtGoalReached(),
+    'unlock': rauhnachtUnlock(),
+    'mission_success': rauhnachtMissionSuccess(),
+  };
+
   void write(Directory dir, Map<String, List<double>> sounds) {
     dir.createSync(recursive: true);
     sounds.forEach((name, samples) {
@@ -63,7 +75,8 @@ void main(List<String> args) {
 
   write(outDir, bank);
   write(Directory('${outDir.path}/samhain'), samhain);
-  stdout.writeln('Generated ${bank.length + samhain.length} sounds.');
+  write(Directory('${outDir.path}/rauhnacht'), rauhnacht);
+  stdout.writeln('Generated ${bank.length + samhain.length + rauhnacht.length} sounds.');
 }
 
 // ---------------------------------------------------------------------------
@@ -387,6 +400,175 @@ List<double> samhainMissionSuccess() {
   buf.add(sine(freq: 349.2, duration: 1.0), env: adsr(0.15, 0.2, 0.7, 0.5, 1.0), gain: 0.16);
   buf.add(sine(freq: 370.0, duration: 1.8), env: adsr(0.3, 0.3, 0.7, 1.0, 1.8), gain: 0.18, at: 0.9);
   buf.add(bell(freq: 587.3, duration: 2.0), gain: 0.2, at: 0.9);
+  return buf.samples;
+}
+
+// -- RAUHNACHT -----------------------------------------------------------------
+
+/// The bed, snowed in: wind in gusts over a low open fifth, a far sleigh bell
+/// now and then, and one church bell a long way off per loop.
+List<double> rauhnachtDrone() {
+  const dur = 6.0;
+  final buf = Buffer(dur);
+  for (final f in [55.0, 82.4, 110.0]) {
+    buf.add(sine(freq: f, duration: dur), env: adsr(1.2, 0.5, 0.9, 1.5, dur), gain: 0.14);
+  }
+  final wind = hiss(dur, seed: 1225);
+  final gust = List<double>.generate(wind.length, (i) {
+    final t = i / kSampleRate;
+    return wind[i] * (0.35 + 0.65 * pow(0.5 + 0.5 * sin(2 * pi * t / dur * 2 + 0.4), 2));
+  });
+  buf.add(gust, env: adsr(1.5, 0.5, 0.9, 1.5, dur), gain: 0.32);
+  buf.add(noise(dur, seed: 1226, lowpass: 0.03), env: adsr(1.5, 0.5, 0.9, 1.5, dur), gain: 0.35);
+  buf.add(jingle(0.5, seed: 12), gain: 0.05, at: 1.4);
+  buf.add(bell(freq: 146.8, duration: 2.8), gain: 0.07, at: 3.0);
+  return buf.samples;
+}
+
+/// Squelch-open, wintered: a shake of sleigh bells over a breath of static.
+List<double> rauhnachtCommOpen() {
+  final buf = Buffer(0.55);
+  buf.add(noise(0.06, seed: 17, lowpass: 0.3), env: perc(0.002, 0.06), gain: 0.35);
+  buf.add(jingle(0.4, seed: 21), gain: 0.55, at: 0.03);
+  buf.add(sine(freq: 1760, duration: 0.3), env: perc(0.004, 0.3), gain: 0.12, at: 0.08);
+  return buf.samples;
+}
+
+/// Squelch-close, wintered: one last bell, falling away into the wind.
+List<double> rauhnachtCommClose() {
+  final buf = Buffer(0.5);
+  buf.add(jingle(0.2, seed: 33, density: 0.5), gain: 0.4);
+  buf.add(sweepSine(from: 1320, to: 660, duration: 0.25), env: perc(0.004, 0.25), gain: 0.15, at: 0.05);
+  buf.add(hiss(0.2, seed: 37), env: perc(0.01, 0.2), gain: 0.35, at: 0.25);
+  return buf.samples;
+}
+
+/// The Hunt is out: a low horn swelling, chains shaken and cowbells closing in
+/// over a heartbeat.
+List<double> rauhnachtChaseStart() {
+  final buf = Buffer(2.0);
+  for (final (f, g) in [(73.4, 0.14), (110.0, 0.1), (73.9, 0.1)]) {
+    buf.add(saw(freq: f, duration: 1.6), env: adsr(0.35, 0.3, 0.8, 0.5, 1.6), gain: g);
+  }
+  for (final at in [0.0, 0.3, 0.8, 1.1]) {
+    buf.add(sweepSine(from: 88, to: 42, duration: 0.2), env: perc(0.004, 0.2), gain: 0.42, at: at);
+  }
+  buf.add(chains(1.2, seed: 5), gain: 0.5, at: 0.35);
+  final rnd = Random(66);
+  for (var i = 0; i < 7; i++) {
+    buf.add(cowbell(560 + rnd.nextDouble() * 220, 0.35), gain: 0.12 + 0.03 * i, at: 0.45 + i * 0.17 + rnd.nextDouble() * 0.05);
+  }
+  return buf.samples;
+}
+
+/// Shaken off: a glockenspiel falling to rest in D major, and the wind again.
+List<double> rauhnachtChaseClear() {
+  final buf = Buffer(2.2);
+  const notes = [1174.7, 880.0, 740.0, 587.3];
+  for (var i = 0; i < notes.length; i++) {
+    buf.add(glock(notes[i], 1.2), gain: 0.32, at: i * 0.13);
+  }
+  buf.add(sine(freq: 146.8, duration: 1.4), env: perc(0.05, 1.4), gain: 0.22, at: 0.5);
+  buf.add(hiss(1.0, seed: 41), env: adsr(0.3, 0.2, 0.6, 0.4, 1.0), gain: 0.15, at: 0.9);
+  return buf.samples;
+}
+
+/// Target met: a church bell, and sleigh bells over a rising major triad.
+List<double> rauhnachtGoalReached() {
+  final buf = Buffer(2.4);
+  buf.add(bell(freq: 146.8, duration: 2.4), gain: 0.3);
+  const notes = [587.3, 740.0, 880.0, 1174.7];
+  for (var i = 0; i < notes.length; i++) {
+    buf.add(glock(notes[i], 1.2), gain: 0.24, at: 0.08 + i * 0.09);
+  }
+  buf.add(jingle(0.6, seed: 52), gain: 0.25, at: 0.3);
+  return buf.samples;
+}
+
+/// A music box, wound tight: an up-and-over phrase in D major, slightly out of
+/// true the way a cheap comb is. An original figure, no carol.
+List<double> rauhnachtUnlock() {
+  final buf = Buffer(2.0);
+  const notes = [587.3, 740.0, 880.0, 1174.7, 1108.7, 880.0, 1318.5];
+  for (var i = 0; i < notes.length; i++) {
+    final warp = 1 + 0.004 * sin(i * 1.7);
+    final at = i * 0.12 + (i == notes.length - 1 ? 0.08 : 0);
+    buf.add(sine(freq: notes[i] * warp, duration: 1.0), env: perc(0.002, 1.0), gain: 0.25, at: at);
+    buf.add(sine(freq: notes[i] * warp * 3.98, duration: 0.3), env: perc(0.002, 0.3), gain: 0.06, at: at);
+  }
+  return buf.samples;
+}
+
+/// Delivered: a warm D major chord over a crackling fire, and a bell.
+List<double> rauhnachtMissionSuccess() {
+  final buf = Buffer(3.0);
+  for (final f in [146.8, 220.0, 293.7, 370.0, 440.0]) {
+    buf.add(saw(freq: f, duration: 2.6), env: adsr(0.2, 0.3, 0.6, 1.0, 2.6), gain: 0.06);
+    buf.add(sine(freq: f, duration: 2.6), env: adsr(0.2, 0.3, 0.7, 1.0, 2.6), gain: 0.12);
+  }
+  buf.add(crackle(2.8, seed: 9), gain: 0.4);
+  buf.add(bell(freq: 587.3, duration: 2.2), gain: 0.2, at: 0.6);
+  buf.add(jingle(0.5, seed: 64), gain: 0.15, at: 0.2);
+  return buf.samples;
+}
+
+/// Sleigh bells: a quick cluster of tiny, high, short-lived bells. [density]
+/// thins it out.
+List<double> jingle(double duration, {int seed = 0, double density = 1.0}) {
+  final buf = Buffer(duration + 0.2);
+  final rnd = Random(seed);
+  final count = (duration * 40 * density).round();
+  for (var i = 0; i < count; i++) {
+    final f = 2600 + rnd.nextDouble() * 2200;
+    final at = rnd.nextDouble() * duration;
+    buf.add(bell(freq: f, duration: 0.12), gain: 0.25 + rnd.nextDouble() * 0.3, at: at);
+  }
+  return buf.samples;
+}
+
+/// A glockenspiel bar: bright, with the bar's high, inharmonic second mode.
+List<double> glock(double freq, double duration) {
+  final buf = Buffer(duration);
+  buf.add(sine(freq: freq, duration: duration), env: perc(0.001, duration), gain: 0.8);
+  buf.add(sine(freq: freq * 2.76, duration: duration * 0.3), env: perc(0.001, duration * 0.3), gain: 0.25);
+  return buf.samples;
+}
+
+/// A cowbell: two clashing square tones, hollow and short.
+List<double> cowbell(double freq, double duration) {
+  final buf = Buffer(duration);
+  buf.add(square(freq: freq, duration: duration, pulseWidth: 0.5), env: perc(0.001, duration), gain: 0.5);
+  buf.add(square(freq: freq * 1.48, duration: duration, pulseWidth: 0.5), env: perc(0.001, duration * 0.7), gain: 0.35);
+  return buf.samples;
+}
+
+/// Chains shaken: bursts of metallic clinks, each a short bright noise ping.
+List<double> chains(double duration, {int seed = 0}) {
+  final buf = Buffer(duration + 0.1);
+  final rnd = Random(seed);
+  var t = 0.0;
+  while (t < duration) {
+    final len = 0.015 + rnd.nextDouble() * 0.03;
+    final ping = hiss(len, seed: rnd.nextInt(9999));
+    buf.add(ping, env: perc(0.0005, len), gain: 0.4 + rnd.nextDouble() * 0.6, at: t);
+    buf.add(sine(freq: 3000 + rnd.nextDouble() * 2500, duration: len), env: perc(0.0005, len), gain: 0.12, at: t);
+    // Shaken in fistfuls: clusters with gaps between them.
+    t += rnd.nextDouble() < 0.2 ? 0.08 + rnd.nextDouble() * 0.1 : 0.01 + rnd.nextDouble() * 0.025;
+  }
+  return buf.samples;
+}
+
+/// A fire: a soft roar with pops of different sizes scattered through it.
+List<double> crackle(double duration, {int seed = 0}) {
+  final buf = Buffer(duration);
+  buf.add(noise(duration, seed: seed, lowpass: 0.02), env: adsr(0.3, 0.3, 0.8, 0.8, duration), gain: 0.5);
+  final rnd = Random(seed + 1);
+  var t = 0.05;
+  while (t < duration - 0.1) {
+    final len = 0.004 + rnd.nextDouble() * 0.012;
+    buf.add(noise(len, seed: rnd.nextInt(9999), lowpass: 0.4 + rnd.nextDouble() * 0.5), env: perc(0.0003, len), gain: 0.2 + pow(rnd.nextDouble(), 3) * 0.9, at: t);
+    t += 0.02 + pow(rnd.nextDouble(), 2) * 0.18;
+  }
   return buf.samples;
 }
 

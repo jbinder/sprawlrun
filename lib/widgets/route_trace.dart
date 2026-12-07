@@ -7,6 +7,7 @@ import '../theme/cyber_palette.dart';
 import '../theme/season.dart';
 import '../theme/cyber_theme.dart';
 import '../l10n/l10n.dart';
+import 'backdrop.dart' show paintCandle;
 
 /// Draws the GPS trace as a neon filament on a grid.
 ///
@@ -187,9 +188,12 @@ class _TracePainter extends CustomPainter {
   final Color accent;
 
   /// Under SAMHAIN PROTOCOL the filament is ectoplasm, the start a candle, the
-  /// finish a headstone, and the replay's head a wisp with a tail.
+  /// finish a headstone, and the replay's head a wisp with a tail. Under
+  /// RAUHNACHT it is frost, the start an Advent candle and the finish a sealed
+  /// letter: the delivery made.
   final Season? season;
   bool get _samhain => season == Season.samhain;
+  bool get _rauhnacht => season == Season.rauhnacht;
 
   /// How much of the filament is drawn, 0 to 1.
   final double progress;
@@ -250,7 +254,7 @@ class _TracePainter extends CustomPainter {
         ..strokeWidth = 7
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round
-        ..color = (_samhain ? Cy.green : accent).withValues(alpha: _samhain ? 0.26 : 0.18)
+        ..color = (_samhain ? Cy.green : (_rauhnacht ? Cy.amber : accent)).withValues(alpha: _samhain ? 0.26 : 0.18)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, _samhain ? 9 : 6),
     );
     canvas.drawPath(
@@ -260,7 +264,7 @@ class _TracePainter extends CustomPainter {
         ..strokeWidth = 2.2
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round
-        ..color = _samhain ? Cy.green : accent,
+        ..color = _samhain ? Cy.green : (_rauhnacht ? Cy.amber : accent),
     );
 
     final start = project(trace.first);
@@ -270,6 +274,15 @@ class _TracePainter extends CustomPainter {
         _wisp(canvas, head, path);
       } else {
         _headstone(canvas, project(trace.last));
+      }
+      return;
+    }
+    if (_rauhnacht) {
+      paintCandle(canvas, start, 20, 1, 0.6);
+      if (head != null) {
+        _wisp(canvas, head, path);
+      } else {
+        _letter(canvas, project(trace.last));
       }
       return;
     }
@@ -318,6 +331,27 @@ class _TracePainter extends CustomPainter {
     canvas
       ..drawCircle(at + const Offset(0, -10), 7, Paint()..color = Cy.amber.withValues(alpha: 0.25))
       ..drawPath(flame, Paint()..color = Cy.amber);
+  }
+
+  /// A sealed envelope, where the run ended: delivered.
+  void _letter(Canvas canvas, Offset at) {
+    final rect = Rect.fromCenter(center: at + const Offset(0, -6), width: 17, height: 12);
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeJoin = StrokeJoin.round
+      ..color = Cy.amber;
+    canvas
+      ..drawRect(rect, Paint()..color = Cy.panelHi)
+      ..drawRect(rect, line)
+      ..drawPath(
+        Path()
+          ..moveTo(rect.left, rect.top)
+          ..lineTo(rect.center.dx, rect.center.dy + 1)
+          ..lineTo(rect.right, rect.top),
+        line,
+      )
+      ..drawCircle(Offset(rect.center.dx, rect.center.dy + 1), 2.6, Paint()..color = Cy.magenta);
   }
 
   /// A round-topped headstone with a cross cut in it, where the run ended.

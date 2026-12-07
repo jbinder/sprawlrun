@@ -699,7 +699,28 @@ class PseudoL extends L {
   String get samhainLineLate => pseudo(_en.samhainLineLate);
 
   @override
+  String get rauhnachtLineNight => pseudo(_en.rauhnachtLineNight);
+
+  @override
+  String get rauhnachtLineDawn => pseudo(_en.rauhnachtLineDawn);
+
+  @override
+  String get rauhnachtLineMorning => pseudo(_en.rauhnachtLineMorning);
+
+  @override
+  String get rauhnachtLineAfternoon => pseudo(_en.rauhnachtLineAfternoon);
+
+  @override
+  String get rauhnachtLineEvening => pseudo(_en.rauhnachtLineEvening);
+
+  @override
+  String get rauhnachtLineLate => pseudo(_en.rauhnachtLineLate);
+
+  @override
   String get salutationSamhain => pseudo(_en.salutationSamhain);
+
+  @override
+  String get salutationRauhnacht => pseudo(_en.salutationRauhnacht);
 
   @override
   String get salutationNight => pseudo(_en.salutationNight);
@@ -721,6 +742,15 @@ class PseudoL extends L {
 
   @override
   String get seasonLastDays => pseudo(_en.seasonLastDays);
+
+  @override
+  String get seasonLastDaysRauhnacht => pseudo(_en.seasonLastDaysRauhnacht);
+
+  @override
+  String missionOpensOn(String date) => pseudo(_en.missionOpensOn(date));
+
+  @override
+  String missionOpensOnHint(String date) => pseudo(_en.missionOpensOnHint(date));
 
   @override
   String openPack(String pack) => pseudo(_en.openPack(pack));
@@ -1920,6 +1950,36 @@ class PseudoL extends L {
   String get achSamhainYears2Desc => pseudo(_en.achSamhainYears2Desc);
 
   @override
+  String get achRn1Title => pseudo(_en.achRn1Title);
+
+  @override
+  String get achRn1Desc => pseudo(_en.achRn1Desc);
+
+  @override
+  String get achRn6Title => pseudo(_en.achRn6Title);
+
+  @override
+  String get achRn6Desc => pseudo(_en.achRn6Desc);
+
+  @override
+  String get achChristmasEveTitle => pseudo(_en.achChristmasEveTitle);
+
+  @override
+  String get achChristmasEveDesc => pseudo(_en.achChristmasEveDesc);
+
+  @override
+  String get achRauhnacht5Title => pseudo(_en.achRauhnacht5Title);
+
+  @override
+  String get achRauhnacht5Desc => pseudo(_en.achRauhnacht5Desc);
+
+  @override
+  String get achRauhnachtYears2Title => pseudo(_en.achRauhnachtYears2Title);
+
+  @override
+  String get achRauhnachtYears2Desc => pseudo(_en.achRauhnachtYears2Desc);
+
+  @override
   String get achWalkFirstTitle => pseudo(_en.achWalkFirstTitle);
 
   @override
@@ -2245,6 +2305,18 @@ class PseudoL extends L {
 
   @override
   String get release0100Themes => pseudo(_en.release0100Themes);
+
+  @override
+  String get release0110Name => pseudo(_en.release0110Name);
+
+  @override
+  String get release0110Season => pseudo(_en.release0110Season);
+
+  @override
+  String get release0110Song => pseudo(_en.release0110Song);
+
+  @override
+  String get release0110Achievements => pseudo(_en.release0110Achievements);
 
   @override
   String get rigTitle => pseudo(_en.rigTitle);

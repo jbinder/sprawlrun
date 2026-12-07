@@ -45,6 +45,7 @@ flutter:
     - assets/songs/
     - assets/sfx/
     - assets/sfx/samhain/
+    - assets/sfx/rauhnacht/
 
   fonts:
     # Display face — signage, headers, the "chrome" of the UI.

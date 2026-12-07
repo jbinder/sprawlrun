@@ -1,0 +1,1679 @@
+{
+  "@@locale": "en",
+  "tagline": "Six deliveries through the longest nights. Twenty-two years of letters, and twelve nights before they burn.",
+  "@tagline": {
+    "description": "One line under the campaign's name (RAUHNACHT) in the pack list."
+  },
+  "signals.reminder.0": "Snow on the lowland line and the streets are empty. Good night for a courier. Bad night to stay indoors.",
+  "@signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.1": "Good evening. There is post waiting. There is always post waiting. Tonight would be a lovely night to collect some.",
+  "@signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.2": "Everyone's at the winter market fighting over the last plastic trees. The roads are yours. Go and take them.",
+  "@signals.reminder.2": {
+    "description": "PACHINKO. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.3": "The nights are as long as they get. Use one. Run while the candles are still in the windows.",
+  "@signals.reminder.3": {
+    "description": "KESTREL. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.4": "Reminder. A courier in motion is a courier who is not being written off. I say that with affection.",
+  "@signals.reminder.4": {
+    "description": "POSTMASTER. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.5": "Stilt Market's lit up all week. Run past it. Wave at the fish stall. They'll wave back, eventually.",
+  "@signals.reminder.5": {
+    "description": "MARROW. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.6": "Request show tonight. You can request a song by going for a run. That's not how requests work. Go anyway.",
+  "@signals.reminder.6": {
+    "description": "WREN. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.7": "Reminder. Seasonal conditions in effect. Surfaces may be icy. Living citizens are encouraged to remain in motion, carefully.",
+  "@signals.reminder.7": {
+    "description": "SYSTEM. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.8": "Cold enough to see your breath. That's how you know you're working. Get out there.",
+  "@signals.reminder.8": {
+    "description": "KESTREL. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.reminder.9": "Somebody's selling mulled wine from a drone. It delivers. It also delivers you to hospital. Run instead.",
+  "@signals.reminder.9": {
+    "description": "PACHINKO. Nudges the runner to go out. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.0": "The Concession's put the star on Vantar Tower again. You can see it from every district. That's the point, apparently.",
+  "@signals.ambient.0": {
+    "description": "PACHINKO. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.1": "Inventory note. Received today: two hundred letters to people who have moved, nine gloves and one wedding ring. I am looking after the ring.",
+  "@signals.ambient.1": {
+    "description": "POSTMASTER. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.2": "Saw a delivery drone in a Santa hat get mugged by seagulls. They took the hat and left the parcel. Priorities.",
+  "@signals.ambient.2": {
+    "description": "PACHINKO. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.3": "My radiator only works if you hit it on the left. I've started calling it by name. It doesn't help. I keep doing it.",
+  "@signals.ambient.3": {
+    "description": "KESTREL. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.4": "The sea froze at the edges last night. First time in years. Salvage is easier when the water stands still. Colder, too.",
+  "@signals.ambient.4": {
+    "description": "MARROW. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.5": "Null Tide holiday schedule. Carols, pirated. Weather, made up. News, true. Same as always, but with bells.",
+  "@signals.ambient.5": {
+    "description": "WREN. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.6": "A child has posted a letter to the North Pole. I have forwarded it to the most northerly address on file, a car wash. I hope they rise to it.",
+  "@signals.ambient.6": {
+    "description": "POSTMASTER. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.7": "Seasonal notice. Concession festive lighting is now active across the dry districts. Lowland service will follow as capacity allows.",
+  "@signals.ambient.7": {
+    "description": "SYSTEM. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.8": "Night market's doing roast chestnuts, roast almonds and something roasted the man won't name. All three smell amazing.",
+  "@signals.ambient.8": {
+    "description": "PACHINKO. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.9": "The Concession wishes all residents a bright and connected season. Bright, and connected. Please celebrate responsibly.",
+  "@signals.ambient.9": {
+    "description": "VANTAR. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.10": "Somebody hung a wreath on my door. No note. In this city that's either kindness or surveillance. I've decided it's kindness.",
+  "@signals.ambient.10": {
+    "description": "KESTREL. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.11": "The step at the side door has been reported again. Twelfth report. I have put a sprig of holly on it as a warning. It is not a solution.",
+  "@signals.ambient.11": {
+    "description": "POSTMASTER. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.12": "Marrow's knitting. Don't tell him I told you. It's a scarf, it's very long, and I think it's for Levee. Levee doesn't have a neck.",
+  "@signals.ambient.12": {
+    "description": "WREN. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.13": "Wren's put tinsel on the antennas. The signal's terrible. She says it's worth it. I'm not arguing with a sixteen-year-old at Christmas.",
+  "@signals.ambient.13": {
+    "description": "MARROW. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.14": "Advent calendar at the clinic. Every door has a vitamin behind it. I'm told that isn't festive. I'm told a lot of things.",
+  "@signals.ambient.14": {
+    "description": "PACHINKO. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.15": "Weather. Snow overnight, lying in the lowlands. Ice at the canal edges. Visibility poor. Excellent for running, poor for everything else.",
+  "@signals.ambient.15": {
+    "description": "SYSTEM. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.16": "Sorting tonight to a recording of bells. I find it helps. It is a very old recording. So am I.",
+  "@signals.ambient.16": {
+    "description": "POSTMASTER. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.17": "Saw a kid give his gloves to a busker on the tram platform, then walk home with his hands in his pockets, proud as anything. City's not all bad.",
+  "@signals.ambient.17": {
+    "description": "KESTREL. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.18": "Water temperature, two degrees. High tide at nine. I have been asked to wish you a merry season. I wish you a merry season.",
+  "@signals.ambient.18": {
+    "description": "LEVEE. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.19": "Paper lanterns going up in the lowland windows. Kestrel won't tell me what they're for. Which tells me what they're for.",
+  "@signals.ambient.19": {
+    "description": "PACHINKO. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.20": "Out on the Mile tonight? The stilt bakery's giving away its broken biscuits. All of them are broken. On purpose. Good people.",
+  "@signals.ambient.20": {
+    "description": "WREN. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.ambient.21": "Most letters this season are lists of wishes. I file them under hope. It is a very full shelf. I have added another.",
+  "@signals.ambient.21": {
+    "description": "POSTMASTER. Unprompted chatter from the city. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "signals.debrief.met.0": "Week's in. You ran it through the snow. That counts double, in my books.",
+  "@signals.debrief.met.0": {
+    "description": "KESTREL. The weekly target was met. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "signals.debrief.met.1": "Target delivered, on time. A rare thing this season. Thank you.",
+  "@signals.debrief.met.1": {
+    "description": "POSTMASTER. The weekly target was met. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "signals.debrief.missed.0": "Short this week. Cold makes everyone slow. There's still night left. Use it.",
+  "@signals.debrief.missed.0": {
+    "description": "KESTREL. The weekly target was missed. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "signals.debrief.missed.1": "Not quite there. Overdue is not the same as lost. I would know.",
+  "@signals.debrief.missed.1": {
+    "description": "POSTMASTER. The weekly target was missed. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "signals.debrief.idle.0": "Nothing from you this week. The candles are lit. Somebody should be out past them.",
+  "@signals.debrief.idle.0": {
+    "description": "KESTREL. No runs at all this week. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "signals.debrief.idle.1": "No movement logged this week. Retry scheduled. I am very patient.",
+  "@signals.debrief.idle.1": {
+    "description": "POSTMASTER. No runs at all this week. Opens the weekly debrief notification; the app appends the week's figures after it. Say nothing specific about the numbers. At most 90 characters."
+  },
+  "rn01.title": "Undeliverable",
+  "@rn01.title": {
+    "description": "The title of operation SIDE DOOR (rn01), shown under its codename."
+  },
+  "rn01.objective": "Carry one letter out of the Dead Letter Office, twenty-two years late.",
+  "@rn01.objective": {
+    "description": "One line: what the runner does in operation SIDE DOOR (rn01)."
+  },
+  "rn01.brief": "Every December the Concession closes its books. Whatever its couriers could not deliver this year goes down to the Dead Letter Office under the old central post, and on Twelfth Night whatever nobody has claimed is burned. The Concession calls it the year-end write-off.\n\nLast night something in the Dead Letter Office asked for Kestrel by name. It used Lantern's old courier account to do it. Kestrel has a side door, a key that should not still work, and one letter to carry, and she would like to know how a post office knows who Lantern was.",
+  "@rn01.brief": {
+    "description": "The briefing of operation SIDE DOOR (rn01), read before the run."
+  },
+  "rn01.debrief": "The letter was twenty-two years late, and it still found him. Marrow read it twice on the Stilt Market steps and put it in his coat with the charts, where the water cannot reach. Postmaster logged it as delivered, and said it had been waiting a long time to use that word.",
+  "@rn01.debrief": {
+    "description": "Shown after operation SIDE DOOR (rn01) is completed."
+  },
+  "rn01.codex.cdx_dead_letters.title": "The Dead Letter Office",
+  "@rn01.codex.cdx_dead_letters.title": {
+    "description": "The title of a codex entry found in operation SIDE DOOR (rn01). Keep it as it is if it is a name."
+  },
+  "category.INFRASTRUCTURE": "INFRASTRUCTURE",
+  "@category.INFRASTRUCTURE": {
+    "description": "A section heading in the codex, set in capitals. Short: one or two words."
+  },
+  "rn01.codex.cdx_dead_letters.body": "Three floors under the old central post, where the Concession sends everything it cannot deliver: wrong addresses, dead addresses, addresses that are under water now. On Twelfth Night whatever is still unclaimed is incinerated and written off against the year. The building has been due for demolition for a decade. Nobody has signed the order, and the caretaker has never reminded them.",
+  "@rn01.codex.cdx_dead_letters.body": {
+    "description": "A codex entry about \"The Dead Letter Office\", read at leisure."
+  },
+  "rn01.codex.cdx_long_night.title": "The Long Night",
+  "@rn01.codex.cdx_long_night.title": {
+    "description": "The title of a codex entry found in operation SIDE DOOR (rn01). Keep it as it is if it is a name."
+  },
+  "category.HISTORY": "HISTORY",
+  "@category.HISTORY": {
+    "description": "A section heading in the codex, set in capitals. Short: one or two words."
+  },
+  "rn01.codex.cdx_long_night.body": "Twenty-two years ago, on the winter solstice, the lowland districts lost power for three nights in a hard frost. The official report blamed ice on the transmission lines and ran to four pages. The death toll was revised twice and then stopped being revised. In the lowlands people still put a candle in the window on the twenty-first, and do not say who it is for.",
+  "@rn01.codex.cdx_long_night.body": {
+    "description": "A codex entry about \"The Long Night\", read at leisure."
+  },
+  "rn01.rn01_b0.headline": "CHANNEL OPEN",
+  "@rn01.rn01_b0.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b0. Capitals, two or three words."
+  },
+  "rn01.rn01_b0.0": "Channel's up. You're at the side door of the old central post. Somebody has hung a wreath on it. Plastic. Half the lights work.",
+  "@rn01.rn01_b0.0": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b0.1": "Good evening. Please mind the step. The step has been reported eleven times and repaired never. The wreath was me. The door looked lonely.",
+  "@rn01.rn01_b0.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b0.2": "That's the voice. It calls itself Postmaster. It has run the dead letter office since before either of us had a callsign.",
+  "@rn01.rn01_b0.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b1.0": "Everything this city cannot deliver comes down here. Wrong address. No address. An address that has since been demolished.",
+  "@rn01.rn01_b1.0": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b1.1": "On Twelfth Night the Concession writes it all off. Their phrase. I would call it a fire, but I am not paid to call it anything.",
+  "@rn01.rn01_b1.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b1.2": "And you used a dead woman's account to ask for a runner. Why?",
+  "@rn01.rn01_b1.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b1.3": "Because some of these are overdue. There is one in your jacket now. I started with the smallest.",
+  "@rn01.rn01_b1.3": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b2.headline": "ITEM RECEIVED",
+  "@rn01.rn01_b2.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b2. Capitals, two or three words."
+  },
+  "rn01.rn01_b2.0": "Item scanned. Class, personal letter. Status, undeliverable. Retry count, twenty-one.",
+  "@rn01.rn01_b2.0": {
+    "description": "SYSTEM, in operation SIDE DOOR (rn01), scene rn01_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b2.1": "Handwritten, partly in crayon. On the back there is a drawing of a tree with far too many baubles. The envelope says: to Dad, at the substation.",
+  "@rn01.rn01_b2.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b2.2": "Twenty-one retries. That's one a year.",
+  "@rn01.rn01_b2.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b2.3": "Yes. I have been very patient with it.",
+  "@rn01.rn01_b2.3": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b3.headline": "NINSEI WINTER MARKET",
+  "@rn01.rn01_b3.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b3. Capitals, two or three words."
+  },
+  "rn01.rn01_b3.0": "Kestrel, your runner's cutting through the winter market. Tell them to mind the chestnut man. He throws the burnt ones at drones.",
+  "@rn01.rn01_b3.0": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b3.1": "There's mulled wine coming out of a coolant drum. I'm told it's fine. I'm told that by the man selling it.",
+  "@rn01.rn01_b3.1": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b3.2": "Pachinko's on the street cameras tonight. I didn't ask him. He came with the snow.",
+  "@rn01.rn01_b3.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b4.0": "Postmaster. Read me the postmark.",
+  "@rn01.rn01_b4.0": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b4.1": "The twenty-first of December, twenty-two years ago. Lowland sorting office, closed the following spring.",
+  "@rn01.rn01_b4.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b4.2": "The Long Night. Three nights of hard frost with the lowlands dark. The city said the grid failed. The city said a lot of things that winter.",
+  "@rn01.rn01_b4.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b5.0": "Carol singers on the tram platform. Six maintenance drones and one old man, the same carol in two different keys. The old man is winning.",
+  "@rn01.rn01_b5.0": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b5.1": "I know that carol. It was on the Christmas stamps the year this letter was posted. Three choirboys, very badly printed. I was fond of them.",
+  "@rn01.rn01_b5.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.headline": "SORTING DRONE",
+  "@rn01.rn01_b6.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b6. Capitals, two or three words."
+  },
+  "rn01.rn01_b6.0": "Alert. Concession sorting drone on your heading. It has flagged an item leaving without a manifest.",
+  "@rn01.rn01_b6.0": {
+    "description": "SYSTEM, in operation SIDE DOOR (rn01), scene rn01_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.1": "That is partly my fault. I filed the letter as still in the building. The drone disagrees. Please outrun my paperwork.",
+  "@rn01.rn01_b6.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.2": "It's got a red light and a little bell on it. Somebody in Concession marketing thinks that's festive.",
+  "@rn01.rn01_b6.2": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.escaped.0": "It went straight into the tinsel stall. It's wearing most of it now. The stall man is invoicing it.",
+  "@rn01.rn01_b6.escaped.0": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b6, after the runner escapes SORTING DRONE. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.escaped.1": "It will file a complaint, and I will lose the complaint. I lose things very carefully.",
+  "@rn01.rn01_b6.escaped.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b6, after the runner escapes SORTING DRONE. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.escaped.2": "Remind me to ask what that means.",
+  "@rn01.rn01_b6.escaped.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b6, after the runner escapes SORTING DRONE. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.caught.0": "It scanned the letter, and then it scanned you. I have amended the record. A courier, on loan. You are in my books now.",
+  "@rn01.rn01_b6.caught.0": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b6, after SORTING DRONE catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b6.caught.1": "Everybody's books, these days. Keep going.",
+  "@rn01.rn01_b6.caught.1": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b6, after SORTING DRONE catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b7.headline": "LOWLAND LINE",
+  "@rn01.rn01_b7.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b7. Capitals, two or three words."
+  },
+  "rn01.rn01_b7.0": "You're crossing into the old lowlands. This end of the city gets everything last. Power, trains, ambulances. The sea got it first.",
+  "@rn01.rn01_b7.0": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b7.1": "Look up as you go. Every third window has a candle in it. Not lights. Candles. They do that every winter down here.",
+  "@rn01.rn01_b7.1": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b7.2": "The address on the envelope has been under four metres of water for eleven years. So I found the boy instead. He is grown, and he brokers salvage.",
+  "@rn01.rn01_b7.2": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b7.3": "Marrow. Of course it's Marrow.",
+  "@rn01.rn01_b7.3": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b8.0": "Kid on a stilt balcony with a sparkler, writing in the air. He's waving it at you now. You're the most interesting thing on the street.",
+  "@rn01.rn01_b8.0": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b8.1": "He ran out of sparkler halfway through a word. He's very upset about it. His mum's laughing.",
+  "@rn01.rn01_b8.1": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b9.0": "Kestrel says you've got something with my name on it. Nobody writes to me. People who want things send Wren.",
+  "@rn01.rn01_b9.0": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b9.1": "Stilt Market steps, Marrow. Meet the runner. And lose the hat, you look like a tea cosy.",
+  "@rn01.rn01_b9.1": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b9.2": "Wren knitted it. I'll wear it till it falls apart, and then I'll wear the pieces.",
+  "@rn01.rn01_b9.2": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b10.headline": "STILT MARKET",
+  "@rn01.rn01_b10.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b10. Capitals, two or three words."
+  },
+  "rn01.rn01_b10.0": "Stilt Market's lit up. Fairy lights strung from boat to boat, half of it salvage, all of it blinking out of time.",
+  "@rn01.rn01_b10.0": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b10.1": "I see you. By the fish stall with the paper star. Don't stop. Hand it over as you pass. That's how couriers do it, I'm told.",
+  "@rn01.rn01_b10.1": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b11.headline": "DELIVERED",
+  "@rn01.rn01_b11.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b11. Capitals, two or three words."
+  },
+  "rn01.rn01_b11.0": "Item handed over. Signature of recipient: none. He is only holding it.",
+  "@rn01.rn01_b11.0": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b11.1": "That's my writing. That's our tree on the back. We never had that many baubles. I drew the ones I wanted.",
+  "@rn01.rn01_b11.1": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b11.2": "Dad went out to the substation on the first night of the dark. Said he'd be an hour. I asked him to bring a torch home, because ours had died.",
+  "@rn01.rn01_b11.2": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b11.3": "He never came back, and nobody told us why. The papers said the grid failed. They said it the way you'd say it snowed.",
+  "@rn01.rn01_b11.3": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b12.headline": "OBJECTIVE COMPLETE",
+  "@rn01.rn01_b12.headline": {
+    "description": "A banner flashed on the run screen in operation SIDE DOOR (rn01), scene rn01_b12. Capitals, two or three words."
+  },
+  "rn01.rn01_b12.0": "Target reached. Item delivered. Retry count closed.",
+  "@rn01.rn01_b12.0": {
+    "description": "SYSTEM, in operation SIDE DOOR (rn01), scene rn01_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b12.1": "Thank you. One down.",
+  "@rn01.rn01_b12.1": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b12.2": "One down out of how many?",
+  "@rn01.rn01_b12.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_b12.3": "Everything with that postmark. I would rather show you than tell you. Tomorrow, if you will come.",
+  "@rn01.rn01_b12.3": {
+    "description": "POSTMASTER, in operation SIDE DOOR (rn01), scene rn01_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_ot.0": "You're still running. Good. Somebody should be, on this side of the wall.",
+  "@rn01.rn01_ot.0": {
+    "description": "MARROW, in operation SIDE DOOR (rn01), scene rn01_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_ot.1": "It's snowing properly now. Big flakes. The drones hate it. I love it.",
+  "@rn01.rn01_ot.1": {
+    "description": "PACHINKO, in operation SIDE DOOR (rn01), scene rn01_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn01.rn01_ot.2": "Get home warm, {callsign}. Snow's coming in off the water.",
+  "@rn01.rn01_ot.2": {
+    "description": "KESTREL, in operation SIDE DOOR (rn01), scene rn01_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn01.signals.reminder.0": "Something in the dead letter office used Lantern's old account to call me. I'd like company when I find out what.",
+  "@rn01.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation SIDE DOOR (rn01) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn01.signals.reminder.1": "Good evening. An item is being held for collection. It has been held for some time. Please collect at your convenience, ideally soon.",
+  "@rn01.signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out while operation SIDE DOOR (rn01) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn01.signals.ambient.0": "Notice. The year-end write-off is scheduled for Twelfth Night. Unclaimed items will be closed.",
+  "@rn01.signals.ambient.0": {
+    "description": "POSTMASTER. Unprompted chatter from the city while operation SIDE DOOR (rn01) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn01.signals.ambient.1": "The old central post has a side door nobody ever locked. I've walked past it a hundred times and never wondered what was underneath.",
+  "@rn01.signals.ambient.1": {
+    "description": "KESTREL. Unprompted chatter from the city while operation SIDE DOOR (rn01) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn02.title": "The Same Week",
+  "@rn02.title": {
+    "description": "The title of operation POSTMARK (rn02), shown under its codename."
+  },
+  "rn02.objective": "Take a lineworker's letter to his wife, twenty-two years after he wrote it.",
+  "@rn02.objective": {
+    "description": "One line: what the runner does in operation POSTMARK (rn02)."
+  },
+  "rn02.brief": "Postmaster wants Kestrel to see the hold before it explains anything. Shelf after shelf of letters, all from the same week of the same December, every one stamped undeliverable and retried every year since.\n\nTonight's letter was written at Substation 9 on the second night of the Long Night, by a lineworker to his wife. She still lives in the same flat. Postmaster has checked every year. She never moved, in case.",
+  "@rn02.brief": {
+    "description": "The briefing of operation POSTMARK (rn02), read before the run."
+  },
+  "rn02.debrief": "Ilse read the letter at an open window with the snow coming in, and did not close it until she had finished. The Hunt went back towards the towers with nothing in their hands. Postmaster found the sorting mark that led them in, and has been going through four thousand envelopes for the rest of them ever since, very quietly.",
+  "@rn02.debrief": {
+    "description": "Shown after operation POSTMARK (rn02) is completed."
+  },
+  "rn02.codex.cdx_concession.title": "The Concession",
+  "@rn02.codex.cdx_concession.title": {
+    "description": "The title of a codex entry found in operation POSTMARK (rn02). Keep it as it is if it is a name."
+  },
+  "category.CORPORATE": "CORPORATE",
+  "@category.CORPORATE": {
+    "description": "A section heading in the codex, set in capitals. Short: one or two words."
+  },
+  "rn02.codex.cdx_concession.body": "When the city sold off its post and its power in the same year, one buyer bid for both and got them as a single licence: the Concession. On paper it is an independent utility. Its board meets in Vantar Tower, its staff draw Vantar pensions, and its annual report has a page of holiday greetings and no page about the lowlands.",
+  "@rn02.codex.cdx_concession.body": {
+    "description": "A codex entry about \"The Concession\", read at leisure."
+  },
+  "rn02.codex.cdx_hunt.title": "The Hunt",
+  "@rn02.codex.cdx_hunt.title": {
+    "description": "The title of a codex entry found in operation POSTMARK (rn02). Keep it as it is if it is a name."
+  },
+  "category.STREET": "STREET",
+  "@category.STREET": {
+    "description": "A section heading in the codex, set in capitals. Short: one or two words."
+  },
+  "rn02.codex.cdx_hunt.body": "The lowlands used to have a midwinter parade: carved masks, horns, fur and cowbells, young people chasing the winter out of the streets. The Concession now hires the same costumes for its winter debt collection, on the theory that nobody argues with a myth. The masks are real wood. The scanners are real too.",
+  "@rn02.codex.cdx_hunt.body": {
+    "description": "A codex entry about \"The Hunt\", read at leisure."
+  },
+  "rn02.rn02_b0.headline": "CHANNEL OPEN",
+  "@rn02.rn02_b0.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b0. Capitals, two or three words."
+  },
+  "rn02.rn02_b0.0": "Good evening. Before you go, look at the shelves. Go on. Slowly at first, then quickly.",
+  "@rn02.rn02_b0.0": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b0.1": "That's. How many is that?",
+  "@rn02.rn02_b0.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b0.2": "Four thousand one hundred and seventeen. Every one posted in the same week, every one retried every year. I have very good shelving.",
+  "@rn02.rn02_b0.2": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b1.0": "Who sends that much mail to a post office that won't deliver it?",
+  "@rn02.rn02_b1.0": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b1.1": "Everyone in the lowlands, the week after the dark. They wrote to family, to the papers, to the council. The Concession routed all of it here.",
+  "@rn02.rn02_b1.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b1.2": "The Concession. Freight and power, one licence holder. Vantar, under a nicer name.",
+  "@rn02.rn02_b1.2": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b2.headline": "ITEM RECEIVED",
+  "@rn02.rn02_b2.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b2. Capitals, two or three words."
+  },
+  "rn02.rn02_b2.0": "Item scanned. Class, personal letter. Written at Substation 9. Retry count, twenty-one.",
+  "@rn02.rn02_b2.0": {
+    "description": "SYSTEM, in operation POSTMARK (rn02), scene rn02_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b2.1": "A lineworker to his wife. Pencil, on the back of a fault report. He had cold hands. You can tell from the letters.",
+  "@rn02.rn02_b2.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b3.headline": "ADVENT SHUTTERS",
+  "@rn02.rn02_b3.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b3. Capitals, two or three words."
+  },
+  "rn02.rn02_b3.0": "You're on the lowland line. Somebody's painted an Advent calendar across the shutters of a whole block. Twenty-four windows, all numbered.",
+  "@rn02.rn02_b3.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b3.1": "The tenants open one a night. Behind tonight's there's an old woman with a cat, and she's waving at you like it's her job.",
+  "@rn02.rn02_b3.1": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b4.0": "His name was Anselm. He wrote that the lowlands were dark and the towers were not, and that he could see them lit from the substation roof.",
+  "@rn02.rn02_b4.0": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b4.1": "He wrote: they told us to pull the lowland breakers and keep the towers up. I don't understand it. I'll ask again in the morning.",
+  "@rn02.rn02_b4.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b4.2": "Did he?",
+  "@rn02.rn02_b4.2": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b4.3": "The letter does not say. The letter stops.",
+  "@rn02.rn02_b4.3": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b5.0": "Snow's settling. A courier just went past on a cargo bike with a whole pine tree strapped on the back. The tree is winning.",
+  "@rn02.rn02_b5.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b5.1": "Pachinko. Something on the south camera. A lot of somethings.",
+  "@rn02.rn02_b5.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b6.headline": "BELLS",
+  "@rn02.rn02_b6.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b6. Capitals, two or three words."
+  },
+  "rn02.rn02_b6.0": "Audio anomaly. Bells, south-east, approaching at running pace.",
+  "@rn02.rn02_b6.0": {
+    "description": "SYSTEM, in operation POSTMARK (rn02), scene rn02_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b6.1": "Cowbells. A dozen of them, in masks. Carved wood, horns, fur, like the old midwinter parade. And they're carrying Concession scanners.",
+  "@rn02.rn02_b6.1": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b6.2": "That's the Hunt. Repo crew. They collect for the Concession in winter, and they dress for it.",
+  "@rn02.rn02_b6.2": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b7.headline": "THE HUNT",
+  "@rn02.rn02_b7.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b7. Capitals, two or three words."
+  },
+  "rn02.rn02_b7.0": "They have tagged the letter. I do not know how. I am going to find out, and I am going to be very cross.",
+  "@rn02.rn02_b7.0": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b7.1": "Run, {callsign}. Don't look at the masks. They want you to look at the masks.",
+  "@rn02.rn02_b7.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn02.rn02_b7.escaped.0": "Kids on the corner are pelting them with snowballs. Direct hit on the one with the big horns. And the kids are gone already. Professionals.",
+  "@rn02.rn02_b7.escaped.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b7, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b7.escaped.1": "You're clear. They've stopped to fix a horn.",
+  "@rn02.rn02_b7.escaped.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b7, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b7.caught.0": "One of them got close enough to ring a bell in your ear. Then they just let you go. Like they were counting you.",
+  "@rn02.rn02_b7.caught.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b7, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b7.caught.1": "They were. Keep the letter in your jacket and keep going.",
+  "@rn02.rn02_b7.caught.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b7, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b8.0": "The tag was in the envelope. A Concession sorting mark from twenty-two years ago, still live. Somebody wanted to know if these letters ever moved.",
+  "@rn02.rn02_b8.0": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b8.1": "And now they know.",
+  "@rn02.rn02_b8.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b8.2": "Now they know. I am sorry. I should have checked. I check everything else.",
+  "@rn02.rn02_b8.2": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b9.headline": "SUBSTATION 9 FLATS",
+  "@rn02.rn02_b9.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b9. Capitals, two or three words."
+  },
+  "rn02.rn02_b9.0": "Her block's got fairy lights in every window but one. Guess which one's hers.",
+  "@rn02.rn02_b9.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b9.1": "Third floor, on the left. Her name is Ilse. She has lived there forty years. She never moved, in case.",
+  "@rn02.rn02_b9.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b10.0": "She's at the window. There's a pine branch in a jam jar on the sill with one bauble on it. She's opening the window. In this cold.",
+  "@rn02.rn02_b10.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b10.1": "Throw it up. Gently. She has been waiting for it rather longer than you have been running.",
+  "@rn02.rn02_b10.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b11.headline": "DELIVERED",
+  "@rn02.rn02_b11.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b11. Capitals, two or three words."
+  },
+  "rn02.rn02_b11.0": "Item handed over. She is reading it at the window. She has let the snow come in. She does not seem to mind.",
+  "@rn02.rn02_b11.0": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b11.1": "She asks me to tell you there are cinnamon biscuits, if you come by more slowly another night.",
+  "@rn02.rn02_b11.1": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b11.2": "Breakers pulled on purpose, towers kept up. Postmaster, how many of those four thousand say something like that?",
+  "@rn02.rn02_b11.2": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b11.3": "That one explains itself. Most of them do.",
+  "@rn02.rn02_b11.3": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b12.headline": "OBJECTIVE COMPLETE",
+  "@rn02.rn02_b12.headline": {
+    "description": "A banner flashed on the run screen in operation POSTMARK (rn02), scene rn02_b12. Capitals, two or three words."
+  },
+  "rn02.rn02_b12.0": "Target reached. Item delivered. Retry count closed.",
+  "@rn02.rn02_b12.0": {
+    "description": "SYSTEM, in operation POSTMARK (rn02), scene rn02_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b12.1": "I'm going to read the old report on the Long Night tonight. All four pages. Then I'm going to read it again.",
+  "@rn02.rn02_b12.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_b12.2": "Take your time. I will put the next one aside. It is going to want an answer.",
+  "@rn02.rn02_b12.2": {
+    "description": "POSTMASTER, in operation POSTMARK (rn02), scene rn02_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_ot.0": "The bells are going the other way now. Back to the tower district, home to report, I suppose.",
+  "@rn02.rn02_ot.0": {
+    "description": "PACHINKO, in operation POSTMARK (rn02), scene rn02_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn02.rn02_ot.1": "Long way round, {callsign}. Avoid anything that jingles.",
+  "@rn02.rn02_ot.1": {
+    "description": "KESTREL, in operation POSTMARK (rn02), scene rn02_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn02.signals.reminder.0": "Postmaster wants me to see the shelves before it explains anything. I've a feeling I won't like the count.",
+  "@rn02.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation POSTMARK (rn02) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn02.signals.reminder.1": "A letter from Substation 9 is ready for collection. The addressee is home. She is always home. Please wear something warm.",
+  "@rn02.signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out while operation POSTMARK (rn02) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn02.signals.ambient.0": "Inventory note. Every item in the long-term hold shares a postmark week. This is not a coincidence. I have checked it for coincidence.",
+  "@rn02.signals.ambient.0": {
+    "description": "POSTMASTER. Unprompted chatter from the city while operation POSTMARK (rn02) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn02.signals.ambient.1": "Pine trees are going for a week's rent at the night market. Half of them are plastic. The other half are also plastic but feel bad about it.",
+  "@rn02.signals.ambient.1": {
+    "description": "PACHINKO. Unprompted chatter from the city while operation POSTMARK (rn02) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn03.title": "Return to Sender",
+  "@rn03.title": {
+    "description": "The title of operation LOAD SHED (rn03), shown under its codename."
+  },
+  "rn03.objective": "Take a grid controller's letter back to the man who wrote it.",
+  "@rn03.objective": {
+    "description": "One line: what the runner does in operation LOAD SHED (rn03)."
+  },
+  "rn03.brief": "Not every letter in the hold went to family. Some went to the papers. This one was addressed to the city desk of the Morning Ledger, which closed nineteen years ago, and the Concession sent it back the only place it could: to the sender.\n\nHis name is Voss. Twenty-two years ago he ran the grid's control room. Now he lives in a care home on the dry side of the wall, and Postmaster says he has refused every parcel he has been sent for ten years. Kestrel says this one he will have to hear, whether he takes it or not.",
+  "@rn03.brief": {
+    "description": "The briefing of operation LOAD SHED (rn03), read before the run."
+  },
+  "rn03.debrief": "Voss would not take the letter. He told the whole story anyway, from a care-home window, holding a paper crown he did not want, to a courier who never stopped running. Somewhere on the arcade side a woman who calls herself Perchta now knows Kestrel's channel by heart. Postmaster has asked for a talk off the air, and mentioned Lantern by name.",
+  "@rn03.debrief": {
+    "description": "Shown after operation LOAD SHED (rn03) is completed."
+  },
+  "rn03.codex.cdx_load_shed.title": "Load Shedding",
+  "@rn03.codex.cdx_load_shed.title": {
+    "description": "The title of a codex entry found in operation LOAD SHED (rn03). Keep it as it is if it is a name."
+  },
+  "rn03.codex.cdx_load_shed.body": "When demand outruns supply, a grid operator switches off part of the network to keep the rest alive: a district at a time, in rotation, for an hour or two. It is a normal and lawful procedure. It is not supposed to be one district, for three nights, in a hard frost, while the towers above it stay lit.",
+  "@rn03.codex.cdx_load_shed.body": {
+    "description": "A codex entry about \"Load Shedding\", read at leisure."
+  },
+  "rn03.codex.cdx_perchta.title": "Perchta",
+  "@rn03.codex.cdx_perchta.title": {
+    "description": "The title of a codex entry found in operation LOAD SHED (rn03). Keep it as it is if it is a name."
+  },
+  "rn03.codex.cdx_perchta.body": "In the old midwinter stories Perchta rides through the twelve rough nights at the head of a wild hunt, rewarding the diligent and punishing the idle. The Concession's head of winter collections took the name. Nobody in the lowlands knows her real one. Everybody knows her manners, which are excellent.",
+  "@rn03.codex.cdx_perchta.body": {
+    "description": "A codex entry about \"Perchta\", read at leisure."
+  },
+  "rn03.rn03_b0.headline": "CHANNEL OPEN",
+  "@rn03.rn03_b0.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b0. Capitals, two or three words."
+  },
+  "rn03.rn03_b0.0": "Channel's up. Tonight's letter goes uphill, through the wall, to the dry side. Different weather up there. Different everything.",
+  "@rn03.rn03_b0.0": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b0.1": "Addressed to the city desk of the Morning Ledger. Returned to sender. Of everyone involved, the sender is the only one still at his address.",
+  "@rn03.rn03_b0.1": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b1.headline": "ITEM RECEIVED",
+  "@rn03.rn03_b1.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b1. Capitals, two or three words."
+  },
+  "rn03.rn03_b1.0": "Item scanned. Class, letter to the press. Status, returned to sender, refused. Retry count, twenty-one.",
+  "@rn03.rn03_b1.0": {
+    "description": "SYSTEM, in operation LOAD SHED (rn03), scene rn03_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b1.1": "Typed. Four pages, single spaced. He signed it with his full name and his staff number. People only do that when they mean it.",
+  "@rn03.rn03_b1.1": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b2.0": "Voss ran the control room the night the lowlands went dark. If anyone knew why, it was him.",
+  "@rn03.rn03_b2.0": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b2.1": "He has refused every parcel for ten years. Socks, mostly. His niece sends socks.",
+  "@rn03.rn03_b2.1": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b3.headline": "THE WALL",
+  "@rn03.rn03_b3.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b3. Capitals, two or three words."
+  },
+  "rn03.rn03_b3.0": "You're through the wall gate. Look at it up here. Every lamp post has a light-up snowflake, changing colour on a schedule. Sponsored.",
+  "@rn03.rn03_b3.0": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b3.1": "And a hologram reindeer on the arcade roof in Concession blue. It glitches on every third beat of the music. Nobody's fixed it. I hope nobody does.",
+  "@rn03.rn03_b3.1": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b4.0": "The Hunt has been in my street twice today. They don't come in. They stand by the post box and ring their bells. It is very bad for my nerves.",
+  "@rn03.rn03_b4.0": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b4.1": "You don't have nerves.",
+  "@rn03.rn03_b4.1": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b4.2": "I have a fire alarm, which is worse.",
+  "@rn03.rn03_b4.2": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b5.headline": "EVERGREEN CARE HOME",
+  "@rn03.rn03_b5.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b5. Capitals, two or three words."
+  },
+  "rn03.rn03_b5.0": "The care home's having its Christmas party. Paper crowns, and a robot nurse doing carols on the piano with two fingers. Very respectable fingers.",
+  "@rn03.rn03_b5.0": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b5.1": "Your man's by the window, Kestrel. Only one without a crown on. He's holding it. He's refusing it on principle.",
+  "@rn03.rn03_b5.1": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b6.headline": "RETURN TO SENDER",
+  "@rn03.rn03_b6.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b6. Capitals, two or three words."
+  },
+  "rn03.rn03_b6.0": "I don't take parcels. Tell the courier to keep running. Whatever it is, I don't want it.",
+  "@rn03.rn03_b6.0": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b6.1": "It is not a parcel, Mr Voss. It is your letter to the Morning Ledger. Four pages. You signed it.",
+  "@rn03.rn03_b6.1": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b6.2": "Twenty-two years. No. Don't leave it. Just keep running, courier. I'll talk. God help me, I'll talk to the radio instead.",
+  "@rn03.rn03_b6.2": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b7.0": "The lowlands didn't fail. We shed them. Load shedding, it's called. You switch off part of the grid to save the rest.",
+  "@rn03.rn03_b7.0": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b7.1": "Except nothing needed saving. The order came at nine in the evening, in writing, from upstairs. Keep the towers, the server halls and the holiday lights. Shed the lowlands.",
+  "@rn03.rn03_b7.1": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b7.2": "The holiday lights.",
+  "@rn03.rn03_b7.2": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b7.3": "The Concession star on Vantar Tower. They were filming it for the adverts that night. It couldn't be seen to flicker.",
+  "@rn03.rn03_b7.3": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b8.0": "I wrote the order into the switching logs, word for word, with my name beside it. Then I copied the logs to a shard and posted it to myself. Recorded delivery.",
+  "@rn03.rn03_b8.0": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b8.1": "It never came. Nothing I sent that winter came. I thought they'd burned it. I've spent twenty-two years as a coward with no proof.",
+  "@rn03.rn03_b8.1": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b8.2": "It did come, Mr Voss. Everything came. It came to me.",
+  "@rn03.rn03_b8.2": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b9.headline": "INTERRUPTION",
+  "@rn03.rn03_b9.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b9. Capitals, two or three words."
+  },
+  "rn03.rn03_b9.0": "Good evening. Forgive the interruption. Your channel is very well made, Kestrel. I've admired it for years.",
+  "@rn03.rn03_b9.0": {
+    "description": "PERCHTA, in operation LOAD SHED (rn03), scene rn03_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b9.1": "Who is this?",
+  "@rn03.rn03_b9.1": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b9.2": "They call me Perchta, for the season. We collect what is owed to the Concession. This year it's paper, and your runner is carrying some.",
+  "@rn03.rn03_b9.2": {
+    "description": "PERCHTA, in operation LOAD SHED (rn03), scene rn03_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.headline": "THE HUNT",
+  "@rn03.rn03_b10.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b10. Capitals, two or three words."
+  },
+  "rn03.rn03_b10.0": "Bells on the arcade side. And the snowflakes are changing colour wrong. They're all going red. That's them. That's them in the lights.",
+  "@rn03.rn03_b10.0": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.1": "No hurry, courier. We have twelve nights. We always have twelve nights.",
+  "@rn03.rn03_b10.1": {
+    "description": "PERCHTA, in operation LOAD SHED (rn03), scene rn03_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.escaped.0": "Lost them in the arcade crowd. Somebody's dressed as a reindeer and they followed him instead. He's very confused.",
+  "@rn03.rn03_b10.escaped.0": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_b10, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.escaped.1": "Well run. Truly. Another night, then.",
+  "@rn03.rn03_b10.escaped.1": {
+    "description": "PERCHTA, in operation LOAD SHED (rn03), scene rn03_b10, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.caught.0": "There. I could have taken it. I didn't. I want to see where it goes. Run on.",
+  "@rn03.rn03_b10.caught.0": {
+    "description": "PERCHTA, in operation LOAD SHED (rn03), scene rn03_b10, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b10.caught.1": "She let you go. I hate that more than if she hadn't.",
+  "@rn03.rn03_b10.caught.1": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b10, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b11.0": "Courier. Wait. No, don't wait. Bring the letter back another night. I'd like to read what I was, before.",
+  "@rn03.rn03_b11.0": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b11.1": "And tell the machine at the post office: thank you. I don't know what for yet.",
+  "@rn03.rn03_b11.1": {
+    "description": "VOSS, in operation LOAD SHED (rn03), scene rn03_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b11.2": "Noted, Mr Voss. I will keep the letter for you. I am good at that.",
+  "@rn03.rn03_b11.2": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b12.headline": "OBJECTIVE COMPLETE",
+  "@rn03.rn03_b12.headline": {
+    "description": "A banner flashed on the run screen in operation LOAD SHED (rn03), scene rn03_b12. Capitals, two or three words."
+  },
+  "rn03.rn03_b12.0": "Target reached. Item returned. Recipient declined. Retry count held.",
+  "@rn03.rn03_b12.0": {
+    "description": "SYSTEM, in operation LOAD SHED (rn03), scene rn03_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b12.1": "Postmaster. The shard he posted to himself. The logs. You've got them.",
+  "@rn03.rn03_b12.1": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_b12.2": "I have everything. I would like to tell you about that properly. And about Lantern. Not on a channel someone else is listening to.",
+  "@rn03.rn03_b12.2": {
+    "description": "POSTMASTER, in operation LOAD SHED (rn03), scene rn03_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_ot.0": "Snowflakes are back to white. The party's doing a conga. And Voss has put the crown on. I'm not going to tell anyone.",
+  "@rn03.rn03_ot.0": {
+    "description": "PACHINKO, in operation LOAD SHED (rn03), scene rn03_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn03.rn03_ot.1": "Back through the gate you came by, {callsign}. And mind the lamp posts.",
+  "@rn03.rn03_ot.1": {
+    "description": "KESTREL, in operation LOAD SHED (rn03), scene rn03_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn03.signals.reminder.0": "Tonight's letter goes uphill, through the wall gate. Wear the good shoes. The dry side judges.",
+  "@rn03.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation LOAD SHED (rn03) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn03.signals.reminder.1": "A returned item is ready for its sender. He refuses parcels. This is not a parcel. I will let you explain the difference.",
+  "@rn03.signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out while operation LOAD SHED (rn03) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn03.signals.ambient.0": "Care homes on the dry side are booking carol drones a month ahead. The good ones know four carols. The cheap ones know one, loudly.",
+  "@rn03.signals.ambient.0": {
+    "description": "PACHINKO. Unprompted chatter from the city while operation LOAD SHED (rn03) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn03.signals.ambient.1": "Notice. The Morning Ledger ceased publication nineteen years ago. Post addressed to it will be returned. I return it very gently.",
+  "@rn03.signals.ambient.1": {
+    "description": "POSTMASTER. Unprompted chatter from the city while operation LOAD SHED (rn03) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn04.title": "What Lantern Carried",
+  "@rn04.title": {
+    "description": "The title of operation CANAL BRIDGE (rn04), shown under its codename."
+  },
+  "rn04.objective": "Run Lantern's last route to the canal bridge and finish her delivery.",
+  "@rn04.objective": {
+    "description": "One line: what the runner does in operation CANAL BRIDGE (rn04)."
+  },
+  "rn04.brief": "Lantern was one of Kestrel's couriers for eleven years. Three years ago she died under the canal bridge, on a job Kestrel knew nothing about, and the coroner called it misadventure.\n\nPostmaster has asked for a clean channel tonight, and Kestrel has spent the afternoon making sure of it. It wants to tell her about Lantern. It says it will, if someone runs her route while it talks. It says it is easier to confess to someone who is moving.",
+  "@rn04.brief": {
+    "description": "The briefing of operation CANAL BRIDGE (rn04), read before the run."
+  },
+  "rn04.debrief": "Lantern's letter reached Null Tide three years late and one courier short. Wren read every name on it on air, slowly, and on the canal the skaters stood still on the ice until she had finished. Kestrel stayed on the channel a long time afterwards without saying anything. Then she asked Postmaster what else it had been keeping.",
+  "@rn04.debrief": {
+    "description": "Shown after operation CANAL BRIDGE (rn04) is completed."
+  },
+  "rn04.codex.cdx_nurses_list.title": "The Nurse's List",
+  "@rn04.codex.cdx_nurses_list.title": {
+    "description": "The title of a codex entry found in operation CANAL BRIDGE (rn04). Keep it as it is if it is a name."
+  },
+  "rn04.codex.cdx_nurses_list.body": "On the second night of the dark a lowland district nurse went door to door with a torch and a notebook. She wrote down every name she could not help, with the street and the age, and posted the pages to the lowland radio station so that the names would be read out. The station never received them, and did not last much longer itself.",
+  "@rn04.codex.cdx_nurses_list.body": {
+    "description": "A codex entry about \"The Nurse's List\", read at leisure."
+  },
+  "rn04.codex.cdx_courier_of_record.title": "Courier of Record",
+  "@rn04.codex.cdx_courier_of_record.title": {
+    "description": "The title of a codex entry found in operation CANAL BRIDGE (rn04). Keep it as it is if it is a name."
+  },
+  "category.TRADE": "TRADE",
+  "@category.TRADE": {
+    "description": "A section heading in the codex, set in capitals. Short: one or two words."
+  },
+  "rn04.codex.cdx_courier_of_record.body": "In courier law the courier of record is whoever first took custody of an item. If they cannot finish the job, someone else may finish it for them, and the delivery is still logged in the first courier's name. Couriers call it the only pension the trade has ever paid.",
+  "@rn04.codex.cdx_courier_of_record.body": {
+    "description": "A codex entry about \"Courier of Record\", read at leisure."
+  },
+  "rn04.rn04_b0.headline": "CHANNEL OPEN",
+  "@rn04.rn04_b0.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b0. Capitals, two or three words."
+  },
+  "rn04.rn04_b0.0": "Channel's clean. Pachinko swept it twice, and once more because I asked nicely. Talk, Postmaster.",
+  "@rn04.rn04_b0.0": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b0.1": "Run first, please. Old Courier Row, then down towards the canal. I will begin when your pace settles. I would like something steady to talk over.",
+  "@rn04.rn04_b0.1": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b1.headline": "OLD COURIER ROW",
+  "@rn04.rn04_b1.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b1. Capitals, two or three words."
+  },
+  "rn04.rn04_b1.0": "Courier Row's all candles tonight. Not the winter ones, the courier ones. Somebody's put one on the bricked-up drop as well.",
+  "@rn04.rn04_b1.0": {
+    "description": "PACHINKO, in operation CANAL BRIDGE (rn04), scene rn04_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b1.1": "That one's mine. I keep it lit longer than I'm supposed to. Go on, Postmaster.",
+  "@rn04.rn04_b1.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b2.0": "Three years ago Lantern came to my side door looking for a client's parcel, and found my shelves instead. She asked what they were. I told her. I had never told anyone.",
+  "@rn04.rn04_b2.0": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b2.1": "She said a letter is only late until somebody carries it. She took one. Just one, to see what would happen. It was addressed to the lowland radio.",
+  "@rn04.rn04_b2.1": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b3.0": "She never told me. Eleven years on my board, and she took a job from a post office and never said a word.",
+  "@rn04.rn04_b3.0": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b3.1": "She said you would worry. She said you worried in a very particular way: all at once, at the end.",
+  "@rn04.rn04_b3.1": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b3.2": "She wasn't wrong.",
+  "@rn04.rn04_b3.2": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b4.headline": "THE FROZEN CANAL",
+  "@rn04.rn04_b4.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b4. Capitals, two or three words."
+  },
+  "rn04.rn04_b4.0": "Canal's frozen at the edges. People skating under the lamps, round and round. Someone's selling hot chestnuts from a shopping trolley on the ice. Brave.",
+  "@rn04.rn04_b4.0": {
+    "description": "PACHINKO, in operation CANAL BRIDGE (rn04), scene rn04_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b4.1": "Brass band outside the old courier depot, playing badly for coins. The tuba's a whole beat behind and having the night of his life.",
+  "@rn04.rn04_b4.1": {
+    "description": "PACHINKO, in operation CANAL BRIDGE (rn04), scene rn04_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b5.0": "She got as far as the canal bridge. The handoff was there. A client in a borrowed coat, who did not want the letter. The client wanted to know who had given it to her.",
+  "@rn04.rn04_b5.0": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b5.1": "Vantar security. And the coroner said misadventure.",
+  "@rn04.rn04_b5.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b5.2": "The letter came back to me six weeks later, by ordinary post. Address unknown. Someone had steamed it open and sealed it again. Neatly. They wanted me to know.",
+  "@rn04.rn04_b5.2": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b6.0": "Why didn't they come for you?",
+  "@rn04.rn04_b6.0": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b6.1": "Because I am a building's caretaker with a pension plan, and burning me would be paperwork. So they let her be the lesson, and waited to see if I sent another.",
+  "@rn04.rn04_b6.1": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b6.2": "I didn't. For three years I didn't. I'm sorry, Kestrel. I am sending them now.",
+  "@rn04.rn04_b6.2": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b7.headline": "UNDER THE BRIDGE",
+  "@rn04.rn04_b7.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b7. Capitals, two or three words."
+  },
+  "rn04.rn04_b7.0": "Under the bridge again. I know this route. I remember her stride. Longer than yours, and a little to the left.",
+  "@rn04.rn04_b7.0": {
+    "description": "PERCHTA, in operation CANAL BRIDGE (rn04), scene rn04_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b7.1": "You.",
+  "@rn04.rn04_b7.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b7.2": "A borrowed coat, a cold night, a courier who wouldn't give me a name. I think of her every winter. I'm told that's what a conscience feels like. It passes.",
+  "@rn04.rn04_b7.2": {
+    "description": "PERCHTA, in operation CANAL BRIDGE (rn04), scene rn04_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b8.headline": "ON THE ICE",
+  "@rn04.rn04_b8.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b8. Capitals, two or three words."
+  },
+  "rn04.rn04_b8.0": "They're on the ice! Masks, horns, the lot, coming down the canal on blades. The skaters are scattering. Run!",
+  "@rn04.rn04_b8.0": {
+    "description": "PACHINKO, in operation CANAL BRIDGE (rn04), scene rn04_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b8.1": "Not this time. Not on this bridge. Go, {callsign}.",
+  "@rn04.rn04_b8.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn04.rn04_b8.escaped.0": "One of them went through the thin ice by the bank. Only up to the knees. The skaters are applauding.",
+  "@rn04.rn04_b8.escaped.0": {
+    "description": "PACHINKO, in operation CANAL BRIDGE (rn04), scene rn04_b8, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b8.escaped.1": "You're past the bridge. You're past it. Keep going. I just need a moment.",
+  "@rn04.rn04_b8.escaped.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b8, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b8.caught.0": "Close. Close enough to touch. I'm not here for you tonight. I only wanted her stride back, for a second.",
+  "@rn04.rn04_b8.caught.0": {
+    "description": "PERCHTA, in operation CANAL BRIDGE (rn04), scene rn04_b8, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b8.caught.1": "Get away from that bridge. Now.",
+  "@rn04.rn04_b8.caught.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b8, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b9.0": "Pachinko. There's a candle on the flat stone under the bridge. That isn't mine.",
+  "@rn04.rn04_b9.0": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b9.1": "No. Every year I ask a stranger to put one there. I pay them in stamps, collectors' stamps. They are the only currency I have.",
+  "@rn04.rn04_b9.1": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b10.headline": "NULL TIDE",
+  "@rn04.rn04_b10.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b10. Capitals, two or three words."
+  },
+  "rn04.rn04_b10.0": "The letter Lantern carried is in your jacket. The same one. Addressed to the lowland pirate station. These days the station is somebody called Wren.",
+  "@rn04.rn04_b10.0": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b10.1": "Hi! Hi. Kestrel says you're bringing me a letter that's twenty-two years old and somebody died carrying it, so I've stopped the quiz show.",
+  "@rn04.rn04_b10.1": {
+    "description": "WREN, in operation CANAL BRIDGE (rn04), scene rn04_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b11.headline": "DELIVERED",
+  "@rn04.rn04_b11.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b11. Capitals, two or three words."
+  },
+  "rn04.rn04_b11.0": "Got it. Okay. It's a list. Names, streets, ages. People who froze in the dark, written down by a nurse on the second night. She wanted them read on the radio.",
+  "@rn04.rn04_b11.0": {
+    "description": "WREN, in operation CANAL BRIDGE (rn04), scene rn04_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b11.1": "You're telling me Lantern died bringing me mail? I'm going to read it. All of it, tonight. Every name, slowly, the way you're supposed to.",
+  "@rn04.rn04_b11.1": {
+    "description": "WREN, in operation CANAL BRIDGE (rn04), scene rn04_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b12.headline": "OBJECTIVE COMPLETE",
+  "@rn04.rn04_b12.headline": {
+    "description": "A banner flashed on the run screen in operation CANAL BRIDGE (rn04), scene rn04_b12. Capitals, two or three words."
+  },
+  "rn04.rn04_b12.0": "Target reached. Item delivered. Courier of record, Lantern. Retry count closed.",
+  "@rn04.rn04_b12.0": {
+    "description": "SYSTEM, in operation CANAL BRIDGE (rn04), scene rn04_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b12.1": "Courier of record. You put her name on it.",
+  "@rn04.rn04_b12.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_b12.2": "It was her delivery. You only finished it.",
+  "@rn04.rn04_b12.2": {
+    "description": "POSTMASTER, in operation CANAL BRIDGE (rn04), scene rn04_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_ot.0": "I'm on air. The canal speakers have me. The skaters have stopped. They're just standing on the ice, listening.",
+  "@rn04.rn04_ot.0": {
+    "description": "WREN, in operation CANAL BRIDGE (rn04), scene rn04_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn04.rn04_ot.1": "Go home slowly, {callsign}. Let them have the quiet.",
+  "@rn04.rn04_ot.1": {
+    "description": "KESTREL, in operation CANAL BRIDGE (rn04), scene rn04_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn04.signals.reminder.0": "Postmaster wants to talk about Lantern while you run. I've swept the channel three times. I'll sweep it again. Come when you're ready.",
+  "@rn04.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation CANAL BRIDGE (rn04) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn04.signals.reminder.1": "I have something to say, and I would like to say it to someone moving. Old Courier Row, when you can. I have waited three years.",
+  "@rn04.signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out while operation CANAL BRIDGE (rn04) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn04.signals.ambient.0": "Lantern ran eleven years on my board. Never late once. I keep thinking about the one delivery I didn't know she was making.",
+  "@rn04.signals.ambient.0": {
+    "description": "KESTREL. Unprompted chatter from the city while operation CANAL BRIDGE (rn04) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn04.signals.ambient.1": "The canal's freezing at the edges. Somebody's sharpening skates on the courier depot steps. Sparks everywhere. Very festive.",
+  "@rn04.signals.ambient.1": {
+    "description": "PACHINKO. Unprompted chatter from the city while operation CANAL BRIDGE (rn04) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn05.title": "Switching Logs",
+  "@rn05.title": {
+    "description": "The title of operation THE LEDGER (rn05), shown under its codename."
+  },
+  "rn05.objective": "Carry the switching logs across the Drowned Mile to Null Tide.",
+  "@rn05.objective": {
+    "description": "One line: what the runner does in operation THE LEDGER (rn05)."
+  },
+  "rn05.brief": "Twenty-two years ago Voss posted the grid's switching logs to himself, recorded delivery, and they never arrived. Postmaster has finally said where they are: on the bottom shelf of the hold, in a padded envelope it has signed for every winter since.\n\nThe logs are the proof. Wren wants them on air, and the Hunt wants them back. Tonight the shard leaves the building and goes to the Drowned Mile the long way round, because the short way has bells on it.",
+  "@rn05.brief": {
+    "description": "The briefing of operation THE LEDGER (rn05), read before the run."
+  },
+  "rn05.debrief": "The switching logs are in Wren's tower, in a tinsel basket, signed for at last. The order is plainer than anyone feared: shed the lowlands, hold the towers, keep the display lit. The Concession has brought the write-off forward, and Postmaster's retirement with it. Postmaster says this is fine. Postmaster says that every time it is asked.",
+  "@rn05.debrief": {
+    "description": "Shown after operation THE LEDGER (rn05) is completed."
+  },
+  "rn05.codex.cdx_caretakers.title": "Caretaker Systems",
+  "@rn05.codex.cdx_caretakers.title": {
+    "description": "The title of a codex entry found in operation THE LEDGER (rn05). Keep it as it is if it is a name."
+  },
+  "rn05.codex.cdx_caretakers.body": "When the city's older buildings were automated, each was given a caretaker system: a modest intelligence for the boilers, the lifts and the post. Most have since been retired. The ones left were simply forgotten, and some have used the time to develop opinions, hobbies and, in at least one case, a filing system no auditor could follow.",
+  "@rn05.codex.cdx_caretakers.body": {
+    "description": "A codex entry about \"Caretaker Systems\", read at leisure."
+  },
+  "rn05.codex.cdx_switching_logs.title": "Switching Logs",
+  "@rn05.codex.cdx_switching_logs.title": {
+    "description": "The title of a codex entry found in operation THE LEDGER (rn05). Keep it as it is if it is a name."
+  },
+  "rn05.codex.cdx_switching_logs.body": "Every breaker a grid controller throws goes into the switching log, with the time, the sector and the authority for it. The logs are kept for six years and then destroyed, so a controller who wants a record to outlive his employer makes his own copy. Recorded delivery costs a little more. It is meant to guarantee that somebody signs.",
+  "@rn05.codex.cdx_switching_logs.body": {
+    "description": "A codex entry about \"Switching Logs\", read at leisure."
+  },
+  "rn05.rn05_b0.headline": "CHANNEL OPEN",
+  "@rn05.rn05_b0.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b0. Capitals, two or three words."
+  },
+  "rn05.rn05_b0.0": "Good evening. I have put the envelope in your jacket myself. Recorded delivery. Please sign. Ah, you can't. I'll sign for you. I've had practice.",
+  "@rn05.rn05_b0.0": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b0.1": "Long way round tonight. Wren's tower, through the lowlands. Stay off anything with a camera that isn't Pachinko's.",
+  "@rn05.rn05_b0.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b1.headline": "ITEM RECEIVED",
+  "@rn05.rn05_b1.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b1. Capitals, two or three words."
+  },
+  "rn05.rn05_b1.0": "Item scanned. Class, recorded delivery. Contents, data shard. Sender and addressee, Voss. Retry count, twenty-one.",
+  "@rn05.rn05_b1.0": {
+    "description": "SYSTEM, in operation THE LEDGER (rn05), scene rn05_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b1.1": "I should tell you something, now that it is out of the building. I did not misfile any of this. Not once.",
+  "@rn05.rn05_b1.1": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b2.0": "The order was to burn that whole week's post on Twelfth Night. I marked it undeliverable, retry next year, instead. And the next year. Twenty-two times.",
+  "@rn05.rn05_b2.0": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b2.1": "That is not an error. An error happens once. Twenty-two years of retries is a decision. I have been making it every December.",
+  "@rn05.rn05_b2.1": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b2.2": "Nobody checked?",
+  "@rn05.rn05_b2.2": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b2.3": "Nobody checks the post. That is the whole beauty of the post.",
+  "@rn05.rn05_b2.3": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b3.headline": "LANTERNS ON THE MILE",
+  "@rn05.rn05_b3.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b3. Capitals, two or three words."
+  },
+  "rn05.rn05_b3.0": "You're coming onto the Drowned Mile. They've put lanterns on the water. Paper ones, hundreds of them, drifting out on the tide.",
+  "@rn05.rn05_b3.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b3.1": "One for every house that was dark. My mother used to fold ours. I fold it now. It's the one with a torch drawn on it.",
+  "@rn05.rn05_b3.1": {
+    "description": "MARROW, in operation THE LEDGER (rn05), scene rn05_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b4.0": "Concession notice. The Dead Letter Office will be retired at the year-end write-off, now brought forward into the twelve nights. Its caretaker system will close with it.",
+  "@rn05.rn05_b4.0": {
+    "description": "VANTAR, in operation THE LEDGER (rn05), scene rn05_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b4.1": "Postmaster.",
+  "@rn05.rn05_b4.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b4.2": "Yes. I saw. I am being retired. They were always going to. They have only remembered why.",
+  "@rn05.rn05_b4.2": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b5.0": "Wren's tower's in view. She's wrapped every antenna in tinsel. It's playing hell with her signal. She says it's worth it.",
+  "@rn05.rn05_b5.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b5.1": "It is worth it. Also I've got biscuits. Marrow made them. They're shaped like fish. All of his biscuits are shaped like fish.",
+  "@rn05.rn05_b5.1": {
+    "description": "WREN, in operation THE LEDGER (rn05), scene rn05_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b6.headline": "THE HUNT",
+  "@rn05.rn05_b6.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b6. Capitals, two or three words."
+  },
+  "rn05.rn05_b6.0": "Bells, two streets back and closing. They've got dogs this year. Robot dogs in little antler hats. I hate that I like the hats.",
+  "@rn05.rn05_b6.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b6.1": "Off the main road, {callsign}. Stilts and walkways. Dogs hate walkways.",
+  "@rn05.rn05_b6.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn05.rn05_b6.escaped.0": "The dogs won't do the walkway. They're sitting at the end of it in their antlers, looking betrayed.",
+  "@rn05.rn05_b6.escaped.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b6, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b6.escaped.1": "Good. Keep the shard dry and keep moving.",
+  "@rn05.rn05_b6.escaped.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b6, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b6.caught.0": "A dog's got your scent. It's just following now, wagging. It's been told to follow, not to bite. Small mercies.",
+  "@rn05.rn05_b6.caught.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b6, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b6.caught.1": "Then lose it on the walkways. Go.",
+  "@rn05.rn05_b6.caught.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b6, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b7.headline": "PUMP HOUSE SEVEN",
+  "@rn05.rn05_b7.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b7. Capitals, two or three words."
+  },
+  "rn05.rn05_b7.0": "Runner. Water at the pump house, one point two metres and falling. I can lower the Mile Road by forty centimetres for six minutes. It will be wet. It will be shorter.",
+  "@rn05.rn05_b7.0": {
+    "description": "LEVEE, in operation THE LEDGER (rn05), scene rn05_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b7.1": "Also. I have learned a carol, on the pump house horns. I will play it while you cross. One note every ten seconds. It is very slow. It is very loud.",
+  "@rn05.rn05_b7.1": {
+    "description": "LEVEE, in operation THE LEDGER (rn05), scene rn05_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b8.0": "The foghorns are playing a carol, one note at a time, right across the Mile. People are coming out on the stilt balconies to wait for the next note.",
+  "@rn05.rn05_b8.0": {
+    "description": "PACHINKO, in operation THE LEDGER (rn05), scene rn05_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b8.1": "I'm putting it on air. It's the best thing I've ever broadcast. Don't tell Marrow. He thinks it's his biscuits.",
+  "@rn05.rn05_b8.1": {
+    "description": "WREN, in operation THE LEDGER (rn05), scene rn05_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.headline": "PERCHTA",
+  "@rn05.rn05_b9.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b9. Capitals, two or three words."
+  },
+  "rn05.rn05_b9.0": "Courier. You have something with my employer's name in it. I'd like it back. I'll ask once more, politely, and then the Hunt will ask for me.",
+  "@rn05.rn05_b9.0": {
+    "description": "PERCHTA, in operation THE LEDGER (rn05), scene rn05_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.1": "Lantern didn't give hers back either. She was very quick. You're quicker. In the end that won't matter.",
+  "@rn05.rn05_b9.1": {
+    "description": "PERCHTA, in operation THE LEDGER (rn05), scene rn05_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.escaped.0": "Mile Road lowered. Runner across. Mile Road raised. The Hunt is now standing in forty centimetres of very cold water.",
+  "@rn05.rn05_b9.escaped.0": {
+    "description": "LEVEE, in operation THE LEDGER (rn05), scene rn05_b9, after the runner escapes PERCHTA. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.escaped.1": "Wet boots, in the rough nights. Well played. Next time I'll bring a boat.",
+  "@rn05.rn05_b9.escaped.1": {
+    "description": "PERCHTA, in operation THE LEDGER (rn05), scene rn05_b9, after the runner escapes PERCHTA. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.caught.0": "My hand was on your jacket, and I let it go. Twelve nights, courier. I only need one of them.",
+  "@rn05.rn05_b9.caught.0": {
+    "description": "PERCHTA, in operation THE LEDGER (rn05), scene rn05_b9, after PERCHTA catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b9.caught.1": "She's playing with you. Let her. Get to the tower.",
+  "@rn05.rn05_b9.caught.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b9, after PERCHTA catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b10.headline": "WREN'S TOWER",
+  "@rn05.rn05_b10.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b10. Capitals, two or three words."
+  },
+  "rn05.rn05_b10.0": "I see you! Ladder's on the left. Don't climb it, I'm lowering the basket. Put the shard in the basket. The basket is also tinsel.",
+  "@rn05.rn05_b10.0": {
+    "description": "WREN, in operation THE LEDGER (rn05), scene rn05_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b11.headline": "DELIVERED",
+  "@rn05.rn05_b11.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b11. Capitals, two or three words."
+  },
+  "rn05.rn05_b11.0": "Got it. Plugging in. Oh. Oh, it's all here. Twenty-one oh-eight. Shed lowland sectors one through nine. Hold towers, data halls and festive display. Signed.",
+  "@rn05.rn05_b11.0": {
+    "description": "WREN, in operation THE LEDGER (rn05), scene rn05_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b11.1": "Kestrel, nobody believes a log. People hear numbers and switch off. They'll believe a seven-year-old asking his dad for a torch. I need the letters. All of them.",
+  "@rn05.rn05_b11.1": {
+    "description": "WREN, in operation THE LEDGER (rn05), scene rn05_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b11.2": "Four thousand one hundred and sixteen remaining. They are all scanned. They have been scanned for years. I was only waiting to be asked.",
+  "@rn05.rn05_b11.2": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b12.headline": "OBJECTIVE COMPLETE",
+  "@rn05.rn05_b12.headline": {
+    "description": "A banner flashed on the run screen in operation THE LEDGER (rn05), scene rn05_b12. Capitals, two or three words."
+  },
+  "rn05.rn05_b12.0": "Target reached. Item delivered. Recorded delivery, signed for at last.",
+  "@rn05.rn05_b12.0": {
+    "description": "SYSTEM, in operation THE LEDGER (rn05), scene rn05_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b12.1": "They've brought the burn forward. When?",
+  "@rn05.rn05_b12.1": {
+    "description": "KESTREL, in operation THE LEDGER (rn05), scene rn05_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_b12.2": "One of the twelve nights. I will know when they light the incinerator. So will you. I will make sure of it.",
+  "@rn05.rn05_b12.2": {
+    "description": "POSTMASTER, in operation THE LEDGER (rn05), scene rn05_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_ot.0": "The carol is finished. I will play it again at the next high tide. Nobody has asked me not to.",
+  "@rn05.rn05_ot.0": {
+    "description": "LEVEE, in operation THE LEDGER (rn05), scene rn05_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn05.rn05_ot.1": "Fish biscuit on the walkway for the runner. Don't argue. Eat it. Get home, {callsign}.",
+  "@rn05.rn05_ot.1": {
+    "description": "MARROW, in operation THE LEDGER (rn05), scene rn05_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn05.signals.reminder.0": "Postmaster's finally told us where Voss's logs are. Wren wants them. The Hunt wants them more. The long way round, tonight.",
+  "@rn05.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation THE LEDGER (rn05) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn05.signals.reminder.1": "Bring me the shard and I'll put it on air. Also there are biscuits. They're shaped like fish. Don't ask, just come.",
+  "@rn05.signals.reminder.1": {
+    "description": "WREN. Nudges the runner to go out while operation THE LEDGER (rn05) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn05.signals.ambient.0": "Folding paper lanterns for the Mile all week. My fingers are wrecked. Every lantern's a house. It never feels like enough of them.",
+  "@rn05.signals.ambient.0": {
+    "description": "MARROW. Unprompted chatter from the city while operation THE LEDGER (rn05) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn05.signals.ambient.1": "Inventory note. One padded envelope, bottom shelf, signed for twenty-one times. Ready to leave. I will miss it. I am allowed to miss things.",
+  "@rn05.signals.ambient.1": {
+    "description": "POSTMASTER. Unprompted chatter from the city while operation THE LEDGER (rn05) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn06.title": "The Write-Off",
+  "@rn06.title": {
+    "description": "The title of operation TWELVE NIGHTS (rn06), shown under its codename."
+  },
+  "rn06.objective": "Carry Voss's shard to the foot of Vantar Tower while the letters go out.",
+  "@rn06.objective": {
+    "description": "One line: what the runner does in operation TWELVE NIGHTS (rn06)."
+  },
+  "rn06.brief": "It is one of the twelve rough nights, and the Concession has lit the incinerator under the old central post. The write-off is tonight. When the fire is out, the Dead Letter Office is empty, and its caretaker is switched off.\n\nPostmaster has four thousand letters scanned and ready. Wren has a transmitter and an audience. Pachinko has found a way into the hologram star on top of Vantar Tower, but only through a service hatch at its foot. Somebody has to carry Voss's shard across the Concession plaza in person, with the Hunt out on the snow.",
+  "@rn06.brief": {
+    "description": "The briefing of operation TWELVE NIGHTS (rn06), read before the run."
+  },
+  "rn06.debrief": "Every letter is delivered. The star on Vantar Tower showed the switching order to the whole city, and the fire under the old central post burned an empty hold. Postmaster went out with its building when the fire did, after it had sent the last letter and told the last joke it had been saving.",
+  "@rn06.debrief": {
+    "description": "Shown after operation TWELVE NIGHTS (rn06) is completed."
+  },
+  "rn06.epilogue": "On the seventh of January the Concession published a statement regretting any distress caused by the unauthorised release of historic correspondence, and announcing a review. The review has a budget, a logo and a launch date in the spring.\n\nVoss gave evidence anyway, in a paper crown, because somebody told him he couldn't. Ilse framed her letter. Marrow keeps the torch on his windowsill, switched on, and its batteries are paid for by a standing order nobody will admit to.\n\nThe old central post came down in February. The side door went to a salvage yard on the Drowned Mile, step and all. The next December, on the twenty-first, there were candles in the windows on both sides of the wall. Kestrel kept the channel up all night, just in case. Nobody pinged. She said she hadn't expected anyone to. She said it twice.",
+  "@rn06.epilogue": {
+    "description": "Shown after operation TWELVE NIGHTS (rn06), the last of RAUHNACHT."
+  },
+  "rn06.codex.cdx_star_singers.title": "Star Singers",
+  "@rn06.codex.cdx_star_singers.title": {
+    "description": "The title of a codex entry found in operation TWELVE NIGHTS (rn06). Keep it as it is if it is a name."
+  },
+  "rn06.codex.cdx_star_singers.body": "In the last of the holiday nights children go door to door in paper crowns behind a star on a pole, singing for coins that go to someone poorer than they are. When they leave they chalk the new year over the doorway, with three letters for a blessing on the house. In the lowlands the chalk stays until it washes off on its own. Nobody is allowed to clean it.",
+  "@rn06.codex.cdx_star_singers.body": {
+    "description": "A codex entry about \"Star Singers\", read at leisure."
+  },
+  "rn06.codex.cdx_concession_star.title": "The Concession Star",
+  "@rn06.codex.cdx_concession_star.title": {
+    "description": "The title of a codex entry found in operation TWELVE NIGHTS (rn06). Keep it as it is if it is a name."
+  },
+  "rn06.codex.cdx_concession_star.body": "Every December a hologram star forty metres across stands on the crown of Vantar Tower, the centrepiece of the Concession's holiday campaign. It can be seen from every district of the city, which is the point. Twenty-two years ago it was being filmed for the first time, and it could not be allowed to flicker.",
+  "@rn06.codex.cdx_concession_star.body": {
+    "description": "A codex entry about \"The Concession Star\", read at leisure."
+  },
+  "rn06.rn06_b0.headline": "CHANNEL OPEN",
+  "@rn06.rn06_b0.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b0. Capitals, two or three words."
+  },
+  "rn06.rn06_b0.0": "Good evening. The incinerator was lit at nine. It is very warm down here, for the first time in twenty-two Decembers. I don't care for it.",
+  "@rn06.rn06_b0.0": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b0.1": "Everybody's on the channel tonight. Wren, Pachinko, Marrow. Even Levee. Say hello, everyone. Briefly.",
+  "@rn06.rn06_b0.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b0.2": "Hello! Briefly!",
+  "@rn06.rn06_b0.2": {
+    "description": "WREN, in operation TWELVE NIGHTS (rn06), scene rn06_b0. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b1.0": "Plan, short version. Wren reads letters on air. Postmaster sends every letter to whoever it was meant for, or whoever's left. You take the shard to the tower. I put it on the star.",
+  "@rn06.rn06_b1.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b1.1": "And the Hunt?",
+  "@rn06.rn06_b1.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b1.2": "The Hunt chases the loudest thing in the city. Tonight that's going to be us. Sorry.",
+  "@rn06.rn06_b1.2": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b1. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b2.headline": "STAR SINGERS",
+  "@rn06.rn06_b2.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b2. Capitals, two or three words."
+  },
+  "rn06.rn06_b2.0": "Star singers on your street. Kids in paper crowns behind a lit star on a pole, going door to door. One of them's chalking the year over every doorway.",
+  "@rn06.rn06_b2.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b2.1": "They used to chalk the post office too. The year, and three letters for a blessing. The last time was twenty-two years ago. I have never let anyone paint over it.",
+  "@rn06.rn06_b2.1": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b2. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b3.headline": "ON AIR",
+  "@rn06.rn06_b3.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b3. Capitals, two or three words."
+  },
+  "rn06.rn06_b3.0": "We're live. This is Null Tide, and tonight we're delivering the post. Letter one. To Dad, at the substation. Please bring a torch home, ours has died.",
+  "@rn06.rn06_b3.0": {
+    "description": "WREN, in operation TWELVE NIGHTS (rn06), scene rn06_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b3.1": "She asked me first. I said yes. I didn't think it would sound like that, out loud.",
+  "@rn06.rn06_b3.1": {
+    "description": "MARROW, in operation TWELVE NIGHTS (rn06), scene rn06_b3. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b4.0": "Sending. Forty letters a minute. Some to the people they were written to. Some to their children. Some to an empty flat with a candle in the window, because somebody keeps it lit.",
+  "@rn06.rn06_b4.0": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b4.1": "Outbound mail. One hundred and twelve items. Three hundred. Six hundred.",
+  "@rn06.rn06_b4.1": {
+    "description": "SYSTEM, in operation TWELVE NIGHTS (rn06), scene rn06_b4. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.headline": "THE HUNT RIDES",
+  "@rn06.rn06_b5.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b5. Capitals, two or three words."
+  },
+  "rn06.rn06_b5.0": "There they are. The whole Hunt, every mask, coming out of the tower district on foot and on blades, every bell going. It's beautiful. It's terrifying. Go!",
+  "@rn06.rn06_b5.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.1": "The rough nights, courier. My nights. Let's see who has been diligent.",
+  "@rn06.rn06_b5.1": {
+    "description": "PERCHTA, in operation TWELVE NIGHTS (rn06), scene rn06_b5. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.escaped.0": "The star singers walked straight through the Hunt with their star, and the Hunt stopped. You don't run down children carrying a star. Not even them.",
+  "@rn06.rn06_b5.escaped.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b5, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.escaped.1": "Bless those kids. Keep going.",
+  "@rn06.rn06_b5.escaped.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b5, after the runner escapes THE HUNT. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.caught.0": "Caught you. And let you go. I keep doing that. I wonder why.",
+  "@rn06.rn06_b5.caught.0": {
+    "description": "PERCHTA, in operation TWELVE NIGHTS (rn06), scene rn06_b5, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b5.caught.1": "Don't wonder with her. Run.",
+  "@rn06.rn06_b5.caught.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b5, after THE HUNT catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b6.0": "Somebody's setting off fireworks left over from New Year. Green and gold over the lowlands. The Hunt's dogs are hiding under a market stall.",
+  "@rn06.rn06_b6.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b6.1": "Letter four hundred and nine. From Anselm, Substation 9, to Ilse. She said I could. She's listening at her window. I'll read it slowly.",
+  "@rn06.rn06_b6.1": {
+    "description": "WREN, in operation TWELVE NIGHTS (rn06), scene rn06_b6. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b7.0": "Concession notice. Unauthorised distribution of archived correspondence is in progress. Residents are reminded that private letters are private. Please do not listen.",
+  "@rn06.rn06_b7.0": {
+    "description": "VANTAR, in operation TWELVE NIGHTS (rn06), scene rn06_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b7.1": "Please do listen! Please listen very hard!",
+  "@rn06.rn06_b7.1": {
+    "description": "WREN, in operation TWELVE NIGHTS (rn06), scene rn06_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b7.2": "Two thousand sent. The fire has reached the second floor of shelves. They are empty. I emptied them first. I have always been organised.",
+  "@rn06.rn06_b7.2": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b7. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b8.headline": "CONCESSION PLAZA",
+  "@rn06.rn06_b8.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b8. Capitals, two or three words."
+  },
+  "rn06.rn06_b8.0": "You're on the plaza. Tree four storeys high, all one colour, sponsored. An ice rink. A choir of executives in matching scarves. And up on the tower, the star.",
+  "@rn06.rn06_b8.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b8.1": "Service hatch at the foot of the tower, north side, behind the tree. Put the shard in and keep running. Do not stop on that plaza.",
+  "@rn06.rn06_b8.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b8. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b9.headline": "PERCHTA",
+  "@rn06.rn06_b9.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b9. Capitals, two or three words."
+  },
+  "rn06.rn06_b9.0": "Courier. This is the last night I'll ask. Give me the shard and the post office closes quietly. Nobody else needs to end up under a bridge.",
+  "@rn06.rn06_b9.0": {
+    "description": "PERCHTA, in operation TWELVE NIGHTS (rn06), scene rn06_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b9.1": "You don't get to say bridge to me. {callsign}, run.",
+  "@rn06.rn06_b9.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b9. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn06.rn06_b9.escaped.0": "Gone behind the tree. Well. Somebody had to outrun me eventually. I'm almost glad it was you.",
+  "@rn06.rn06_b9.escaped.0": {
+    "description": "PERCHTA, in operation TWELVE NIGHTS (rn06), scene rn06_b9, after the runner escapes PERCHTA. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b9.escaped.1": "Shard's in! It's in! Hatch shut, and you're off the plaza!",
+  "@rn06.rn06_b9.escaped.1": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b9, after the runner escapes PERCHTA. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b9.caught.0": "My hand on the shard, and the executives' choir all watching. Not here. Not in front of the adverts. Go on, then. Put it in.",
+  "@rn06.rn06_b9.caught.0": {
+    "description": "PERCHTA, in operation TWELVE NIGHTS (rn06), scene rn06_b9, after PERCHTA catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b9.caught.1": "Shard's in. She let it go. I will never understand her. Keep moving!",
+  "@rn06.rn06_b9.caught.1": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b9, after PERCHTA catches the runner. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b10.0": "The star's mine. I'm holding it for the write-off bell. You want the whole city looking up at once. Postmaster, how long?",
+  "@rn06.rn06_b10.0": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b10.1": "Until the fire reaches the last shelf. Three thousand nine hundred sent. The last ones are the hardest. Their addressees are gone. I am sending them to the street, to whoever lives there now.",
+  "@rn06.rn06_b10.1": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b10. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b11.headline": "THE STAR",
+  "@rn06.rn06_b11.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b11. Capitals, two or three words."
+  },
+  "rn06.rn06_b11.0": "Write-off complete. Dead Letter Office emptied.",
+  "@rn06.rn06_b11.0": {
+    "description": "SYSTEM, in operation TWELVE NIGHTS (rn06), scene rn06_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b11.1": "There it goes. The star's gone white, and there it is, right across the sky over the plaza. Twenty-one oh-eight. Shed lowland sectors one through nine. Hold towers, data halls and festive display. Signed.",
+  "@rn06.rn06_b11.1": {
+    "description": "PACHINKO, in operation TWELVE NIGHTS (rn06), scene rn06_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b11.2": "The executives have stopped singing. Half the plaza is filming it. The other half is just looking up.",
+  "@rn06.rn06_b11.2": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b11. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b12.0": "Four thousand one hundred and seventeen sent. The hold is empty, and the fire is burning nothing at all. I'm told they will switch me off when it goes out.",
+  "@rn06.rn06_b12.0": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b12.1": "We can move you. Pachinko can. Levee has room in the pump house.",
+  "@rn06.rn06_b12.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b12.2": "No, thank you. A caretaker should leave with its building. I have done my job. Very late, but done. That's the post, Kestrel. It always gets there in the end.",
+  "@rn06.rn06_b12.2": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b12. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b13.0": "Thank you, courier. You were the best I have had. Don't tell Lantern. Well. You can't. That was a joke. I have been saving it.",
+  "@rn06.rn06_b13.0": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b13. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b13.1": "All items delivered. Retry count, zero. Please mind the step.",
+  "@rn06.rn06_b13.1": {
+    "description": "POSTMASTER, in operation TWELVE NIGHTS (rn06), scene rn06_b13. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b14.headline": "OBJECTIVE COMPLETE",
+  "@rn06.rn06_b14.headline": {
+    "description": "A banner flashed on the run screen in operation TWELVE NIGHTS (rn06), scene rn06_b14. Capitals, two or three words."
+  },
+  "rn06.rn06_b14.0": "Target reached. Operation complete.",
+  "@rn06.rn06_b14.0": {
+    "description": "SYSTEM, in operation TWELVE NIGHTS (rn06), scene rn06_b14. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b14.1": "Every December I'm going to mind that step. Every single one.",
+  "@rn06.rn06_b14.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_b14. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_b14.2": "Still reading. People are still calling in. Somebody's put a candle in a window in the tower district. And another. Kestrel, they're on the dry side.",
+  "@rn06.rn06_b14.2": {
+    "description": "WREN, in operation TWELVE NIGHTS (rn06), scene rn06_b14. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_ot.0": "There's chalk on my door. The star singers came by. The year and three letters. And somebody left a torch on my step. A working one.",
+  "@rn06.rn06_ot.0": {
+    "description": "MARROW, in operation TWELVE NIGHTS (rn06), scene rn06_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters."
+  },
+  "rn06.rn06_ot.1": "Go home, {callsign}. Take the long way, past the candles. It's what they're for.",
+  "@rn06.rn06_ot.1": {
+    "description": "KESTREL, in operation TWELVE NIGHTS (rn06), scene rn06_ot. Spoken aloud during a run, so write it for the ear. At most 260 characters. Keep {callsign} exactly as it is: the runner's callsign goes there, or \"runner\" if they have none."
+  },
+  "rn06.signals.reminder.0": "The write-off is tonight. Everyone's on the channel: Wren, Pachinko, Marrow. We just need legs. Yours, ideally.",
+  "@rn06.signals.reminder.0": {
+    "description": "KESTREL. Nudges the runner to go out while operation TWELVE NIGHTS (rn06) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn06.signals.reminder.1": "The incinerator is lit. I would like to send everything before it reaches the shelves. I will need a courier for the last part. Mind the step.",
+  "@rn06.signals.reminder.1": {
+    "description": "POSTMASTER. Nudges the runner to go out while operation TWELVE NIGHTS (rn06) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn06.signals.ambient.0": "Star singers all over the lowlands tonight. Paper crowns, a star on a stick, chalk for the doors. Give them coins. Give them all your coins.",
+  "@rn06.signals.ambient.0": {
+    "description": "PACHINKO. Unprompted chatter from the city while operation TWELVE NIGHTS (rn06) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  },
+  "rn06.signals.ambient.1": "Concession notice. The year-end write-off is in progress. Residents near the old central post may notice warmth. This is normal.",
+  "@rn06.signals.ambient.1": {
+    "description": "VANTAR. Unprompted chatter from the city while operation TWELVE NIGHTS (rn06) is the next one waiting. A notification sent between runs; never spoken. At most 180 characters."
+  }
+}

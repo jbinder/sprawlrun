@@ -19,9 +19,9 @@ void main() {
   };
 
   group('best match', () {
-    test('a walk gets the rainy one, whatever the mission holds', () {
-      expect(openers(const RunSetting(walking: true)), {'sodium_rain'});
-      expect(openers(const RunSetting(walking: true, chases: 5)), {'sodium_rain'});
+    test('a walk gets one of the quiet ones, whatever the mission holds', () {
+      expect(openers(const RunSetting(walking: true)), {'sodium_rain', 'dead_letters'});
+      expect(openers(const RunSetting(walking: true, chases: 5)), {'sodium_rain', 'dead_letters'});
     });
 
     test('a chase-heavy mission gets something hard', () {
@@ -43,7 +43,12 @@ void main() {
     });
 
     test('but not to a song that does not suit the run', () {
-      expect(openers(const RunSetting(walking: true), recent: const ['sodium_rain']), {'sodium_rain'});
+      expect(openers(const RunSetting(walking: true), recent: const ['sodium_rain']), {'dead_letters'});
+      expect(
+        openers(const RunSetting(walking: true), recent: const ['dead_letters', 'sodium_rain']),
+        {'sodium_rain'},
+        reason: 'both quiet ones played lately, and still a quiet one rather than a song for a sprint',
+      );
     });
 
     test('every song is in the queue, once', () {

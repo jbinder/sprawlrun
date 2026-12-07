@@ -2,7 +2,7 @@ Your running app should not be a spreadsheet. It should be chasing you.
 
 SPRAWL//RUN is a gamified running tracker wrapped around two ten-mission cyberpunk campaigns. In Sprawl Prime you are a courier in a rain-slick megacity: a job on the Ninsei strip turns into carrying something that will not stop transmitting, and ends forty floors up a corporate arcology with an intelligence that has spent nineteen years counting a heartbeat that was not there. In Null Tide the southern districts are under water, something in a pump house has been apologising for nine seconds a night, and a salvage broker needs a piece of paper carried across the Drowned Mile before the sea comes home.
 
-Bring whatever you normally listen to. Every few minutes the app takes over the audio: a radio squelch, your music drops out, and your handler talks. Then it hands your music back. Eleven characters across the story packs, each with a distinct synthesised voice, so you know who is speaking with the phone in your pocket.
+Bring whatever you normally listen to. Every few minutes the app takes over the audio: a radio squelch, your music drops out, and your handler talks. Then it hands your music back. Fourteen characters across the story packs, each with a distinct synthesised voice, so you know who is speaking with the phone in your pocket.
 
 SOMEBODY IS CHASING YOU
 
@@ -10,7 +10,7 @@ A drone tags your gait. Collections kick in a clinic door. A corporate trace wal
 
 MUSIC THAT RUNS WITH YOU
 
-Six songs of ten minutes each, from a melancholic walk in the rain to a wall of distorted power chords. There are no recordings: your phone plays them live, from small files of notes. Because they are played and not replayed, they follow the run: ease off and the song thins out and slows; push, get chased or reach your goal and it lifts. Choose one, shuffle them, let the app match the song to the run, or play your own files from a folder. Or keep your own player, as ever: all of this is off until you choose it.
+Seven songs of ten minutes each, from a melancholic walk in the rain to a wall of distorted power chords. There are no recordings: your phone plays them live, from small files of notes. Because they are played and not replayed, they follow the run: ease off and the song thins out and slows; push, get chased or reach your goal and it lifts. Choose one, shuffle them, let the app match the song to the run, or play your own files from a folder. Or keep your own player, as ever: all of this is off until you choose it.
 
 YOU SET THE TARGET
 
@@ -24,6 +24,10 @@ EVERY OCTOBER, THE DEAD COME BACK ONLINE
 
 From 10 October to All Souls the city dresses for it: the neon turns to pumpkin and violet, a graveyard rises on the skyline under a low moon, ghosts drift across the screen and the sound effects take on bells and whispers. A four-run operation opens for the season only, Samhain Protocol, about a courier three years dead whose last delivery is still on the board. Unfinished, it waits for next October. One switch in Settings turns the whole thing off.
 
+EVERY DECEMBER, THE UNDELIVERED COME OUT
+
+From 1 December to Twelfth Night the city is snowed in: gold and holly on midnight blue, fairy lights strung between the towers, frost on the lettering, an Advent calendar of 24 candles that light one a day, a corporate star stuttering on the tallest tower, and a delivery drone in a Christmas hat peeking in at the edge of the screen. Rauhnacht opens for the season: six deliveries out of the Dead Letter Office before the year-end burn, one story across all six, the last chapter opening on Christmas Day. It brings its own song, Dead Letters. Unfinished, it waits for next December.
+
 MAKE IT YOURS
 
 Eight colour themes, four from the community, or build your own in the theme editor. Write a mission pack of your own, in any language. Let the story call you by your callsign. RIG keeps your themes, songs and mission packs on one screen to import, export, edit and share, the shipped ones too, as a start for your own. Made one other runners should have? Send it in from RIG, and it can ship with the app.
@@ -31,26 +35,26 @@ Eight colour themes, four from the community, or build your own in the theme edi
 EVERYTHING IT DOES
 
 - Twenty missions across two campaigns, paced to whatever target you pick
-- Seasonal events: a Halloween look, sound and four-mission operation from 10 October to 2 November, switchable off
+- Seasonal events: a Halloween look, sound and four-mission operation from 10 October to 2 November, and a Christmas one with six missions and its own song from 1 December to 6 January, switchable off
 - Eight colour themes to pick from (neon, glacier, synthwave and volt, and from the community mint, oxide, toxic and vanguard), or make your own with the built-in theme editor and colour picker, or import one
 - Pursuits scaled to your own pace from the last three minutes, or switched off
 - Each kilometre or mile read out with its split and your total time — between scenes on a mission
-- Eleven synthesised voices that duck your music and hand it back
+- Fourteen synthesised voices that duck your music and hand it back
 - Your callsign in the story, said the way you tell the voices to — or kept out, and you are "runner"
-- Six ten-minute songs played live by your phone, with no audio files, that follow your pace, your pursuits and your goal. Choose one, shuffle them, or let the app match the song to the run
+- Seven ten-minute songs played live by your phone, with no audio files, that follow your pace, your pursuits and your goal. Choose one, shuffle them, or let the app match the song to the run
 - Or play your own music from a folder you choose, with a community list of free music to run to
 - Pause, resume or stop from the notification, with a reminder if a run sits paused; a run keeps going if you swipe the app away, and one the phone kills can be resumed where it stopped
 - Asks once, before a run, to be left out of battery optimisation, because some phones kill a running app regardless. Never required
 - Handler reminders on your own schedule, plus optional ambient signal noise
 - The wire: every message, run, cleared operation, achievement and piece of intel in one stream, which a tapped notification opens straight into; a dot on its icon says a signal came in since you last looked
 - A Sunday-evening debrief reading your week back against your own target, in the same voice — switchable off
-- 73 achievements across eight categories, plus a weekly streak you set yourself in minutes, kilometres or missions — an unfinished week never breaks it
+- 78 achievements across eight categories, plus a weekly streak you set yourself in minutes, kilometres or missions — an unfinished week never breaks it
 - Distance, time, calories and cleared missions by week and month, with per-day bars and your full run log
 - The long view: earlier weeks and months, distance per month since your first run, every day you ran as a dot calendar
 - Calories from the ACSM metabolic equations and your real body mass, not an invented multiplier
 - Walk instead of run: the same missions at walking pace, pursuits that ask for a brisk walk, and achievements of their own
 - Optional step counting: steps and cadence per run, moving time when GPS drops out, and distance from steps where there is no GPS, as on a treadmill — at a stride learned from your own runs. Off unless you turn it on, the only time Android's physical-activity permission is asked for
-- Forty-eight codex entries, each unlocking only once a character has mentioned it — no reading ahead
+- Sixty codex entries, each unlocking only once a character has mentioned it — no reading ahead
 - Your own mission packs: one JSON file each, with the format documented in the repository. A pack can bring its own colours, which you can switch off, and one you are done with can be shelved, its progress kept
 - RIG, one screen for your themes, songs and mission packs: import, export, edit and remove them. The shipped ones export too, as a start for your own
 - Every run keeps its GPS trace, replays its route at the pace you ran it, and exports as a GPX track for OsmAnd

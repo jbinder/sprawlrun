@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../data/mission_repository.dart';
 import '../models/mission.dart';
+import '../util/format.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
@@ -308,8 +309,10 @@ class _MissionLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mission = progress.mission;
-    final locked = progress.state == MissionState.locked;
+    final waiting = progress.state == MissionState.waiting;
+    final locked = progress.state == MissionState.locked || waiting;
     final (accent, label) = switch (progress.status) {
+      _ when waiting => (Cy.amber, L.of(context).missionOpensOn(Fmt.date(progress.opensOn!))),
       MissionStatus.finished => (Cy.green, L.of(context).tagDone),
       MissionStatus.started => (Cy.amber, L.of(context).tagStarted),
       MissionStatus.fresh => (
@@ -344,7 +347,7 @@ class _MissionLine extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                locked ? '█████████' : mission.codename,
+                progress.state == MissionState.locked ? '█████████' : mission.codename,
                 style: CyType.body(
                   size: 14,
                   weight: FontWeight.w700,

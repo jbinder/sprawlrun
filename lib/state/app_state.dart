@@ -628,12 +628,34 @@ class AppState extends ChangeNotifier {
   List<MissionProgress> get chain => chainFor(activePack);
 
   List<MissionProgress> chainFor(MissionPack? pack) =>
-      pack == null ? const [] : resolveChain(pack.missions, profile.completedMissions, profile.missionAttempts);
+      pack == null
+      ? const []
+      : resolveChain(
+          pack.missions,
+          profile.completedMissions,
+          profile.missionAttempts,
+          opensOn: (m) => _opensOn(pack, m),
+        );
 
-  /// The one playable mission in the active pack, or null once it is cleared.
+  /// The day [mission] of [pack] opens, while that is still ahead in its
+  /// season's window; null when it is open. Out of season the pack is hidden
+  /// and nothing waits, so a finale never sits locked behind a date that
+  /// cannot come.
+  DateTime? _opensOn(MissionPack pack, Mission mission) {
+    final date = mission.opensOn;
+    final season = Season.byId(pack.season);
+    if (date == null || season == null) return null;
+    final now = appNow();
+    if (!season.contains(now)) return null;
+    final opens = season.dayInWindow(now, date);
+    return DateTime(now.year, now.month, now.day).isBefore(opens) ? opens : null;
+  }
+
+  /// The next mission in the active pack — playable, or waiting for its day —
+  /// or null once the pack is cleared.
   MissionProgress? get currentMission {
     for (final m in chain) {
-      if (m.state == MissionState.available) return m;
+      if (m.state == MissionState.available || m.state == MissionState.waiting) return m;
     }
     return null;
   }
@@ -770,7 +792,9 @@ class AppState extends ChangeNotifier {
         settings: settings,
         runLog: runLog,
         pack: activePack,
-        nextMission: currentMission?.mission,
+        // A mission waiting for its day does not talk yet: its lines are
+        // written for the night it opens.
+        nextMission: currentMission?.state == MissionState.available ? currentMission?.mission : null,
         streak: streak,
         // The season's handlers talk over whatever campaign is running.
         seasonal: seasonalPack == activePack ? null : seasonalPack?.signals,
@@ -906,7 +930,7 @@ class AppState extends ChangeNotifier {
     String? unlocked;
     if (mission != null && record.isSuccess) {
       final upcoming = currentMission;
-      if (upcoming != null && upcoming.mission.order > mission.order) {
+      if (upcoming != null && upcoming.state == MissionState.available && upcoming.mission.order > mission.order) {
         unlocked = upcoming.mission.codename;
       }
     }

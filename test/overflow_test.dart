@@ -24,6 +24,7 @@ import 'package:sprawl_run/screens/run_summary_screen.dart';
 import 'package:sprawl_run/screens/theme_editor_screen.dart';
 import 'package:sprawl_run/theme/theme_draft.dart';
 import 'package:sprawl_run/theme/colour_theme.dart';
+import 'package:sprawl_run/theme/season.dart';
 import 'package:sprawl_run/widgets/colour_picker.dart';
 import 'package:sprawl_run/widgets/panels.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -131,6 +132,38 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
     await tester.runAsync(() => state.updateProfile(state.profile.copyWith(lastExportAt: DateTime(2026, 8, 1))));
     expect(state.season, isNotNull);
     expect(state.backupNudge, isNotNull);
+    await pumpShowcase(tester, const HomeShell(), state, delegates: delegates);
+  });
+
+  /// RAUHNACHT's pack played up to its finale, which opens on 25 December.
+  Future<AppState> rauhnacht(WidgetTester tester, DateTime at) async {
+    final state = await seed(tester, logicalSize: tall);
+    debugNow = at;
+    await tester.runAsync(() async {
+      await state.updateProfile(
+        state.profile.copyWith(
+          completedMissions: {...state.profile.completedMissions, 'rn01', 'rn02', 'rn03', 'rn04', 'rn05'},
+        ),
+      );
+      await state.selectPack('rauhnacht');
+    });
+    expect(state.season, Season.rauhnacht);
+    return state;
+  }
+
+  testWidgets('home, in RAUHNACHT, with the finale waiting for its day', (tester) async {
+    final state = await rauhnacht(tester, DateTime(2026, 12, 20, 20));
+    expect(state.currentMission?.state, MissionState.waiting);
+    await pumpShowcase(tester, const HomeShell(), state, delegates: delegates);
+  });
+
+  testWidgets('mission packs, in RAUHNACHT, with the finale waiting for its day', (tester) async {
+    final state = await rauhnacht(tester, DateTime(2026, 12, 20, 20));
+    await pumpShowcase(tester, const MissionsScreen(), state, delegates: delegates);
+  });
+
+  testWidgets('home, in the last days of RAUHNACHT', (tester) async {
+    final state = await rauhnacht(tester, DateTime(2027, 1, 5, 7));
     await pumpShowcase(tester, const HomeShell(), state, delegates: delegates);
   });
 

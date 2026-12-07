@@ -71,6 +71,9 @@ class LifetimeStats {
     this.hallowsEveRuns = 0,
     this.samhainRuns = 0,
     this.samhainYears = 0,
+    this.christmasEveRuns = 0,
+    this.rauhnachtRuns = 0,
+    this.rauhnachtYears = 0,
     this.walks = 0,
     this.walkedMeters = 0,
     this.firstRunAt,
@@ -120,6 +123,15 @@ class LifetimeStats {
   /// seasonal events switched on — the run happened either way.
   final int samhainRuns;
   final int samhainYears;
+
+  /// Runs started on 24 December, in any year.
+  final int christmasEveRuns;
+
+  /// Runs inside RAUHNACHT's real dates, and how many different seasons those
+  /// fell in — counted by the year a season opened, so a December and the
+  /// January after it are one.
+  final int rauhnachtRuns;
+  final int rauhnachtYears;
 
   /// Walks, and the distance walked — what the walking achievements count.
   /// Always counted, including in [StatsService.forAchievements], where walks

@@ -164,6 +164,7 @@ MissionPack _walk(MissionPack pack, _Offer offer, {String? language}) {
             codename: m.codename,
             location: m.location,
             suggestedGoal: m.suggestedGoal,
+            opensOn: m.opensOn,
             title: req('$id.title', m.title, 'The title of $at, shown under its codename.', id),
             objective: opt('$id.objective', m.objective, 'One line: what the runner does in $at.', id) ?? '',
             brief: opt('$id.brief', m.brief, 'The briefing of $at, read before the run.', id) ?? '',

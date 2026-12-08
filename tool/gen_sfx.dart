@@ -425,21 +425,31 @@ List<double> rauhnachtDrone() {
   return buf.samples;
 }
 
-/// Squelch-open, wintered: a shake of sleigh bells over a breath of static.
+/// Channel open, wintered: three unhurried glockenspiel notes climbing a D
+/// major chord (F♯–A–D), each left to ring under the next, over a faint
+/// sprinkle of sleigh bells. Calm on purpose: it comes before every line.
 List<double> rauhnachtCommOpen() {
-  final buf = Buffer(0.55);
-  buf.add(noise(0.06, seed: 17, lowpass: 0.3), env: perc(0.002, 0.06), gain: 0.35);
-  buf.add(jingle(0.4, seed: 21), gain: 0.55, at: 0.03);
-  buf.add(sine(freq: 1760, duration: 0.3), env: perc(0.004, 0.3), gain: 0.12, at: 0.08);
+  final buf = Buffer(1.0);
+  buf.add(jingle(0.6, seed: 21, density: 0.3), gain: 0.14);
+  const notes = [740.0, 880.0, 1174.7];
+  const gain = [0.26, 0.27, 0.32];
+  for (var i = 0; i < notes.length; i++) {
+    final last = i == notes.length - 1;
+    buf.add(glock(notes[i], last ? 0.6 : 0.45), gain: gain[i], at: i * 0.2);
+  }
   return buf.samples;
 }
 
-/// Squelch-close, wintered: one last bell, falling away into the wind.
+/// Channel close, wintered: the glockenspiel settling back down, A–D, falling
+/// away into the wind.
 List<double> rauhnachtCommClose() {
-  final buf = Buffer(0.5);
-  buf.add(jingle(0.2, seed: 33, density: 0.5), gain: 0.4);
-  buf.add(sweepSine(from: 1320, to: 660, duration: 0.25), env: perc(0.004, 0.25), gain: 0.15, at: 0.05);
-  buf.add(hiss(0.2, seed: 37), env: perc(0.01, 0.2), gain: 0.35, at: 0.25);
+  final buf = Buffer(0.85);
+  const notes = [880.0, 587.3];
+  for (var i = 0; i < notes.length; i++) {
+    final last = i == notes.length - 1;
+    buf.add(glock(notes[i], last ? 0.6 : 0.45), gain: last ? 0.3 : 0.26, at: i * 0.2);
+  }
+  buf.add(hiss(0.3, seed: 37), env: perc(0.02, 0.3), gain: 0.2, at: 0.5);
   return buf.samples;
 }
 

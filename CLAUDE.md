@@ -11,7 +11,7 @@ This file is only for things that will otherwise waste your time.
 
 ```bash
 fvm flutter analyze                                 # must stay clean
-fvm flutter test                                    # 1063 tests
+fvm flutter test                                    # 1064 tests
 fvm flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk   # never `flutter install`
 fvm dart run tool/gen_sfx.dart                      # assets/sfx/*.wav
@@ -222,6 +222,11 @@ time — this week, streaks, "ago", the greeting — must read `appNow()`, not
   configured gain type, pauses the runner's music and never hands it back. That
   was a real bug — a chase-start sting killed the music for the whole chase.
   Construct any new player the same way.
+- **just_audio plays an asset from a copy it never refreshes.** It extracts
+  each asset into the cache on first play and reuses that file forever, so a
+  changed sound effect went unheard after an update — on a same-version dev
+  build too — until Android cleared the cache. `main` calls
+  `AudioNarrator.clearSoundCache()` before anything plays; keep it there.
 - **A song is data, and the engine knows no song.** Everything about one is in
   its JSON file in `assets/songs/`, in the format in `docs/SONGS.md`. `lib/audio/`
   is pure Dart with no Flutter, so it runs in an isolate and from `dart run`. A

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprawl_run/models/mission.dart';
@@ -180,5 +181,15 @@ void main() {
         expect(heard, ['One.', 'Two.', null]);
       });
     });
+  });
+
+  // just_audio plays assets from copies it never refreshes; without this an
+  // update's changed sound effects went unheard until Android cleared the
+  // cache. Read from the source, since start-up is not reachable from a test.
+  test('the sound cache is cleared at start-up, before the narrator exists', () {
+    final source = File('lib/main.dart').readAsStringSync();
+    final cleared = source.indexOf('AudioNarrator.clearSoundCache()');
+    expect(cleared, isNonNegative);
+    expect(cleared, lessThan(source.indexOf('AudioNarrator(')));
   });
 }

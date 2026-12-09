@@ -150,6 +150,21 @@ class AudioNarrator implements Narrator {
        _bedPlayer = bedPlayer ?? AudioPlayer(handleAudioSessionActivation: false),
        _lowMemory = lowMemory ?? _isLowRamDevice;
 
+  /// Empties just_audio's copies of the app's sound files. just_audio plays an
+  /// asset from a copy it extracts into the cache on first use and never
+  /// checks again, so after an update that changes a sound, the old one played
+  /// until Android happened to clear the cache. Call once at start-up, before
+  /// any player is given an asset: the copies are made again, a few
+  /// milliseconds each, the first time each sound plays.
+  static Future<void> clearSoundCache() async {
+    try {
+      await AudioPlayer.clearAssetCache();
+    } on Object catch (e) {
+      // Nothing cached yet: no folder to list.
+      debugPrint('Sound cache not cleared: $e');
+    }
+  }
+
   /// Asks Android whether this is a phone short of memory (Android Go and the
   /// like). False anywhere else, or if the question cannot be put.
   static Future<bool> _isLowRamDevice() async {

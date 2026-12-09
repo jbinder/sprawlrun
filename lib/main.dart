@@ -34,6 +34,8 @@ Future<void> main() async {
   // One for the player and Settings both, so a song imported a moment ago
   // plays on the next run.
   final songs = SongRepository(importDir: Directory('${root.path}/songs'));
+  // Before anything plays, so an update's changed sounds are heard.
+  await AudioNarrator.clearSoundCache();
   final narrator = AudioNarrator(music: RunMusicPlayer(songs: LiveMusicPlayer(songs), files: FolderMusicPlayer()));
   final appState = AppState(
     profiles: ProfileRepository(root),

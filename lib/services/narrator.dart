@@ -36,7 +36,7 @@ class VoiceProfile {
 
   static const Map<String, VoiceProfile> bySpeaker = {
     // Dry, unhurried, two decades of not being surprised by anything.
-    'KESTREL': VoiceProfile(pitch: 0.82, rateScale: 0.94, gender: VoiceGender.male),
+    'KESTREL': VoiceProfile(pitch: 1.06, rateScale: 1.04, gender: VoiceGender.male),
     // Precise, slightly high, translating from something with more tenses.
     'HALCYON': VoiceProfile(pitch: 1.18, rateScale: 1.0, gender: VoiceGender.female),
     // Clipped. Rations words.
@@ -67,9 +67,10 @@ class VoiceProfile {
 
     // -- RAUHNACHT -------------------------------------------------------------
     // The dead letter office's caretaker. Polite, tired, exact; never hurried,
-    // because nobody has hurried the post in twenty-two years. An older man's
-    // voice: a little deeper and slower than KESTREL's.
-    'POSTMASTER': VoiceProfile(pitch: 0.78, rateScale: 0.88, gender: VoiceGender.male),
+    // because nobody has hurried the post in twenty-two years. An old man's
+    // voice, well below KESTREL's and slower, so the two are never confused
+    // even where they end up on the same system voice.
+    'POSTMASTER': VoiceProfile(pitch: 0.74, rateScale: 0.76, gender: VoiceGender.male),
     // Leads the Hunt. Calm, courteous, slower than anyone chasing you should be.
     'PERCHTA': VoiceProfile(pitch: 1.12, rateScale: 0.8, gender: VoiceGender.female),
     // The old grid controller. Low, slow, and out of practice at talking.
@@ -422,6 +423,19 @@ class AudioNarrator implements Narrator {
     _fallbackVoice = cast.fallback;
   }
 
+  /// The pitch [profile] is spoken at in [voice]: as written in a voice of the
+  /// character's own gender, and pushed apart by gender in any other — one
+  /// whose gender is unknown (another engine, or the engine's default), or of
+  /// the other gender (a phone with no voice of theirs, or one voice for all).
+  /// Pitch is then all that tells a man from a woman, and the written pitches,
+  /// tuned for matching voices, are too close to neutral to do it.
+  @visibleForTesting
+  static double pitchFor(VoiceProfile profile, Map<String, String>? voice) {
+    final gender = profile.gender;
+    if (gender == null || (voice != null && genderOf(voice) == gender)) return profile.pitch;
+    return profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15);
+  }
+
   /// The gender of one of the engine's voices, where its name says so, or
   /// null. Android's voice list has no gender field, so this reads the names
   /// of Google's speech engine (`en-gb-x-rjs-local`), whose letters name a
@@ -639,7 +653,7 @@ class AudioNarrator implements Narrator {
         await _tts.setVoice(assigned);
         _engineVoice = assigned['name'];
       }
-      await _tts.setPitch(voice.pitch.clamp(0.5, 2.0));
+      await _tts.setPitch(pitchFor(voice, assigned).clamp(0.5, 2.0));
       final rate = (_profile.speechRate * voice.rateScale).clamp(0.1, 1.0);
       await _tts.setSpeechRate(rate);
       // Setting up a voice takes a moment (a language switch most of all); a

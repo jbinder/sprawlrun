@@ -81,6 +81,29 @@ void main() {
       });
     });
 
+    group('pitch', () {
+      const postmaster = VoiceProfile(pitch: 0.8, rateScale: 1, gender: VoiceGender.male);
+      const wren = VoiceProfile(pitch: 1.2, rateScale: 1, gender: VoiceGender.female);
+
+      test('is as written in a voice of their own gender', () {
+        expect(AudioNarrator.pitchFor(postmaster, voice('en-gb-x-rjs-local')), 0.8);
+        expect(AudioNarrator.pitchFor(wren, voice('en-gb-x-gba-local')), 1.2);
+      });
+
+      test('is pushed apart by gender in a voice of unknown or the other gender', () {
+        for (final v in [voice('en-us-SMTl01'), voice('en-gb-x-gba-local'), null]) {
+          expect(AudioNarrator.pitchFor(postmaster, v), closeTo(0.68, 1e-9));
+        }
+        for (final v in [voice('en-us-SMTl01'), voice('en-gb-x-rjs-local'), null]) {
+          expect(AudioNarrator.pitchFor(wren, v), closeTo(1.38, 1e-9));
+        }
+      });
+
+      test('is left alone for a voice with no gender', () {
+        expect(AudioNarrator.pitchFor(const VoiceProfile(pitch: 1, rateScale: 1), voice('en-us-SMTl01')), 1);
+      });
+    });
+
     test('voices of another engine are handed out with pitch alone to tell them apart', () {
       final other = [voice('en-us-SMTl01'), voice('en-us-SMTl02')];
       final cast = AudioNarrator.castVoices(other);

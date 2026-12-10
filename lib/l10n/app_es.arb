@@ -781,6 +781,8 @@
     "songFileType": "Canción",
     "songImported": "{name} importada.",
     "songImportedChoose": "ELEGIR",
+    "songPlayTooltip": "Escuchar {name}",
+    "songStopTooltip": "Detener {name}",
     "songExportTooltip": "Exportar {name}",
     "songRemoveTooltip": "Quitar {name}",
     "songRemoved": "{name} quitada.",

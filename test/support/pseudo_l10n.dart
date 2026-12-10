@@ -2355,6 +2355,12 @@ class PseudoL extends L {
   String get songImportedChoose => pseudo(_en.songImportedChoose);
 
   @override
+  String songPlayTooltip(String name) => pseudo(_en.songPlayTooltip(name));
+
+  @override
+  String songStopTooltip(String name) => pseudo(_en.songStopTooltip(name));
+
+  @override
   String songExportTooltip(String name) => pseudo(_en.songExportTooltip(name));
 
   @override

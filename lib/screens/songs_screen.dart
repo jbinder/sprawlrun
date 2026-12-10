@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../audio/song.dart';
 import '../l10n/l10n.dart';
+import '../services/music_player.dart';
+import '../services/narrator.dart';
 import '../services/project_links.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
@@ -25,6 +29,46 @@ class SongsScreen extends StatefulWidget {
 class _SongsScreenState extends State<SongsScreen> {
   bool _busy = false;
 
+  /// The song being listened to, and how far through it, 0 to 1.
+  String? _playing;
+  double _heard = 0;
+  StreamSubscription<SongProgress?>? _progress;
+
+  // Held, not looked up: dispose has to stop a listen, and by then the tree
+  // above may no longer be reachable.
+  late final Narrator _narrator = context.read<AppState>().narrator;
+
+  @override
+  void initState() {
+    super.initState();
+    _progress = _narrator.songProgress.listen((p) {
+      if (_playing == null || !mounted) return;
+      // Played to its end: let go of the runner's audio again.
+      if (p != null && p.share >= 0.999) {
+        _togglePlay(_playing!);
+        return;
+      }
+      if (p != null) setState(() => _heard = p.share);
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_progress?.cancel());
+    // A listen never outlasts the screen it was started from.
+    if (_playing != null) unawaited(_narrator.previewSong(null));
+    super.dispose();
+  }
+
+  void _togglePlay(String id) {
+    final stop = _playing == id;
+    setState(() {
+      _playing = stop ? null : id;
+      _heard = 0;
+    });
+    unawaited(_narrator.previewSong(stop ? null : id));
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
@@ -42,6 +86,9 @@ class _SongsScreenState extends State<SongsScreen> {
               lines: [if (song.author == null) songLength(song) else '${l.songBy(song.author!)} · ${songLength(song)}'],
               tag: imported.contains(song.id) ? l.packImported : null,
               tagColor: Cy.green,
+              onPlay: () => _togglePlay(song.id),
+              playTooltip: _playing == song.id ? l.songStopTooltip(name) : l.songPlayTooltip(name),
+              playing: _playing == song.id ? _heard : null,
               onExport: _busy ? null : () => _export(state, song, name),
               exportTooltip: l.songExportTooltip(name),
               onRemove: imported.contains(song.id) && !_busy ? () => _remove(state, song, name) : null,

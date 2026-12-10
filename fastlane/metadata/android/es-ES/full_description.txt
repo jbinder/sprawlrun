@@ -46,7 +46,7 @@ Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de tem
 - Modo caminata con misiones y logros propios.
 - Conteo opcional de pasos y cadencia; estimación de distancia si falla el GPS o en caminadora.
 - 60 entradas de códice desbloqueadas durante la historia.
-- EQUIPO: importa, exporta y edita temas, canciones y misiones propias en JSON.
+- EQUIPO: importa, exporta y edita temas, canciones y misiones propias en JSON, y escucha una canción antes de elegirla.
 - Aparta los paquetes que ya no uses sin perder su progreso.
 - Exportación e importación de todos tus datos.
 - Registro GPS, reproducción de rutas y exportación GPX para OsmAnd.

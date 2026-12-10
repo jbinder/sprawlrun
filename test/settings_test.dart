@@ -17,6 +17,7 @@ import 'package:sprawl_run/screens/settings_screen.dart';
 import 'package:sprawl_run/screens/missions_screen.dart';
 import 'package:sprawl_run/screens/packs_screen.dart';
 import 'package:sprawl_run/screens/songs_screen.dart';
+import 'package:sprawl_run/services/music_player.dart';
 import 'package:sprawl_run/services/project_links.dart';
 import 'package:sprawl_run/state/app_state.dart';
 import 'package:sprawl_run/theme/cyber_theme.dart';
@@ -153,6 +154,42 @@ void main() {
       expect(library.submitLabel, label, reason: '$screen');
       expect(find.text(label.toUpperCase()), findsOneWidget, reason: '$screen');
     }
+  });
+
+  testWidgets('a song on RIG plays for a listen, and stops by hand, at its end, or on leaving', (tester) async {
+    final narrator = FakeNarrator();
+    await pumpSettings(tester, home: const SongsScreen(), narrator: narrator);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+
+    await tester.tap(find.byTooltip('Play Dead Letters'));
+    await tester.pump();
+    expect(narrator.previews, ['dead_letters']);
+    expect(find.byTooltip('Stop Dead Letters'), findsOneWidget);
+    narrator.hearProgress(const SongProgress(0.4));
+    await tester.pump();
+    expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, 0.4);
+
+    // Another song takes over from the first.
+    await tester.tap(find.byTooltip('Play Skyline Breach'));
+    await tester.pump();
+    expect(narrator.previews.last, 'skyline_breach');
+    expect(find.byTooltip('Play Dead Letters'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Stop Skyline Breach'));
+    await tester.pump();
+    expect(narrator.previews.last, isNull);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+
+    await tester.tap(find.byTooltip('Play Dead Letters'));
+    await tester.pump();
+    narrator.hearProgress(const SongProgress(1));
+    await tester.pump();
+    expect(narrator.previews.last, isNull, reason: 'played to its end, the runner gets their audio back');
+
+    await tester.tap(find.byTooltip('Play Dead Letters'));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    expect(narrator.previews.last, isNull, reason: 'a listen never outlasts its screen');
   });
 
   testWidgets('packs are imported, marked as such, and removable — the shipped ones are not', (tester) async {

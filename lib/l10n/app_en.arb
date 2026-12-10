@@ -3818,6 +3818,24 @@
   "@songImportedChoose": {
     "description": "RIG → Songs: button on the message shown after importing a song. Opens the song library in Settings, where the runner chooses what plays on runs. Short; shown in capitals."
   },
+  "songPlayTooltip": "Play {name}",
+  "@songPlayTooltip": {
+    "description": "Tooltip of the button on RIG → Songs that plays a song to listen to it, outside a run.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "songStopTooltip": "Stop {name}",
+  "@songStopTooltip": {
+    "description": "Tooltip of the same button while the song plays, which stops it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "songExportTooltip": "Export {name}",
   "@songExportTooltip": {
     "description": "Tooltip of the button that shares an imported song's file.",

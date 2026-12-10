@@ -99,6 +99,9 @@ class LibraryItem extends StatelessWidget {
     this.onRemove,
     this.removeTooltip,
     this.onTap,
+    this.onPlay,
+    this.playTooltip,
+    this.playing,
   });
 
   final Widget leading;
@@ -117,11 +120,17 @@ class LibraryItem extends StatelessWidget {
   /// elsewhere, such as a shelved pack. A chevron by the tag says it goes on.
   final VoidCallback? onTap;
 
+  /// Starts or stops a listen, for a song; [playing] is how far through it is,
+  /// 0 to 1, while it plays, and null while it does not.
+  final VoidCallback? onPlay;
+  final String? playTooltip;
+  final double? playing;
+
   @override
   Widget build(BuildContext context) {
-    Widget action(VoidCallback? onPressed, IconData icon, String? tooltip) => IconButton(
+    Widget action(VoidCallback? onPressed, IconData icon, String? tooltip, {Color? color}) => IconButton(
       onPressed: onPressed,
-      icon: Icon(icon, size: 18, color: Cy.inkDim),
+      icon: Icon(icon, size: 18, color: color ?? Cy.inkDim),
       tooltip: tooltip,
       visualDensity: VisualDensity.compact,
     );
@@ -155,9 +164,25 @@ class LibraryItem extends StatelessWidget {
                     ],
                   ),
               ],
+              if (playing case final share?) ...[
+                const SizedBox(height: 6),
+                LinearProgressIndicator(
+                  value: share.clamp(0.0, 1.0),
+                  minHeight: 2,
+                  color: Cy.cyan,
+                  backgroundColor: Cy.rule,
+                ),
+              ],
             ],
           ),
         ),
+        if (onPlay != null)
+          action(
+            onPlay,
+            playing == null ? Icons.play_arrow_rounded : Icons.stop_rounded,
+            playTooltip,
+            color: playing == null ? null : Cy.cyan,
+          ),
         if (onEdit != null) action(onEdit, Icons.tune, editTooltip),
         if (onExport != null) action(onExport, Icons.ios_share, exportTooltip),
         if (onRemove != null) action(onRemove, Icons.delete_outline, removeTooltip),

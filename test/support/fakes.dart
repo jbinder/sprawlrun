@@ -159,6 +159,12 @@ class FakeNarrator implements Narrator {
   @override
   Future<void> setMusicLevel(MusicLevel level, {bool atOnce = false}) async => musicLevels.add((level, atOnce));
 
+  /// Each song a preview was asked for, and null for each stop.
+  final List<String?> previews = [];
+
+  @override
+  Future<void> previewSong(String? songId) async => previews.add(songId);
+
   @override
   Future<void> stopAll() async => stopped = true;
 

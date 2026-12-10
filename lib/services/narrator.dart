@@ -154,6 +154,12 @@ abstract class Narrator {
   /// How much of the song plays, from its next phrase or with [atOnce] its next bar.
   Future<void> setMusicLevel(MusicLevel level, {bool atOnce = false});
 
+  /// Plays [songId] from its start outside a run, for a listen before choosing
+  /// it, or stops it when null. Takes the runner's audio as a run's music does
+  /// and gives it back. Ignored while a run's music plays; a run's music, when
+  /// it starts, ends a preview.
+  Future<void> previewSong(String? songId);
+
   /// Cuts everything immediately — used when the runner ends a mission.
   Future<void> stopAll();
 
@@ -846,8 +852,38 @@ class AudioNarrator implements Narrator {
     }
   }
 
+  /// Whether the music playing is a preview, not a run's.
+  bool _previewing = false;
+
+  @override
+  Future<void> previewSong(String? songId) async {
+    if (_musicHoldsFocus && !_previewing) return;
+    if (songId == null) {
+      await _stopMusic();
+      return;
+    }
+    if (!_previewing) {
+      _runPaused = _interrupted = _unplugged = _askedToDuck = false;
+      _previewing = _musicHoldsFocus = true;
+      try {
+        await _music.setVolume(_profile.musicVolume);
+        await _configureSession();
+        await _takeFocus();
+      } on Object catch (e) {
+        debugPrint('Preview failed to start: $e');
+      }
+    }
+    try {
+      if (await _music.start(songId)) return;
+    } on Object catch (e) {
+      debugPrint('Preview failed to start: $e');
+    }
+    await _stopMusic();
+  }
+
   @override
   Future<void> startMusic({List<String> queue = const []}) async {
+    if (_previewing) await _stopMusic();
     if (!_profile.runMusicOn || _musicHoldsFocus) return;
     // Shuffle or a folder with nothing in it. Taking focus now would pause the
     // runner's own player for a run with nothing to play instead.
@@ -875,7 +911,7 @@ class AudioNarrator implements Narrator {
   Future<void> _stopMusic() async {
     if (!_musicHoldsFocus) return;
     await _music.stop();
-    _musicHoldsFocus = false;
+    _musicHoldsFocus = _previewing = false;
     await _releaseFocus();
     try {
       await _configureSession();

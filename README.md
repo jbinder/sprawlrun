@@ -132,8 +132,9 @@ Write a mission pack of your own, in any language: one JSON file, in
 ones. Let the story call you by your callsign, and tell the voices how to say it.
 
 **RIG** keeps it all on one screen: themes, songs and mission packs, each to
-import, export, edit or remove. The shipped ones export too, as a start for
-your own, and a backup carries everything you imported.
+import, export, edit or remove, and each song to listen to first. The shipped
+ones export too, as a start for your own, and a backup carries everything you
+imported.
 
 Made one other runners should have? Each RIG screen leads to a form that sends
 it in to ship with the app, or [open a pull request](#contributing).
@@ -260,7 +261,8 @@ its own song, *Dead Letters*, which stays in the library all year.
   which you can switch off
 - Shelve a pack you are done with: it leaves OPS and keeps its progress and history
 - RIG, one screen for your themes, songs and mission packs: import, export, edit and
-  remove them. The shipped ones export too, as a start for your own
+  remove them, and listen to a song before choosing it. The shipped ones export too,
+  as a start for your own
 
 **Running**
 - GPS tracking that keeps going with the screen off, or with the app swiped away, with
@@ -447,7 +449,7 @@ Android SDK notes, learned the hard way:
 
 ```bash
 flutter analyze                # clean
-flutter test                   # 1069 tests
+flutter test                   # 1070 tests
 ```
 
 GitHub Actions runs both on every push and pull request (`.github/workflows/tests.yml`),

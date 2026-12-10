@@ -27,6 +27,68 @@ void main() {
       expect(usable, ['en-us-x-sfg-local', 'en-au-x-aub-local']);
     });
 
+    group('by gender, on a phone with Google\'s voices', () {
+      // The offline English voices one real phone listed, in its order.
+      final phone = [
+        for (final (name, locale) in [
+          ('en-gb-x-gba-local', 'en-GB'),
+          ('en-us-x-tpf-local', 'en-US'),
+          ('en-au-x-auc-local', 'en-AU'),
+          ('en-gb-x-rjs-local', 'en-GB'),
+          ('en-us-x-sfg-local', 'en-US'),
+          ('en-gb-x-gbg-local', 'en-GB'),
+          ('en-us-x-iob-local', 'en-US'),
+          ('en-gb-x-gbd-local', 'en-GB'),
+          ('en-in-x-enc-local', 'en-IN'),
+          ('en-in-x-end-local', 'en-IN'),
+          ('en-gb-x-gbb-local', 'en-GB'),
+          ('en-au-x-aub-local', 'en-AU'),
+          ('en-gb-x-gbc-local', 'en-GB'),
+          ('en-us-x-iom-local', 'en-US'),
+          ('en-in-x-ene-local', 'en-IN'),
+          ('en-US-language', 'en-US'),
+        ])
+          voice(name, locale: locale),
+      ];
+
+      test('every character speaks in a voice of their own gender', () {
+        final cast = AudioNarrator.castVoices(phone).bySpeaker;
+        expect(cast.keys, containsAll(VoiceProfile.bySpeaker.keys));
+        for (final MapEntry(key: speaker, value: v) in cast.entries) {
+          expect(AudioNarrator.genderOf(v), VoiceProfile.of(speaker).gender, reason: '$speaker got ${v['name']}');
+        }
+      });
+
+      test("RAUHNACHT's men and women each have a voice of their own", () {
+        final cast = AudioNarrator.castVoices(phone).bySpeaker;
+        final men = ['KESTREL', 'POSTMASTER', 'MARROW', 'VOSS', 'VANTAR', 'LEVEE'];
+        final women = ['PACHINKO', 'WREN', 'PERCHTA'];
+        expect({for (final s in men) cast[s]!['name']}, hasLength(men.length));
+        expect({for (final s in women) cast[s]!['name']}, hasLength(women.length));
+      });
+
+      test('the same whatever order the engine lists them in', () {
+        final names = AudioNarrator.castVoices(phone).bySpeaker.map((k, v) => MapEntry(k, v['name']));
+        final reversed = AudioNarrator.castVoices(
+          phone.reversed.toList(),
+        ).bySpeaker.map((k, v) => MapEntry(k, v['name']));
+        expect(reversed, names);
+      });
+
+      test('a voice the names do not tell is taken by speakers outside the cast', () {
+        expect(AudioNarrator.genderOf(voice('en-US-language')), isNull);
+        expect(AudioNarrator.castVoices(phone).fallback?['name'], 'en-US-language');
+      });
+    });
+
+    test('voices of another engine are handed out with pitch alone to tell them apart', () {
+      final other = [voice('en-us-SMTl01'), voice('en-us-SMTl02')];
+      final cast = AudioNarrator.castVoices(other);
+      expect(cast.bySpeaker['KESTREL'], isNotNull);
+      expect(cast.bySpeaker['KESTREL']!['name'], isNot(cast.bySpeaker['POSTMASTER']!['name']));
+      expect(cast.fallback?['name'], 'en-us-SMTl01');
+    });
+
     group('on a phone short of memory, one for all of them', () {
       final usable = [voice('es-us-x-sfb-local', locale: 'es-US'), voice('es-us-x-esd-local', locale: 'es-US')];
 

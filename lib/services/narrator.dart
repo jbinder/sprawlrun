@@ -36,48 +36,48 @@ class VoiceProfile {
 
   static const Map<String, VoiceProfile> bySpeaker = {
     // Dry, unhurried, two decades of not being surprised by anything.
-    'KESTREL': VoiceProfile(pitch: 1.06, rateScale: 1.04, gender: VoiceGender.male),
+    'KESTREL': VoiceProfile(pitch: 1.12, rateScale: 1.0, gender: VoiceGender.male),
     // Precise, slightly high, translating from something with more tenses.
-    'HALCYON': VoiceProfile(pitch: 1.18, rateScale: 1.0, gender: VoiceGender.female),
+    'HALCYON': VoiceProfile(pitch: 1.4, rateScale: 0.8, gender: VoiceGender.female),
     // Clipped. Rations words.
-    'SIX': VoiceProfile(pitch: 0.92, rateScale: 1.12, gender: VoiceGender.female),
+    'SIX': VoiceProfile(pitch: 0.88, rateScale: 1.3, gender: VoiceGender.female),
     // Talks too fast because standing still is how you get caught.
-    'PACHINKO': VoiceProfile(pitch: 1.32, rateScale: 1.28, gender: VoiceGender.female),
+    'PACHINKO': VoiceProfile(pitch: 1.18, rateScale: 1.3, gender: VoiceGender.female),
     // Corporate, cold, plural.
-    'VANTAR': VoiceProfile(pitch: 0.68, rateScale: 0.86, gender: VoiceGender.male),
+    'VANTAR': VoiceProfile(pitch: 0.66, rateScale: 1.0, gender: VoiceGender.male),
 
     // -- NULL TIDE ------------------------------------------------------------
     // Ex-Dredge diver turned salvage broker. Low, unhurried, counts everything.
-    'MARROW': VoiceProfile(pitch: 0.76, rateScale: 0.9, gender: VoiceGender.male),
+    'MARROW': VoiceProfile(pitch: 0.88, rateScale: 1.2, gender: VoiceGender.male),
     // Sixteen, runs a pirate station from a water tower, never finishes a
     // sentence at the speed she started it.
-    'WREN': VoiceProfile(pitch: 1.26, rateScale: 1.22, gender: VoiceGender.female),
+    'WREN': VoiceProfile(pitch: 1.44, rateScale: 0.98, gender: VoiceGender.female),
     // The tide-control intelligence. Deep, slow, speaks in measurements.
-    'LEVEE': VoiceProfile(pitch: 0.7, rateScale: 0.8, gender: VoiceGender.male),
+    'LEVEE': VoiceProfile(pitch: 0.86, rateScale: 0.74, gender: VoiceGender.male),
     // Harbour Authority security. Procedural, flat, plural.
-    'DREDGE': VoiceProfile(pitch: 0.62, rateScale: 0.88, gender: VoiceGender.male),
+    'DREDGE': VoiceProfile(pitch: 0.7, rateScale: 1.26, gender: VoiceGender.male),
 
     // -- SAMHAIN PROTOCOL ----------------------------------------------------
     // A courier three years dead, speaking through a retention server. Soft,
     // a little slow, as if every word had to be fetched from somewhere.
-    'LANTERN': VoiceProfile(pitch: 1.08, rateScale: 0.84, gender: VoiceGender.female),
+    'LANTERN': VoiceProfile(pitch: 1.2, rateScale: 0.78, gender: VoiceGender.female),
     // The city's identity-retention archive. Lowest voice in the app; reads
     // everything like an inscription.
-    'OSSUARY': VoiceProfile(pitch: 0.56, rateScale: 0.76, gender: VoiceGender.male),
+    'OSSUARY': VoiceProfile(pitch: 0.56, rateScale: 0.78, gender: VoiceGender.male),
 
     // -- RAUHNACHT -------------------------------------------------------------
     // The dead letter office's caretaker. Polite, tired, exact; never hurried,
     // because nobody has hurried the post in twenty-two years. An old man's
     // voice, well below KESTREL's and slower, so the two are never confused
     // even where they end up on the same system voice.
-    'POSTMASTER': VoiceProfile(pitch: 0.74, rateScale: 0.76, gender: VoiceGender.male),
+    'POSTMASTER': VoiceProfile(pitch: 0.68, rateScale: 0.76, gender: VoiceGender.male),
     // Leads the Hunt. Calm, courteous, slower than anyone chasing you should be.
-    'PERCHTA': VoiceProfile(pitch: 1.12, rateScale: 0.8, gender: VoiceGender.female),
-    // The old grid controller. Low, slow, and out of practice at talking.
-    'VOSS': VoiceProfile(pitch: 0.72, rateScale: 0.82, gender: VoiceGender.male),
+    'PERCHTA': VoiceProfile(pitch: 1.16, rateScale: 0.76, gender: VoiceGender.female),
+    // The old grid controller. Slow, and out of practice at talking.
+    'VOSS': VoiceProfile(pitch: 1.14, rateScale: 0.74, gender: VoiceGender.male),
 
     // The app's own readout voice.
-    'SYSTEM': VoiceProfile(pitch: 1.0, rateScale: 1.06, gender: VoiceGender.female),
+    'SYSTEM': VoiceProfile(pitch: 0.94, rateScale: 1.0, gender: VoiceGender.female),
   };
 
   /// Who is given a voice first. Within a gender, voices are handed out in

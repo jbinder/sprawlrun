@@ -26,6 +26,28 @@ void main() {
     final profiles = VoiceProfile.bySpeaker.values.map((v) => (v.pitch, v.rateScale)).toList();
     expect(profiles.toSet(), hasLength(profiles.length), reason: 'two speakers share a voice');
   });
+
+  // Two characters of one gender in one story may end up on the same system
+  // voice, and on a phone with few voices they will; then only pitch and pace
+  // tell them apart. At about 40% and 35% KESTREL and the postmaster were
+  // only just told apart by ear, so a quarter is the floor.
+  test('characters of one gender in one story are far apart in pitch or pace', () {
+    for (final path in MissionRepository.bundledPacks) {
+      final speakers = {
+        for (final m in RegExp(r'"speaker": "([A-Z]+)"').allMatches(File(path).readAsStringSync())) m.group(1)!,
+      }.where(VoiceProfile.bySpeaker.containsKey).toList()..sort();
+      for (var i = 0; i < speakers.length; i++) {
+        for (final other in speakers.skip(i + 1)) {
+          final a = VoiceProfile.of(speakers[i]);
+          final b = VoiceProfile.of(other);
+          if (a.gender != b.gender) continue;
+          double apart(double x, double y) => (x - y).abs() / (x < y ? x : y);
+          final gap = [apart(a.pitch, b.pitch), apart(a.rateScale, b.rateScale)].reduce((x, y) => x > y ? x : y);
+          expect(gap, greaterThanOrEqualTo(0.25), reason: '${speakers[i]} and $other in ${path.split('/').last}');
+        }
+      }
+    }
+  });
 }
 
 void _checks(String path) {

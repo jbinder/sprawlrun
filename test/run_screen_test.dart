@@ -331,13 +331,20 @@ void main() {
 
     // A save is several file operations, each resuming in the fake zone, and
     // on a slow CI runner the one started at 30 s had not landed by 40 s. Let
-    // it finish without advancing the run: pump() moves no run time.
+    // it finish: pump() moves no run time. Slower still, the 15 s save was
+    // still writing at 30 s, so the screen skipped that save and retries it
+    // each second — which needs run time. Every tenth wait moves the run on a
+    // second, so a skipped save gets its retry.
     ActiveRunSnapshot? saved;
     for (var i = 0; i < 100; i++) {
       saved = await tester.runAsync<ActiveRunSnapshot?>(store.load);
       if (saved != null && saved.record.distanceMeters > 60) break;
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-      await tester.pump();
+      if (i % 10 == 9) {
+        await run.run(tester, 1);
+      } else {
+        await tester.pump();
+      }
     }
     expect(saved, isNotNull, reason: 'saved within its first 15 seconds and kept current');
     expect(saved!.record.distanceMeters, greaterThan(60));

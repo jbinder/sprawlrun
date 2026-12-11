@@ -249,8 +249,8 @@ its own song, *Dead Letters*, which stays in the library all year.
   and a dot on its icon says a signal came in since you last looked
 - A weekly debrief on Sunday evening — on by default, switchable off — reading
   your week back against your own target while there is still time to save it
-- Fourteen characters across the packs, each with its own synthesised voice,
-  generated on the device
+- Fourteen characters across the packs, each with a synthesised voice of their
+  own gender, set apart in pitch and pace and generated on the device
 - Your callsign in the story: now and then a character calls you by it, and you
   can tell the voices how to say it — or keep it out, and you are "runner"
 - Pursuits scaled to your own pace from the last three minutes — or switched off

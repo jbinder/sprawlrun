@@ -2,7 +2,7 @@ Tu app para correr no debería parecer una hoja de cálculo. Debería perseguirt
 
 **SPRAWL//RUN** es un rastreador de running con dos campañas cyberpunk de diez misiones. En **Sprawl Prime**, eres mensajero en una megaciudad lluviosa: un encargo en Ninsei Strip te enfrenta a algo que no deja de transmitir y a una inteligencia que lleva diecinueve años contando un latido inexistente. En **Null Tide**, los distritos del sur están inundados. Algo en una estación de bombeo se disculpa cada noche y un intermediario necesita que lleves un documento por Drowned Mile antes de que vuelva el mar.
 
-Escucha tu música. Cada pocos minutos, una interferencia la baja para que hable tu contacto. Catorce personajes tienen voces distintas.
+Escucha tu música. Cada pocos minutos, una interferencia la baja para que hable tu contacto. Catorce personajes tienen voces distintas, de hombre o de mujer.
 
 **ALGUIEN TE PERSIGUE**
 

@@ -39,7 +39,7 @@ EVERYTHING IT DOES
 - Eight colour themes to pick from (neon, glacier, synthwave and volt, and from the community mint, oxide, toxic and vanguard), or make your own with the built-in theme editor and colour picker, or import one
 - Pursuits scaled to your own pace from the last three minutes, or switched off
 - Each kilometre or mile read out with its split and your total time — between scenes on a mission
-- Fourteen synthesised voices that duck your music and hand it back
+- Fourteen synthesised voices, men's and women's, that duck your music and hand it back
 - Your callsign in the story, said the way you tell the voices to — or kept out, and you are "runner"
 - Seven ten-minute songs played live by your phone, with no audio files, that follow your pace, your pursuits and your goal. Choose one, shuffle them, or let the app match the song to the run
 - Or play your own music from a folder you choose, with a community list of free music to run to

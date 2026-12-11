@@ -3753,7 +3753,7 @@
   "@release0110Name": {
     "description": "Name of version 0.11.0, shown next to its number in Settings and in the what's new popup. The rough nights are the twelve nights after Christmas in Alpine folklore (Rauhnächte); use the same words as the glossary's 'the rough nights'."
   },
-  "release0110Season": "RAUHNACHT, from 1 December to 6 January: a snowed-in city and six deliveries out of the Dead Letter Office, one story, its last chapter opening on Christmas Day.",
+  "release0110Season": "RAUHNACHT, from 1 December to 6 January: a snowed-in city and six deliveries out of the Dead Letter Office, one story, its last chapter opening on Christmas Day. Switched seasonal events off? Settings → Run turns them back on.",
   "@release0110Season": {
     "description": "Release notes for 0.11.0, item 1. RAUHNACHT is the Christmas event's name, not translated. Dead Letter Office as in the glossary. Keep it short."
   },

@@ -339,7 +339,7 @@ its own song, *Dead Letters*, which stays in the library all year.
 
 <div align="center">
 
-### Twenty-four missions. Three packs. 592 lines of dialogue. No network required.
+### Thirty missions. Four packs. 812 lines of dialogue. No network required.
 
 </div>
 

@@ -62,7 +62,7 @@ Repo: https://github.com/jbinder/sprawlrun.git
 Builds:
   - versionName: 0.11.0
     versionCode: 151
-    commit: 2cddf0a014d8f4be38c9712d633dd2caf3894a9f
+    commit: ce1104e0abcddb1f29ba325eaa6f7be2e6b0b220
     output: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
     srclibs:
       - flutter@stable
@@ -95,7 +95,7 @@ Builds:
 
   - versionName: 0.11.0
     versionCode: 152
-    commit: 2cddf0a014d8f4be38c9712d633dd2caf3894a9f
+    commit: ce1104e0abcddb1f29ba325eaa6f7be2e6b0b220
     output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
     srclibs:
       - flutter@stable
@@ -128,7 +128,7 @@ Builds:
 
   - versionName: 0.11.0
     versionCode: 153
-    commit: 2cddf0a014d8f4be38c9712d633dd2caf3894a9f
+    commit: ce1104e0abcddb1f29ba325eaa6f7be2e6b0b220
     output: build/app/outputs/flutter-apk/app-x86_64-release.apk
     srclibs:
       - flutter@stable

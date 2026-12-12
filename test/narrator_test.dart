@@ -194,6 +194,32 @@ void main() {
     });
   });
 
+  group('announcing the speaker', () {
+    StoryLine line(String speaker, {bool fromPack = true}) => StoryLine(speaker: speaker, text: '…', fromPack: fromPack);
+
+    test('names the first character of a beat', () {
+      expect(AudioNarrator.announces(null, line('KESTREL')), isTrue);
+    });
+
+    test('names each change of speaker, and only a change', () {
+      expect(AudioNarrator.announces(line('KESTREL'), line('HALCYON')), isTrue);
+      expect(AudioNarrator.announces(line('KESTREL'), line('KESTREL')), isFalse);
+      expect(AudioNarrator.announces(line('Kestrel'), line('KESTREL')), isFalse);
+    });
+
+    test('never names the system voice or a line the app wrote', () {
+      expect(AudioNarrator.announces(null, line('SYSTEM')), isFalse);
+      expect(AudioNarrator.announces(line('KESTREL'), line('SYSTEM')), isFalse);
+      expect(AudioNarrator.announces(null, line('KESTREL', fromPack: false)), isFalse);
+    });
+
+    test('says the name in a way an engine does not spell out', () {
+      expect(AudioNarrator.spokenName('POSTMASTER'), 'Postmaster');
+      expect(AudioNarrator.spokenName('SIX'), 'Six');
+      expect(AudioNarrator.spokenName('OLD MAN'), 'Old Man');
+    });
+  });
+
   group('a run that is stopped', () {
     // No speech engine in the harness, so each line is held for its muted
     // length (at least 900 ms) — long enough to stop the beat mid-way.

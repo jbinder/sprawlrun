@@ -112,6 +112,42 @@ void main() {
     });
   });
 
+  group('announcing who is speaking', () {
+    SwitchRow row(WidgetTester tester) => tester.widget<SwitchRow>(
+      find.ancestor(of: find.text('Announce who is speaking'), matching: find.byType(SwitchRow)),
+    );
+
+    testWidgets('is off until the runner chooses', (tester) async {
+      await pumpSettings(tester);
+      expect(row(tester).value, isFalse);
+    });
+
+    testWidgets('is on until the runner chooses where one voice is the default', (tester) async {
+      await pumpSettings(tester, narrator: FakeNarrator()..oneVoiceByDefault = true);
+      expect(row(tester).value, isTrue);
+    });
+
+    testWidgets("the runner's choice wins over the default", (tester) async {
+      await pumpSettings(
+        tester,
+        profile: const Profile(announceSpeaker: false),
+        narrator: FakeNarrator()..oneVoiceByDefault = true,
+      );
+      expect(row(tester).value, isFalse);
+    });
+
+    testWidgets('is not offered with the story voice off', (tester) async {
+      await pumpSettings(tester, profile: const Profile(voiceEnabled: false));
+      expect(find.text('Announce who is speaking'), findsNothing);
+    });
+
+    test('is kept as chosen, and left unchosen when it was', () {
+      expect(Profile.fromJson(const Profile(announceSpeaker: true).toJson()).announceSpeaker, isTrue);
+      expect(Profile.fromJson(const Profile(announceSpeaker: false).toJson()).announceSpeaker, isFalse);
+      expect(Profile.fromJson(const Profile().toJson()).announceSpeaker, isNull);
+    });
+  });
+
   testWidgets('changing the weekly target records the change, so past weeks keep theirs', (tester) async {
     final state = await pumpSettings(tester, profile: const Profile(streakGoal: StreakGoal(target: 30)));
     final plus = find.descendant(

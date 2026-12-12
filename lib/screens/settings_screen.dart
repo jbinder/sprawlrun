@@ -380,6 +380,13 @@ class SettingsScreen extends StatelessWidget {
                               value: profile.voicePerCharacter ?? !state.narrator.oneVoiceByDefault,
                               onChanged: (v) => update(profile.copyWith(voicePerCharacter: v)),
                             ),
+                            const RowRule(),
+                            SwitchRow(
+                              label: l.settingAnnounceSpeaker,
+                              subtitle: l.settingAnnounceSpeakerHint,
+                              value: profile.announceSpeaker ?? state.narrator.oneVoiceByDefault,
+                              onChanged: (v) => update(profile.copyWith(announceSpeaker: v)),
+                            ),
                           ],
                         ],
                       ),

@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../audio/song.dart';
+import '../l10n/l10n.dart';
 
 import '../models/mission.dart';
 import '../models/profile.dart';
@@ -225,6 +226,11 @@ class AudioNarrator implements Narrator {
   /// character speaks, heard as a pause before each line: a Galaxy A03 Core on
   /// Android Go with 2 GB, reading a Spanish pack (#14).
   bool get _oneVoice => !(_profile.voicePerCharacter ?? !oneVoiceByDefault);
+
+  /// Whether each change of speaker is announced ("Incoming: Kestrel."):
+  /// [Profile.announceSpeaker], or where the runner has not chosen, on only
+  /// where one voice is the default and the name is what tells them apart.
+  bool get _announce => _profile.announceSpeaker ?? oneVoiceByDefault;
 
   /// The engine's own default voice, which it keeps loaded; the one voice of
   /// [_oneVoice] where it speaks the language wanted.
@@ -594,9 +600,22 @@ class AudioNarrator implements Narrator {
     await _applyDuck();
     try {
       await _playSfx('comm_open');
+      StoryLine? previous;
       for (final line in lines) {
         if (cut()) return;
         _events.add(NarrationEvent(line));
+        if (_announce && _profile.voiceEnabled && announces(previous, line)) {
+          await _speak(
+            StoryLine(
+              speaker: 'SYSTEM',
+              text: l10n.spokenIncoming(spokenName(line.speaker)),
+              language: l10n.localeName,
+            ),
+            cut,
+          );
+          if (cut()) return;
+        }
+        previous = line;
         if (line.sfxBefore != null) await _playSfx(line.sfxBefore!);
         if (cut()) return;
         await _speak(line, cut);
@@ -619,6 +638,24 @@ class AudioNarrator implements Narrator {
       }
     }
   }
+
+  /// Whether [line] is announced before it is said: a story character's line
+  /// whose speaker differs from the one before it in the beat ([previous],
+  /// null for the first). Lines the app writes — splits, a resumed run — and
+  /// the system voice itself never are.
+  @visibleForTesting
+  static bool announces(StoryLine? previous, StoryLine line) {
+    final speaker = line.speaker.toUpperCase();
+    return line.fromPack && speaker != 'SYSTEM' && speaker != previous?.speaker.toUpperCase();
+  }
+
+  /// A speaker's name as the engine should say it: "POSTMASTER" in capitals
+  /// can be read letter by letter, so it is given as "Postmaster".
+  @visibleForTesting
+  static String spokenName(String speaker) => speaker
+      .split(' ')
+      .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1).toLowerCase())
+      .join(' ');
 
   @override
   bool hasVoiceFor(String language) =>

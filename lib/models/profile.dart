@@ -218,6 +218,7 @@ class Profile {
     this.resumeMusic = true,
     this.voiceEnabled = true,
     this.voicePerCharacter,
+    this.announceSpeaker,
     this.speechRate = 0.52,
     this.sfxVolume = 0.9,
     this.music = noMusic,
@@ -320,6 +321,13 @@ class Profile {
   /// marks as low on memory, where loading a voice per character is heard as
   /// a pause before each line (#14).
   final bool? voicePerCharacter;
+
+  /// Whether the system voice names each character before they speak
+  /// ("Incoming: Kestrel."), at every change of speaker in a story beat.
+  /// Null until the runner chooses, which means off, except where one voice
+  /// is the default for performance — there the name is what tells the
+  /// characters apart.
+  final bool? announceSpeaker;
 
   /// flutter_tts rate, 0..1. 0.5 is roughly natural on Android.
   final double speechRate;
@@ -478,6 +486,7 @@ class Profile {
     bool? resumeMusic,
     bool? voiceEnabled,
     bool? voicePerCharacter,
+    bool? announceSpeaker,
     double? speechRate,
     double? sfxVolume,
     String? music,
@@ -522,6 +531,7 @@ class Profile {
     resumeMusic: resumeMusic ?? this.resumeMusic,
     voiceEnabled: voiceEnabled ?? this.voiceEnabled,
     voicePerCharacter: voicePerCharacter ?? this.voicePerCharacter,
+    announceSpeaker: announceSpeaker ?? this.announceSpeaker,
     speechRate: speechRate ?? this.speechRate,
     sfxVolume: sfxVolume ?? this.sfxVolume,
     music: music ?? this.music,
@@ -568,6 +578,7 @@ class Profile {
     'resumeMusic': resumeMusic,
     'voiceEnabled': voiceEnabled,
     if (voicePerCharacter != null) 'voicePerCharacter': voicePerCharacter,
+    if (announceSpeaker != null) 'announceSpeaker': announceSpeaker,
     'speechRate': speechRate,
     'sfxVolume': sfxVolume,
     // Still written so an older build rolled back to keeps the runner's choice.
@@ -631,6 +642,7 @@ class Profile {
     resumeMusic: json['resumeMusic'] as bool? ?? true,
     voiceEnabled: json['voiceEnabled'] as bool? ?? true,
     voicePerCharacter: json['voicePerCharacter'] as bool?,
+    announceSpeaker: json['announceSpeaker'] as bool?,
     speechRate: (json['speechRate'] as num?)?.toDouble() ?? 0.52,
     sfxVolume: (json['sfxVolume'] as num?)?.toDouble() ?? 0.9,
     music: _musicFrom(json),

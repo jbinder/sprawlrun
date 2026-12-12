@@ -1233,6 +1233,15 @@ class PseudoL extends L {
   String get settingVoicePerCharacterHint => pseudo(_en.settingVoicePerCharacterHint);
 
   @override
+  String get settingAnnounceSpeaker => pseudo(_en.settingAnnounceSpeaker);
+
+  @override
+  String get settingAnnounceSpeakerHint => pseudo(_en.settingAnnounceSpeakerHint);
+
+  @override
+  String spokenIncoming(String name) => pseudo(_en.spokenIncoming(name));
+
+  @override
   String get settingYourMusic => pseudo(_en.settingYourMusic);
 
   @override

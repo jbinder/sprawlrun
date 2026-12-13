@@ -32,8 +32,14 @@ class EdgeFadeState extends State<EdgeFade> {
   static const double _fade = 32;
 
   bool _onMetrics(ScrollMetrics m) {
-    final above = m.pixels > m.minScrollExtent + 1;
-    final below = m.pixels < m.maxScrollExtent - 1;
+    final pastStart = m.pixels > m.minScrollExtent + 1;
+    final beforeEnd = m.pixels < m.maxScrollExtent - 1;
+    // A reversed list starts at the bottom: the run's transcript opens on its
+    // newest line there. Read as if it started at the top, it faded the line
+    // just arrived and, scrolled back, the run's first.
+    final reversed = m.axisDirection == AxisDirection.up;
+    final above = reversed ? beforeEnd : pastStart;
+    final below = reversed ? pastStart : beforeEnd;
     if (above != _moreAbove || below != _moreBelow) {
       setState(() {
         _moreAbove = above;

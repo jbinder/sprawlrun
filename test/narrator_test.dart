@@ -112,6 +112,21 @@ void main() {
       expect(cast.fallback?['name'], 'en-us-SMTl01');
     });
 
+    test("RHVoice's voices are cast by gender too, as its logcat line lists them", () {
+      // TTS voices: 5 listed, 5 usable: Alan, English, CLB, SLT, BDL
+      final rhvoice = [for (final n in ['Alan', 'English', 'CLB', 'SLT', 'BDL']) voice(n)];
+      expect(AudioNarrator.genderOf(voice('Alan')), VoiceGender.male);
+      expect(AudioNarrator.genderOf(voice('BDL')), VoiceGender.male);
+      expect(AudioNarrator.genderOf(voice('CLB')), VoiceGender.female);
+      expect(AudioNarrator.genderOf(voice('SLT')), VoiceGender.female);
+      expect(AudioNarrator.genderOf(voice('English')), isNull);
+      final cast = AudioNarrator.castVoices(rhvoice);
+      for (final speaker in ['KESTREL', 'POSTMASTER', 'HALCYON', 'PERCHTA']) {
+        expect(AudioNarrator.genderOf(cast.bySpeaker[speaker]!), VoiceProfile.of(speaker).gender, reason: speaker);
+      }
+      expect(cast.fallback?['name'], 'English');
+    });
+
     group('on a phone short of memory, one for all of them', () {
       final usable = [voice('es-us-x-sfb-local', locale: 'es-US'), voice('es-us-x-esd-local', locale: 'es-US')];
 

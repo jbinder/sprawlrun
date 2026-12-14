@@ -443,15 +443,17 @@ class AudioNarrator implements Narrator {
   }
 
   /// The gender of one of the engine's voices, where its name says so, or
-  /// null. Android's voice list has no gender field, so this reads the names
-  /// of Google's speech engine (`en-gb-x-rjs-local`), whose letters name a
-  /// fixed speaker. Another engine's voices come back null and are handed out
-  /// as before, with pitch alone telling the characters apart.
+  /// null. Android's voice list has no gender field, so this reads the names:
+  /// Google's speech engine (`en-gb-x-rjs-local`), whose letters name a fixed
+  /// speaker, and engines that name their voices plainly ([_namedVoices]). An
+  /// unknown engine's voices come back null and are handed out as before,
+  /// with pitch alone telling the characters apart.
   @visibleForTesting
   static VoiceGender? genderOf(Map<String, String> voice) {
     final name = (voice['name'] ?? '').toLowerCase();
     final code = RegExp(r'^[a-z]{2}-[a-z]{2}-x-([a-z]{3})').firstMatch(name)?.group(1);
     if (code != null) return _googleVoices[code];
+    if (_namedVoices[name] case final gender?) return gender;
     if (name.contains('female')) return VoiceGender.female;
     if (name.contains('male')) return VoiceGender.male;
     return null;
@@ -470,6 +472,16 @@ class AudioNarrator implements Narrator {
     // Spanish (Spain, US)
     'eea': VoiceGender.female, 'eec': VoiceGender.female, 'eed': VoiceGender.male, 'eee': VoiceGender.female,
     'eef': VoiceGender.male, 'esc': VoiceGender.female, 'esd': VoiceGender.male, 'sfb': VoiceGender.female,
+  };
+
+  /// Voices other engines report by a plain name, matched whole. Each was
+  /// read from the app's `TTS voices:` logcat line with the engine installed,
+  /// not guessed: a name that never matches costs nothing, a wrong gender
+  /// casts a man's voice for a woman.
+  static const _namedVoices = {
+    // RHVoice (F-Droid): the CMU Arctic speakers and Alan; "English" is the
+    // language's own entry, not a speaker, and stays unknown.
+    'alan': VoiceGender.male, 'bdl': VoiceGender.male, 'clb': VoiceGender.female, 'slt': VoiceGender.female,
   };
 
   /// Hands [voices] out to the cast, in [VoiceProfile.castOrder]: each

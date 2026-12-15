@@ -453,7 +453,12 @@ class AudioNarrator implements Narrator {
     final name = (voice['name'] ?? '').toLowerCase();
     final code = RegExp(r'^[a-z]{2}-[a-z]{2}-x-([a-z]{3})').firstMatch(name)?.group(1);
     if (code != null) return _googleVoices[code];
-    if (_namedVoices[name] case final gender?) return gender;
+    // Offline Translator puts its model before the speaker: `en|tts-piper-…|amy`.
+    final speaker = name.split('|').last;
+    if (_namedVoices[speaker] case final gender?) return gender;
+    // Kokoro's speakers open with their accent and gender: `af_heart`, `bm_george`.
+    final kokoro = RegExp(r'^[a-z]([fm])_').firstMatch(speaker)?.group(1);
+    if (kokoro != null) return kokoro == 'f' ? VoiceGender.female : VoiceGender.male;
     if (name.contains('female')) return VoiceGender.female;
     if (name.contains('male')) return VoiceGender.male;
     return null;
@@ -474,7 +479,7 @@ class AudioNarrator implements Narrator {
     'eef': VoiceGender.male, 'esc': VoiceGender.female, 'esd': VoiceGender.male, 'sfb': VoiceGender.female,
   };
 
-  /// Voices other engines report by a plain name, matched whole. Each was
+  /// Speakers other engines report by a plain name, matched whole. Each was
   /// read from the app's `TTS voices:` logcat line with the engine installed,
   /// not guessed: a name that never matches costs nothing, a wrong gender
   /// casts a man's voice for a woman.
@@ -482,6 +487,10 @@ class AudioNarrator implements Narrator {
     // RHVoice (F-Droid): the CMU Arctic speakers and Alan; "English" is the
     // language's own entry, not a speaker, and stays unknown.
     'alan': VoiceGender.male, 'bdl': VoiceGender.male, 'clb': VoiceGender.female, 'slt': VoiceGender.female,
+    // Offline Translator (F-Droid): its Piper speakers, with another Alan.
+    // Those with "male" or "female" in the name need no entry.
+    'alba': VoiceGender.female, 'amy': VoiceGender.female, 'jenny_dioco': VoiceGender.female,
+    'joe': VoiceGender.male,
   };
 
   /// Hands [voices] out to the cast, in [VoiceProfile.castOrder]: each

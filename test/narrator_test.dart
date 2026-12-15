@@ -127,6 +127,39 @@ void main() {
       expect(cast.fallback?['name'], 'English');
     });
 
+    test("Offline Translator's voices are cast by gender too, by the speaker after the model", () {
+      // TTS voices: 24 listed, 24 usable: …
+      const kokoroGb = 'en|tts-kokoro_mnn-en-gb-bf-emma-kokoro-mnn-v1.0';
+      const kokoroUs = 'en|tts-kokoro_mnn-en-us-af-heart-kokoro-mnn-v1.0';
+      final women = [
+        for (final n in ['bf_emma', 'bf_isabella']) voice('$kokoroGb|$n', locale: 'en-GB'),
+        for (final n in ['alloy', 'aoede', 'bella', 'heart', 'kore', 'nicole', 'nova', 'sarah', 'sky'])
+          voice('$kokoroUs|af_$n', locale: 'en-US'),
+        voice('en|tts-piper-en-gb-alba-medium|alba', locale: 'en-GB'),
+        voice('en|tts-piper-en-gb-jenny-dioco-medium|jenny_dioco', locale: 'en-GB'),
+        voice('en|tts-piper-en-us-amy-medium|amy', locale: 'en-US'),
+        voice('en|tts-piper-en-us-hfc-female-medium|hfc_female', locale: 'en-US'),
+      ];
+      final men = [
+        for (final n in ['bm_fable', 'bm_george']) voice('$kokoroGb|$n', locale: 'en-GB'),
+        for (final n in ['fenrir', 'michael', 'puck']) voice('$kokoroUs|am_$n', locale: 'en-US'),
+        voice('en|tts-piper-en-gb-alan-medium|alan', locale: 'en-GB'),
+        voice('en|tts-piper-en-gb-northern-english-male-medium|northern_english_male', locale: 'en-GB'),
+        voice('en|tts-piper-en-us-hfc-male-medium|hfc_male', locale: 'en-US'),
+        voice('en|tts-piper-en-us-joe-medium|joe', locale: 'en-US'),
+      ];
+      for (final v in women) {
+        expect(AudioNarrator.genderOf(v), VoiceGender.female, reason: v['name']);
+      }
+      for (final v in men) {
+        expect(AudioNarrator.genderOf(v), VoiceGender.male, reason: v['name']);
+      }
+      final cast = AudioNarrator.castVoices([...women, ...men]);
+      for (final speaker in ['KESTREL', 'POSTMASTER', 'HALCYON', 'PERCHTA']) {
+        expect(AudioNarrator.genderOf(cast.bySpeaker[speaker]!), VoiceProfile.of(speaker).gender, reason: speaker);
+      }
+    });
+
     group('on a phone short of memory, one for all of them', () {
       final usable = [voice('es-us-x-sfb-local', locale: 'es-US'), voice('es-us-x-esd-local', locale: 'es-US')];
 

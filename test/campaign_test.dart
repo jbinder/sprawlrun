@@ -29,7 +29,7 @@ void main() {
 
   // Two characters of one gender in one story may end up on the same system
   // voice, and on a phone with few voices they will; then only pitch and pace
-  // tell them apart. At about 40% and 35% KESTREL and the postmaster were
+  // tell them apart. At about 40% and 35% two of them, tried side by side, were
   // only just told apart by ear, so a quarter is the floor.
   test('characters of one gender in one story are far apart in pitch or pace', () {
     for (final path in MissionRepository.bundledPacks) {

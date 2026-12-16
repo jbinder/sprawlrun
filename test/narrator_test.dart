@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -61,10 +62,20 @@ void main() {
 
       test("RAUHNACHT's men and women each have a voice of their own", () {
         final cast = AudioNarrator.castVoices(phone).bySpeaker;
-        final men = ['KESTREL', 'POSTMASTER', 'MARROW', 'VOSS', 'VANTAR', 'LEVEE'];
-        final women = ['PACHINKO', 'WREN', 'PERCHTA'];
+        final men = ['POSTMASTER', 'PACHINKO', 'MARROW', 'VOSS', 'VANTAR', 'LEVEE'];
+        final women = ['KESTREL', 'WREN', 'PERCHTA'];
         expect({for (final s in men) cast[s]!['name']}, hasLength(men.length));
         expect({for (final s in women) cast[s]!['name']}, hasLength(women.length));
+      });
+
+      test('of the gender the story gives them', () {
+        // "She always kept odd hours." / "I didn't ask him. He came with the snow."
+        for (final woman in ['KESTREL', 'SIX', 'WREN', 'LANTERN', 'PERCHTA']) {
+          expect(VoiceProfile.of(woman).gender, VoiceGender.female, reason: woman);
+        }
+        for (final man in ['PACHINKO', 'MARROW', 'VOSS']) {
+          expect(VoiceProfile.of(man).gender, VoiceGender.male, reason: man);
+        }
       });
 
       test('the same whatever order the engine lists them in', () {
@@ -158,6 +169,32 @@ void main() {
       for (final speaker in ['KESTREL', 'POSTMASTER', 'HALCYON', 'PERCHTA']) {
         expect(AudioNarrator.genderOf(cast.bySpeaker[speaker]!), VoiceProfile.of(speaker).gender, reason: speaker);
       }
+      for (final v in cast.bySpeaker.values) {
+        expect(v['name'], contains('piper'), reason: 'Kokoro is slower than real time');
+      }
+      expect(cast.bySpeaker['POSTMASTER']!['name'], endsWith('|alan'));
+      final sprawlPrime = {for (final s in ['KESTREL', 'HALCYON', 'SIX', 'SYSTEM']) cast.bySpeaker[s]!['name']};
+      expect(sprawlPrime, hasLength(4), reason: "SPRAWL PRIME's women have a voice each");
+      expect(cast.bySpeaker['LANTERN'], isNot(cast.bySpeaker['KESTREL']));
+    });
+
+    test('a slow voice is cast where no faster one has its gender', () {
+      final cast = AudioNarrator.castVoices([
+        voice('en|tts-kokoro_mnn-en-us|af_heart', locale: 'en-US'),
+        voice('en|tts-kokoro_mnn-en-us|am_puck', locale: 'en-US'),
+        voice('en|tts-piper-en-us-joe-medium|joe', locale: 'en-US'),
+      ]);
+      expect(cast.bySpeaker['POSTMASTER']!['name'], endsWith('|joe'));
+      expect(cast.bySpeaker['VANTAR']!['name'], endsWith('|joe'));
+      expect(cast.bySpeaker['HALCYON']!['name'], endsWith('|af_heart'));
+    });
+
+    test('the voice check pack gives every character a line', () {
+      final source = File('tool/voice_check_pack.json').readAsStringSync();
+      final pack = MissionPack.fromJson(jsonDecode(source) as Map<String, dynamic>);
+      final opening = pack.missions.single.beats.first;
+      expect(opening.trigger.fraction, 0);
+      expect(opening.lines.map((l) => l.speaker), containsAll(VoiceProfile.castOrder));
     });
 
     group('on a phone short of memory, one for all of them', () {

@@ -1,0 +1,126 @@
+{
+  "id": "voice_check",
+  "title": "VOICE CHECK",
+  "tagline": "Every character says a line. For testing speech engines, not for running.",
+  "missions": [
+    {
+      "id": "vc01",
+      "order": 1,
+      "codename": "ROLL CALL",
+      "title": "Roll Call",
+      "location": "Test bench",
+      "objective": "Stand still and listen.",
+      "brief": "Every character speaks once at the start, men and women in turn. Two long lines follow, a minute or so later. Discard the run afterwards.",
+      "debrief": "Every voice has spoken.",
+      "suggestedGoal": {
+        "type": "time",
+        "value": 600
+      },
+      "beats": [
+        {
+          "id": "vc01_b1",
+          "headline": "ROLL CALL",
+          "at": {
+            "fraction": 0.0
+          },
+          "lines": [
+            {
+              "speaker": "POSTMASTER",
+              "text": "Postmaster here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "KESTREL",
+              "text": "Kestrel here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "PACHINKO",
+              "text": "Pachinko here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "HALCYON",
+              "text": "Halcyon here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "MARROW",
+              "text": "Marrow here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "SIX",
+              "text": "Six here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "VOSS",
+              "text": "Voss here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "SYSTEM",
+              "text": "System here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "VANTAR",
+              "text": "Vantar here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "WREN",
+              "text": "Wren here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "LEVEE",
+              "text": "Levee here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "LANTERN",
+              "text": "Lantern here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "DREDGE",
+              "text": "Dredge here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "PERCHTA",
+              "text": "Perchta here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "OSSUARY",
+              "text": "Ossuary here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            }
+          ]
+        },
+        {
+          "id": "vc01_b2",
+          "headline": "LONG LINES",
+          "at": {
+            "seconds": 60
+          },
+          "lines": [
+            {
+              "speaker": "POSTMASTER",
+              "text": "This is a long line, to hear whether the engine keeps up. The package is under the third bridge, past the noodle stand, behind the door with the broken lamp. Take the stairs, not the lift, and do not stop for anyone who knows your name.",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "KESTREL",
+              "text": "This is a long line, to hear whether the engine keeps up. The package is under the third bridge, past the noodle stand, behind the door with the broken lamp. Take the stairs, not the lift, and do not stop for anyone who knows your name.",
+              "pauseAfterMs": 300
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

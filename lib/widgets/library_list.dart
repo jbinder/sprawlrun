@@ -196,22 +196,31 @@ class LibraryItem extends StatelessWidget {
 ///
 /// [action] is a way on to where the item is chosen — after an import, the
 /// screen that picks it. It only opens that screen: choosing stays there.
+/// Flutter keeps a snackbar with a button up until it is dismissed, which left
+/// this one lying over a briefing's start button; it goes by itself here,
+/// except where a screen reader needs the time to reach the button.
 void sayOnLibrary(BuildContext context, String message, {bool bad = false, SnackBarAction? action}) {
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(message, style: CyType.body(size: 14, color: bad ? Cy.red : Cy.ink)),
       action: action,
+      persist: action != null && MediaQuery.accessibleNavigationOf(context),
     ),
   );
 }
 
-/// A snackbar button that opens the screen [open] builds.
-SnackBarAction openAction(BuildContext context, String label, WidgetBuilder open) => SnackBarAction(
-  label: label,
-  textColor: Cy.cyan,
-  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: open)),
-);
+/// A snackbar button that opens the screen [open] builds. The navigator is
+/// looked up now: the snackbar follows the runner to other screens, and
+/// [context]'s own may be closed by the time the button is tapped.
+SnackBarAction openAction(BuildContext context, String label, WidgetBuilder open) {
+  final navigator = Navigator.of(context);
+  return SnackBarAction(
+    label: label,
+    textColor: Cy.cyan,
+    onPressed: () => navigator.push(MaterialPageRoute<void>(builder: open)),
+  );
+}
 
 /// The note under a choice that says where its items are imported and
 /// shared, as a link to that RIG screen: RIG is otherwise only an icon in the

@@ -7,6 +7,7 @@ import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/services/music_resume.dart';
 import 'package:sprawl_run/services/narrator.dart';
+import 'package:sprawl_run/services/speech_engine.dart';
 
 void main() {
   group('voices handed to characters', () {
@@ -112,7 +113,7 @@ void main() {
 
       test('and pace stay near natural on SherpaTTS, and on no other engine', () {
         // TTS voices: 2 listed, 1 usable: en
-        const sherpa = 'org.woheller69.ttsengine';
+        final sherpa = SpeechEngine.sherpaTts.package;
         double of(String speaker, String? engine) =>
             AudioNarrator.pitchFor(VoiceProfile.of(speaker), voice('en'), engine: engine);
         Iterable<String> cast(VoiceGender g) =>
@@ -129,7 +130,7 @@ void main() {
         final postmaster = VoiceProfile.of('POSTMASTER');
         expect(AudioNarrator.rateFor(postmaster, engine: sherpa), closeTo(0.88, 1e-9));
         expect(AudioNarrator.rateFor(VoiceProfile.of('PACHINKO'), engine: sherpa), 1.3);
-        for (final engine in ['com.google.android.tts', null]) {
+        for (final engine in [...SpeechEngine.known.map((e) => e.package).where((p) => p != sherpa), 'some.other.engine', null]) {
           expect(of('HALCYON', engine), closeTo(1.61, 1e-9));
           expect(of('POSTMASTER', engine), closeTo(0.578, 1e-9));
           expect(AudioNarrator.rateFor(postmaster, engine: engine), 0.76);

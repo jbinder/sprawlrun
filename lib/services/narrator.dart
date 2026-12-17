@@ -14,8 +14,7 @@ import '../models/profile.dart';
 import '../theme/season.dart';
 import 'music_player.dart';
 import 'music_resume.dart';
-
-enum VoiceGender { male, female }
+import 'speech_engine.dart';
 
 /// Voice colouring per character. Real device voices vary wildly between
 /// phones, so identity is carried primarily by pitch and rate — which every
@@ -443,46 +442,34 @@ class AudioNarrator implements Narrator {
   /// Pitch is then all that tells a man from a woman, and the written pitches,
   /// tuned for matching voices, are too close to neutral to do it.
   ///
-  /// On [_sherpaTts] as the [engine] both directions are softened: it changes
-  /// pitch by playing the voice faster or slower, so SYSTEM at 1.32 sounded
-  /// like a child, and HALCYON at 1.21 and POSTMASTER at 0.58 still strained.
+  /// The result is then fitted to the [engine] ([SpeechEngine.fitPitch]).
   @visibleForTesting
   static double pitchFor(VoiceProfile profile, Map<String, String>? voice, {String? engine}) {
     final gender = profile.gender;
     if (gender == null || (voice != null && genderOf(voice) == gender)) return profile.pitch;
-    final pitch = profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15);
-    if (engine != _sherpaTts) return pitch;
-    return 1 + (pitch - 1) * (pitch > 1 ? 0.25 : 0.6);
+    return SpeechEngine.of(engine).fitPitch(profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15));
   }
 
-  /// How fast [profile] speaks against the runner's speech rate: as written,
-  /// but on [_sherpaTts] the slow ones only half as slow, as a slow pace on
-  /// top of its shifted pitch drags.
+  /// How fast [profile] speaks against the runner's speech rate, fitted to the
+  /// [engine] ([SpeechEngine.fitPace]).
   @visibleForTesting
-  static double rateFor(VoiceProfile profile, {String? engine}) {
-    final rate = profile.rateScale;
-    return engine == _sherpaTts && rate < 1 ? (1 + rate) / 2 : rate;
-  }
-
-  /// SherpaTTS (F-Droid). It has one voice a language, named only by the
-  /// language, so pitch and pace are all that tell its characters apart — and
-  /// it ignores both until its "Apply system settings" is on.
-  static const _sherpaTts = 'org.woheller69.ttsengine';
+  static double rateFor(VoiceProfile profile, {String? engine}) =>
+      SpeechEngine.of(engine).fitPace(profile.rateScale);
 
   /// The gender of one of the engine's voices, where its name says so, or
   /// null. Android's voice list has no gender field, so this reads the names:
   /// Google's speech engine (`en-gb-x-rjs-local`), whose letters name a fixed
-  /// speaker, and engines that name their voices plainly ([_namedVoices]). An
+  /// speaker, and engines that name their voices plainly ([SpeechEngine.voices]). An
   /// unknown engine's voices come back null and are handed out as before,
   /// with pitch alone telling the characters apart.
   @visibleForTesting
   static VoiceGender? genderOf(Map<String, String> voice) {
     final name = (voice['name'] ?? '').toLowerCase();
     final code = RegExp(r'^[a-z]{2}-[a-z]{2}-x-([a-z]{3})').firstMatch(name)?.group(1);
-    if (code != null) return _googleVoices[code];
+    if (code != null) return SpeechEngine.google.voices[code];
     // Offline Translator puts its model before the speaker: `en|tts-piper-…|amy`.
     final speaker = name.split('|').last;
-    if (_namedVoices[speaker] case final gender?) return gender;
+    if (SpeechEngine.genderOfSpeaker(speaker) case final gender?) return gender;
     // Kokoro's speakers open with their accent and gender: `af_heart`, `bm_george`.
     final kokoro = RegExp(r'^[a-z]([fm])_').firstMatch(speaker)?.group(1);
     if (kokoro != null) return kokoro == 'f' ? VoiceGender.female : VoiceGender.male;
@@ -490,37 +477,6 @@ class AudioNarrator implements Narrator {
     if (name.contains('male')) return VoiceGender.male;
     return null;
   }
-
-  static const _googleVoices = {
-    // English (US, UK, Australia, India, Nigeria)
-    'iob': VoiceGender.female, 'iog': VoiceGender.female, 'iol': VoiceGender.male, 'iom': VoiceGender.male,
-    'sfg': VoiceGender.female, 'tpc': VoiceGender.female, 'tpd': VoiceGender.male, 'tpf': VoiceGender.female,
-    'gba': VoiceGender.female, 'gbb': VoiceGender.male, 'gbc': VoiceGender.female, 'gbd': VoiceGender.male,
-    'gbg': VoiceGender.female, 'rjs': VoiceGender.male,
-    'afh': VoiceGender.female, 'aua': VoiceGender.female, 'aub': VoiceGender.male, 'auc': VoiceGender.female,
-    'aud': VoiceGender.male,
-    'ahp': VoiceGender.female, 'cxx': VoiceGender.female, 'ena': VoiceGender.female, 'end': VoiceGender.male,
-    'ene': VoiceGender.female, 'tfn': VoiceGender.female,
-    // Spanish (Spain, US)
-    'eea': VoiceGender.female, 'eec': VoiceGender.female, 'eed': VoiceGender.male, 'eee': VoiceGender.female,
-    'eef': VoiceGender.male, 'esc': VoiceGender.female, 'esd': VoiceGender.male, 'sfb': VoiceGender.female,
-  };
-
-  /// Speakers other engines report by a plain name, matched whole. Each was
-  /// read from the app's `TTS voices:` logcat line with the engine installed,
-  /// not guessed: a name that never matches costs nothing, a wrong gender
-  /// casts a man's voice for a woman.
-  static const _namedVoices = {
-    // RHVoice (F-Droid): the CMU Arctic speakers and Alan; "English" is the
-    // language's own entry, not a speaker, and stays unknown.
-    'alan': VoiceGender.male, 'bdl': VoiceGender.male, 'clb': VoiceGender.female, 'slt': VoiceGender.female,
-    // Offline Translator (F-Droid): its Piper speakers, with another Alan.
-    // Those with "male" or "female" in the name need no entry.
-    // The "requested voice … was not found" it logs for them is harmless: each
-    // is a model of one speaker, which is the one it falls back to.
-    'alba': VoiceGender.female, 'amy': VoiceGender.female, 'jenny_dioco': VoiceGender.female,
-    'joe': VoiceGender.male,
-  };
 
   /// [voices] without the slow ones, wherever a faster voice of the same
   /// gender can stand in. Kokoro's voices took 1.2 to 1.8 seconds to make one

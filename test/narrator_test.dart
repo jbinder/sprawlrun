@@ -110,6 +110,32 @@ void main() {
         }
       });
 
+      test('and pace stay near natural on SherpaTTS, and on no other engine', () {
+        // TTS voices: 2 listed, 1 usable: en
+        const sherpa = 'org.woheller69.ttsengine';
+        double of(String speaker, String? engine) =>
+            AudioNarrator.pitchFor(VoiceProfile.of(speaker), voice('en'), engine: engine);
+        Iterable<String> cast(VoiceGender g) =>
+            VoiceProfile.bySpeaker.keys.where((s) => VoiceProfile.of(s).gender == g);
+        for (final woman in cast(VoiceGender.female)) {
+          expect(of(woman, sherpa), lessThan(1.2), reason: woman);
+          for (final man in cast(VoiceGender.male)) {
+            expect(of(woman, sherpa), greaterThan(of(man, sherpa)), reason: '$woman over $man');
+          }
+        }
+        expect(of('WREN', sherpa), greaterThan(of('HALCYON', sherpa)));
+        expect(of('HALCYON', sherpa), greaterThan(of('SYSTEM', sherpa)));
+        expect(of('POSTMASTER', sherpa), closeTo(0.7468, 1e-9));
+        final postmaster = VoiceProfile.of('POSTMASTER');
+        expect(AudioNarrator.rateFor(postmaster, engine: sherpa), closeTo(0.88, 1e-9));
+        expect(AudioNarrator.rateFor(VoiceProfile.of('PACHINKO'), engine: sherpa), 1.3);
+        for (final engine in ['com.google.android.tts', null]) {
+          expect(of('HALCYON', engine), closeTo(1.61, 1e-9));
+          expect(of('POSTMASTER', engine), closeTo(0.578, 1e-9));
+          expect(AudioNarrator.rateFor(postmaster, engine: engine), 0.76);
+        }
+      });
+
       test('is left alone for a voice with no gender', () {
         expect(AudioNarrator.pitchFor(const VoiceProfile(pitch: 1, rateScale: 1), voice('en-us-SMTl01')), 1);
       });

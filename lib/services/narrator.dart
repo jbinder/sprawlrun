@@ -238,6 +238,9 @@ class AudioNarrator implements Narrator {
   /// [_oneVoice] where it speaks the language wanted.
   Map<String, String>? _defaultVoice;
 
+  /// The package of the speech engine in use, or null where it is not known.
+  String? _engine;
+
   /// The name of the voice last given to the engine, so a line by the same
   /// voice does not set it again; null when unknown. A language change or a
   /// cleared voice resets the engine's voice, and this with it.
@@ -392,6 +395,7 @@ class AudioNarrator implements Narrator {
   /// sound like the same synthesiser at different pitches. Silently does
   /// nothing when the device has too few.
   Future<void> _assignVoices() async {
+    _engine = await _readEngine();
     try {
       final raw = await _tts.getVoices;
       if (raw is! List) return;
@@ -416,7 +420,7 @@ class AudioNarrator implements Narrator {
     // One line in logcat, so a report of slow or missing speech can be read
     // against what the device actually offered.
     debugPrint(
-      'TTS voices: ${all.length} listed, ${voices.length} usable: '
+      'TTS voices: ${_engine ?? 'unknown engine'}, ${all.length} listed, ${voices.length} usable: '
       '${all.where((v) => (v['locale'] ?? '').toLowerCase().startsWith('en')).map((v) => '${v['name']}${v['network_required'] == '1' ? ' (network)' : ''}${(v['features'] ?? '').contains('notInstalled') ? ' (not installed)' : ''}').join(', ')}'
       '${_oneVoice ? '; one voice for all: ${_defaultVoice?['name'] ?? 'none'} by default' : ''}',
     );
@@ -438,12 +442,32 @@ class AudioNarrator implements Narrator {
   /// the other gender (a phone with no voice of theirs, or one voice for all).
   /// Pitch is then all that tells a man from a woman, and the written pitches,
   /// tuned for matching voices, are too close to neutral to do it.
+  ///
+  /// On [_sherpaTts] as the [engine] both directions are softened: it changes
+  /// pitch by playing the voice faster or slower, so SYSTEM at 1.32 sounded
+  /// like a child, and HALCYON at 1.21 and POSTMASTER at 0.58 still strained.
   @visibleForTesting
-  static double pitchFor(VoiceProfile profile, Map<String, String>? voice) {
+  static double pitchFor(VoiceProfile profile, Map<String, String>? voice, {String? engine}) {
     final gender = profile.gender;
     if (gender == null || (voice != null && genderOf(voice) == gender)) return profile.pitch;
-    return profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15);
+    final pitch = profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15);
+    if (engine != _sherpaTts) return pitch;
+    return 1 + (pitch - 1) * (pitch > 1 ? 0.25 : 0.6);
   }
+
+  /// How fast [profile] speaks against the runner's speech rate: as written,
+  /// but on [_sherpaTts] the slow ones only half as slow, as a slow pace on
+  /// top of its shifted pitch drags.
+  @visibleForTesting
+  static double rateFor(VoiceProfile profile, {String? engine}) {
+    final rate = profile.rateScale;
+    return engine == _sherpaTts && rate < 1 ? (1 + rate) / 2 : rate;
+  }
+
+  /// SherpaTTS (F-Droid). It has one voice a language, named only by the
+  /// language, so pitch and pace are all that tell its characters apart — and
+  /// it ignores both until its "Apply system settings" is on.
+  static const _sherpaTts = 'org.woheller69.ttsengine';
 
   /// The gender of one of the engine's voices, where its name says so, or
   /// null. Android's voice list has no gender field, so this reads the names:
@@ -552,6 +576,16 @@ class AudioNarrator implements Narrator {
         for (final q in queues)
           if (i < q.length) q[i],
     ];
+  }
+
+  Future<String?> _readEngine() async {
+    try {
+      final raw = await _tts.getDefaultEngine;
+      return raw is String ? raw : null;
+    } on Object catch (e) {
+      debugPrint('Speech engine unknown: $e');
+      return null;
+    }
   }
 
   Future<Map<String, String>?> _readDefaultVoice() async {
@@ -729,8 +763,8 @@ class AudioNarrator implements Narrator {
         await _tts.setVoice(assigned);
         _engineVoice = assigned['name'];
       }
-      await _tts.setPitch(pitchFor(voice, assigned).clamp(0.5, 2.0));
-      final rate = (_profile.speechRate * voice.rateScale).clamp(0.1, 1.0);
+      await _tts.setPitch(pitchFor(voice, assigned, engine: _engine).clamp(0.5, 2.0));
+      final rate = (_profile.speechRate * rateFor(voice, engine: _engine)).clamp(0.1, 1.0);
       await _tts.setSpeechRate(rate);
       // Setting up a voice takes a moment (a language switch most of all); a
       // stop that landed meanwhile found nothing to cut, so the line would

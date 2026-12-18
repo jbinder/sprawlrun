@@ -1,0 +1,127 @@
+{
+  "id": "voice_check_es",
+  "title": "VOICE CHECK ES",
+  "tagline": "Cada personaje dice una frase. Para probar motores de voz, no para correr.",
+  "missions": [
+    {
+      "id": "vce01",
+      "order": 1,
+      "codename": "LISTA",
+      "title": "Pasar lista",
+      "location": "Banco de pruebas",
+      "objective": "Quédate quieto y escucha.",
+      "brief": "Cada personaje habla una vez al principio, hombres y mujeres por turnos. Un minuto después siguen dos frases largas. Descarta la carrera al terminar.",
+      "debrief": "Todas las voces han hablado.",
+      "suggestedGoal": {
+        "type": "time",
+        "value": 600
+      },
+      "beats": [
+        {
+          "id": "vce01_b1",
+          "headline": "PASAR LISTA",
+          "at": {
+            "fraction": 0.0
+          },
+          "lines": [
+            {
+              "speaker": "POSTMASTER",
+              "text": "Aquí Postmaster. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "KESTREL",
+              "text": "Aquí Kestrel. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "PACHINKO",
+              "text": "Aquí Pachinko. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "HALCYON",
+              "text": "Aquí Halcyon. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "MARROW",
+              "text": "Aquí Marrow. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "SIX",
+              "text": "Aquí Six. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "VOSS",
+              "text": "Aquí Voss. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "SYSTEM",
+              "text": "Aquí System. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "VANTAR",
+              "text": "Aquí Vantar. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "WREN",
+              "text": "Aquí Wren. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "LEVEE",
+              "text": "Aquí Levee. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "LANTERN",
+              "text": "Aquí Lantern. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "DREDGE",
+              "text": "Aquí Dredge. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "PERCHTA",
+              "text": "Aquí Perchta. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "OSSUARY",
+              "text": "Aquí Ossuary. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            }
+          ]
+        },
+        {
+          "id": "vce01_b2",
+          "headline": "FRASES LARGAS",
+          "at": {
+            "seconds": 60
+          },
+          "lines": [
+            {
+              "speaker": "POSTMASTER",
+              "text": "Esta es una frase larga, para oír si el motor aguanta el ritmo. El paquete está bajo el tercer puente, pasado el puesto de fideos, detrás de la puerta de la lámpara rota. Sube por las escaleras, no por el ascensor, y no te pares por nadie que sepa tu nombre.",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "KESTREL",
+              "text": "Esta es una frase larga, para oír si el motor aguanta el ritmo. El paquete está bajo el tercer puente, pasado el puesto de fideos, detrás de la puerta de la lámpara rota. Sube por las escaleras, no por el ascensor, y no te pares por nadie que sepa tu nombre.",
+              "pauseAfterMs": 300
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "language": "es"
+}

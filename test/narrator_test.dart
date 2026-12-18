@@ -165,6 +165,33 @@ void main() {
       expect(cast.fallback?['name'], 'English');
     });
 
+    test("Offline Translator's Spanish voices are cast by gender too, without its slow ones", () {
+      // TTS voices es: …
+      const kokoro = 'es|tts-kokoro_mnn-es-es-ef-dora-kokoro-mnn-v1.0';
+      final women = [
+        for (final n in ['es-mx-claude-high|claude', 'es-ar-daniela-high|daniela', 'es-es-sharvard-medium|F'])
+          voice('es|tts-piper-$n', locale: 'es'),
+      ];
+      final men = [
+        for (final n in [
+          'es-es-carlfm-x-low|carlfm',
+          'es-mx-ald-medium|ald',
+          'es-es-davefx-medium|davefx',
+          'es-es-sharvard-medium|M',
+        ])
+          voice('es|tts-piper-$n', locale: 'es'),
+      ];
+      final slow = [for (final n in ['em_santa', 'em_alex', 'ef_dora']) voice('$kokoro|$n', locale: 'es')];
+      expect(women.map(AudioNarrator.genderOf), everyElement(VoiceGender.female));
+      expect(men.map(AudioNarrator.genderOf), everyElement(VoiceGender.male));
+      final cast = AudioNarrator.castVoices([...slow, ...men, ...women]).bySpeaker;
+      for (final MapEntry(key: speaker, value: v) in cast.entries) {
+        expect(AudioNarrator.genderOf(v), VoiceProfile.of(speaker).gender, reason: speaker);
+        expect(v['name'], isNot(contains('kokoro')), reason: speaker);
+      }
+      expect(cast.values.map((v) => v['name']).toSet(), hasLength(7));
+    });
+
     test("Offline Translator's voices are cast by gender too, by the speaker after the model", () {
       // TTS voices: 24 listed, 24 usable: …
       const kokoroGb = 'en|tts-kokoro_mnn-en-gb-bf-emma-kokoro-mnn-v1.0';
@@ -216,13 +243,16 @@ void main() {
       expect(cast.bySpeaker['HALCYON']!['name'], endsWith('|af_heart'));
     });
 
-    test('the voice check pack gives every character a line', () {
-      final source = File('tool/voice_check_pack.json').readAsStringSync();
-      final pack = MissionPack.fromJson(jsonDecode(source) as Map<String, dynamic>);
-      final opening = pack.missions.single.beats.first;
-      expect(opening.trigger.fraction, 0);
-      expect(opening.lines.map((l) => l.speaker), containsAll(VoiceProfile.castOrder));
-    });
+    for (final (file, language) in [('voice_check_pack.json', 'en'), ('voice_check_pack_es.json', 'es')]) {
+      test('the voice check pack gives every character a line ($language)', () {
+        final source = File('tool/$file').readAsStringSync();
+        final pack = MissionPack.fromJson(jsonDecode(source) as Map<String, dynamic>);
+        expect(pack.language, language);
+        final opening = pack.missions.single.beats.first;
+        expect(opening.trigger.fraction, 0);
+        expect(opening.lines.map((l) => l.speaker), containsAll(VoiceProfile.castOrder));
+      });
+    }
 
     group('on a phone short of memory, one for all of them', () {
       final usable = [voice('es-us-x-sfb-local', locale: 'es-US'), voice('es-us-x-esd-local', locale: 'es-US')];

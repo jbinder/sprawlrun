@@ -98,11 +98,22 @@ class SpeechEngine {
   static const offlineTranslator = SpeechEngine(
     package: 'dev.davidv.translator',
     voices: {
+      // English
       'alan': VoiceGender.male,
       'alba': VoiceGender.female,
       'amy': VoiceGender.female,
       'jenny_dioco': VoiceGender.female,
       'joe': VoiceGender.male,
+      // Spanish; "M" and "F" are the two speakers of Sharvard. Claude's model
+      // does not say, and is taken for a woman by its pitch (170 Hz, against
+      // 114 to 133 for the men and 174 for Daniela).
+      'ald': VoiceGender.male,
+      'carlfm': VoiceGender.male,
+      'davefx': VoiceGender.male,
+      'm': VoiceGender.male,
+      'claude': VoiceGender.female,
+      'daniela': VoiceGender.female,
+      'f': VoiceGender.female,
     },
   );
 

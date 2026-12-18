@@ -416,13 +416,22 @@ class AudioNarrator implements Narrator {
     _speakerVoices.clear();
     final all = _allVoices;
     final voices = usableVoices(all);
-    // One line in logcat, so a report of slow or missing speech can be read
-    // against what the device actually offered.
+    // In logcat, so a report of slow or missing speech can be read against
+    // what the device actually offered: a summary, then a line per language
+    // the app ships.
     debugPrint(
-      'TTS voices: ${_engine ?? 'unknown engine'}, ${all.length} listed, ${voices.length} usable: '
-      '${all.where((v) => (v['locale'] ?? '').toLowerCase().startsWith('en')).map((v) => '${v['name']}${v['network_required'] == '1' ? ' (network)' : ''}${(v['features'] ?? '').contains('notInstalled') ? ' (not installed)' : ''}').join(', ')}'
+      'TTS voices: ${_engine ?? 'unknown engine'}, ${all.length} listed, ${voices.length} usable in English'
       '${_oneVoice ? '; one voice for all: ${_defaultVoice?['name'] ?? 'none'} by default' : ''}',
     );
+    for (final locale in L.supportedLocales) {
+      final language = locale.languageCode;
+      final listed = all.where((v) => (v['locale'] ?? '').toLowerCase().startsWith(language));
+      // Wrapped, as logcat cuts a long line short.
+      debugPrint(
+        'TTS voices $language: ${listed.map((v) => '${v['name']}${v['network_required'] == '1' ? ' (network)' : ''}${(v['features'] ?? '').contains('notInstalled') ? ' (not installed)' : ''}').join(', ')}',
+        wrapWidth: 900,
+      );
+    }
     if (_oneVoice) {
       _fallbackVoice = oneVoice(voices, _defaultVoice);
       return;

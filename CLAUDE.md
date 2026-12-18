@@ -11,7 +11,7 @@ This file is only for things that will otherwise waste your time.
 
 ```bash
 fvm flutter analyze                                 # must stay clean
-fvm flutter test                                    # 1093 tests
+fvm flutter test                                    # 1095 tests
 fvm flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk   # never `flutter install`
 fvm dart run tool/gen_sfx.dart                      # assets/sfx/*.wav
@@ -22,7 +22,7 @@ fvm flutter test --dart-define=PSEUDO=true tool/screenshots/capture_test.dart  #
 fvm flutter test --dart-define=LOCALE=es tool/screenshots/capture_test.dart    # build/screenshots-es/
 fvm dart run tool/gen_pseudo_l10n.dart              # after any ARB change
 fvm flutter test tool/write_pack_strings_test.dart  # after any pack text change; reports translations
-# tool/voice_check_pack.json: import on a phone to hear every character (speech engines)
+# tool/voice_check_pack{,_es}.json: import on a phone to hear every character (speech engines)
 ```
 
 GitHub Actions runs the analyzer and the tests (`.github/workflows/tests.yml`)

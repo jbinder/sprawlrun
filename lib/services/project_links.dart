@@ -49,6 +49,21 @@ class ProjectLinks {
 /// The browser does the fetching: the app still has no `INTERNET` permission,
 /// and this is an intent rather than `url_launcher` so that it stays free of
 /// one more plugin to check for proprietary code.
+/// Opens Android's text-to-speech settings, where the engine is chosen and
+/// some download their voices. False where the phone would not.
+Future<bool> openSpeechSettings() async {
+  if (defaultTargetPlatform != TargetPlatform.android) return false;
+  const channel = MethodChannel('io.github.jbinder.sprawlrun/notifications');
+  try {
+    return await channel.invokeMethod<bool>('openSpeechSettings') ?? false;
+  } on PlatformException catch (e) {
+    debugPrint('openSpeechSettings failed: $e');
+    return false;
+  } on MissingPluginException {
+    return false;
+  }
+}
+
 Future<bool> openInBrowser(Uri url) async {
   if (defaultTargetPlatform != TargetPlatform.android) return false;
   const channel = MethodChannel('io.github.jbinder.sprawlrun/notifications');

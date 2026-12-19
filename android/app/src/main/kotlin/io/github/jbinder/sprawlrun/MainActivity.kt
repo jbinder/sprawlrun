@@ -365,6 +365,21 @@ class MainActivity : FlutterActivity() {
                         }
                     }
 
+                    // Settings → Speech engine. Android's page for choosing the
+                    // engine and downloading voices; false where the phone
+                    // has none to open, so the screen says where to look.
+                    "openSpeechSettings" -> {
+                        try {
+                            app.startActivity(
+                                Intent("com.android.settings.TTS_SETTINGS")
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                            result.success(true)
+                        } catch (_: ActivityNotFoundException) {
+                            result.success(false)
+                        }
+                    }
+
                     // See requestBatteryExemption.
                     "batteryOptimized" -> result.success(batteryOptimized(app))
 

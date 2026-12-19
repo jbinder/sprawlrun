@@ -12,6 +12,8 @@ import 'package:sprawl_run/services/geo.dart';
 import 'package:sprawl_run/services/location_service.dart';
 import 'package:sprawl_run/services/music_player.dart';
 import 'package:sprawl_run/services/narrator.dart';
+import 'package:sprawl_run/services/speech_check.dart';
+import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
 import 'package:sprawl_run/services/step_source.dart';
 
 /// A location source the test drives by hand, one step at a time.
@@ -134,6 +136,18 @@ class FakeNarrator implements Narrator {
 
   @override
   bool hasVoiceFor(String language) => voices.contains(language);
+
+  /// What [checkSpeech] answers: all well, unless a test says otherwise.
+  SpeechStatus Function(String language) speech = (language) =>
+      SpeechStatus(package: const OfflineTranslator().package, language: language, voices: 8);
+
+  int speechChecks = 0;
+
+  @override
+  Future<SpeechStatus> checkSpeech(String language, {bool again = false}) async {
+    speechChecks++;
+    return speech(language);
+  }
 
   @override
   Future<void> sfx(String name) async => sfxPlayed.add(name);

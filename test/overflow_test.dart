@@ -21,6 +21,9 @@ import 'package:sprawl_run/screens/missions_screen.dart';
 import 'package:sprawl_run/screens/run_detail_screen.dart';
 import 'package:sprawl_run/screens/run_screen.dart';
 import 'package:sprawl_run/screens/run_summary_screen.dart';
+import 'package:sprawl_run/screens/speech_engine_screen.dart';
+import 'package:sprawl_run/services/speech_check.dart';
+import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
 import 'package:sprawl_run/screens/theme_editor_screen.dart';
 import 'package:sprawl_run/theme/theme_draft.dart';
 import 'package:sprawl_run/theme/colour_theme.dart';
@@ -346,6 +349,36 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
     await tester.runAsync(() => state.updateProfile(state.profile.copyWith(music: Profile.bestMatchMusic)));
     await pumpShowcase(tester, const SongLibraryScreen(), state, delegates: delegates);
     await tester.runAsync(() => state.updateProfile(state.profile.copyWith(music: state.songs.first.id)));
+    await tester.pump(const Duration(milliseconds: 300));
+  });
+
+  testWidgets('speech engine, with every problem and the launch alert', (tester) async {
+    final state = await seed(tester, logicalSize: narrow);
+    final narrator = state.narrator as FakeNarrator;
+    for (final problem in SpeechProblem.values) {
+      narrator.speech = (language) => SpeechStatus(
+        package: problem == SpeechProblem.noEngine ? null : const SherpaTts().package,
+        language: language,
+        voices: 2,
+        problem: problem,
+        fewVoices: true,
+      );
+      await tester.runAsync(() => state.checkSpeech());
+      await pumpShowcase(tester, const SpeechEngineScreen(), state, delegates: delegates);
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    await pumpShowcase(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showSpeechNotice(context, state.speechStatus!),
+          child: const Text('open'),
+        ),
+      ),
+      state,
+      delegates: delegates,
+    );
+    await tester.tap(find.text('open'));
     await tester.pump(const Duration(milliseconds: 300));
   });
 

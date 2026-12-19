@@ -9,6 +9,7 @@ import 'screens/codex_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/rig_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/speech_engine_screen.dart';
 import 'screens/stats_screen.dart';
 import 'screens/timeline_screen.dart';
 import 'state/app_state.dart';
@@ -131,10 +132,11 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, RouteAware {
   int _index = 0;
 
-  // The release notes pop up over the home screen and nothing else: not over
-  // a run, a dialog, or THE WIRE opened by the notification that launched the
-  // app, and not while a killed run waits to be kept or discarded. Whatever is
-  // in the way, they wait and are offered when the home screen is on top again.
+  // The release notes, and after them a speech problem, pop up over the home
+  // screen and nothing else: not over a run, a dialog, or THE WIRE opened by
+  // the notification that launched the app, and not while a killed run waits
+  // to be kept or discarded. Whatever is in the way, they wait and are offered
+  // when the home screen is on top again.
   bool _notesOpen = false;
   ModalRoute<void>? _route;
 
@@ -142,14 +144,22 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Rout
     if (_notesOpen || !mounted) return;
     final state = context.read<AppState>();
     if (!state.launchSettled || state.interruptedRun != null) return;
-    final due = state.releaseNotesDue;
-    if (due.isEmpty) return;
     if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
-    _notesOpen = true;
-    showReleaseNotes(context, due).whenComplete(() {
-      _notesOpen = false;
-      state.markReleaseNotesSeen();
-    });
+    final due = state.releaseNotesDue;
+    if (due.isNotEmpty) {
+      _notesOpen = true;
+      showReleaseNotes(context, due).whenComplete(() {
+        _notesOpen = false;
+        state.markReleaseNotesSeen();
+      });
+      return;
+    }
+    // A speech problem the runner has not answered yet waits behind the notes
+    // and comes up the same way.
+    if (state.speechNoticeDue case final status?) {
+      _notesOpen = true;
+      showSpeechNotice(context, status).whenComplete(() => _notesOpen = false);
+    }
   }
 
   @override
@@ -219,7 +229,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Rout
   Widget build(BuildContext context) {
     _armSignalTimer(context.select<AppState, DateTime?>((s) => s.nextSignalAt));
     final notesWaiting = context.select<AppState, bool>(
-      (s) => s.launchSettled && s.interruptedRun == null && s.releaseNotesDue.isNotEmpty,
+      (s) =>
+          s.launchSettled && s.interruptedRun == null && (s.releaseNotesDue.isNotEmpty || s.speechNoticeDue != null),
     );
     if (notesWaiting) WidgetsBinding.instance.addPostFrameCallback((_) => _offerReleaseNotes());
     return Scaffold(

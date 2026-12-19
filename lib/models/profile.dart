@@ -226,6 +226,7 @@ class Profile {
     this.musicFollowsEffort = true,
     this.folderRandom = false,
     this.songsLeftOut = const [],
+    this.speechNoticesDismissed = const [],
     this.packsShelved = const [],
     this.seasonalEvents = true,
     this.theme = 'neon',
@@ -376,6 +377,11 @@ class Profile {
   /// than what is in, so that a song added later is in without asking.
   final List<String> songsLeftOut;
 
+  /// The speech problems the runner said "not now" to at launch, by
+  /// `SpeechStatus.noticeKey`; each is not raised again. Settings still shows
+  /// them.
+  final List<String> speechNoticesDismissed;
+
   /// Mission packs taken off OPS: not offered, not selected, sending no
   /// signals. Their missions still resolve, so old runs keep their titles,
   /// and progress is kept for when one comes back. Ids rather than a flag on
@@ -494,6 +500,7 @@ class Profile {
     bool? musicFollowsEffort,
     bool? folderRandom,
     List<String>? songsLeftOut,
+    List<String>? speechNoticesDismissed,
     List<String>? packsShelved,
     bool? seasonalEvents,
     String? theme,
@@ -539,6 +546,7 @@ class Profile {
     musicFollowsEffort: musicFollowsEffort ?? this.musicFollowsEffort,
     folderRandom: folderRandom ?? this.folderRandom,
     songsLeftOut: songsLeftOut ?? this.songsLeftOut,
+    speechNoticesDismissed: speechNoticesDismissed ?? this.speechNoticesDismissed,
     packsShelved: packsShelved ?? this.packsShelved,
     seasonalEvents: seasonalEvents ?? this.seasonalEvents,
     theme: theme ?? this.theme,
@@ -588,6 +596,7 @@ class Profile {
     'musicFollowsEffort': musicFollowsEffort,
     'folderRandom': folderRandom,
     if (songsLeftOut.isNotEmpty) 'songsLeftOut': songsLeftOut,
+    if (speechNoticesDismissed.isNotEmpty) 'speechNoticesDismissed': speechNoticesDismissed,
     if (packsShelved.isNotEmpty) 'packsShelved': packsShelved,
     'seasonalEvents': seasonalEvents,
     'theme': theme,
@@ -650,6 +659,7 @@ class Profile {
     musicFollowsEffort: json['musicFollowsEffort'] as bool? ?? true,
     folderRandom: json['folderRandom'] as bool? ?? false,
     songsLeftOut: [for (final id in json['songsLeftOut'] as List? ?? const []) '$id'],
+    speechNoticesDismissed: [for (final key in json['speechNoticesDismissed'] as List? ?? const []) '$key'],
     packsShelved: [for (final id in json['packsShelved'] as List? ?? const []) '$id'],
     seasonalEvents: json['seasonalEvents'] as bool? ?? true,
     theme: json['theme'] as String? ?? 'neon',

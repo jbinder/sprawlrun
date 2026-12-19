@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'song_library_screen.dart';
+import 'speech_engine_screen.dart';
 
 import '../services/project_links.dart';
 
@@ -234,6 +235,7 @@ class SettingsScreen extends StatelessWidget {
                             value: profile.voiceEnabled,
                             onChanged: (v) => update(profile.copyWith(voiceEnabled: v)),
                           ),
+                          if (profile.voiceEnabled) ...[const RowRule(), const SpeechEngineRow()],
                           const RowRule(),
                           SegmentRow<AudioInterrupt>(
                             label: l.settingYourMusic,

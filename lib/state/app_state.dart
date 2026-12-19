@@ -35,6 +35,7 @@ import '../services/song_picker.dart';
 import '../services/backup_folder.dart';
 import '../services/backup_nudge.dart';
 import '../services/narrator.dart';
+import '../services/speech_check.dart';
 import '../services/signal_library.dart';
 import '../services/signal_planner.dart';
 import '../services/signal_scheduler.dart';
@@ -100,6 +101,36 @@ class AppState extends ChangeNotifier {
   List<ReleaseNote> get releaseNotesDue {
     final current = appVersion;
     return current == null ? const [] : ReleaseNotes.since(profile.releaseNotesSeen, current);
+  }
+
+  /// How speech stands for the interface language: the engine, its voices,
+  /// and what is wrong. Null until the first check after launch.
+  SpeechStatus? speechStatus;
+
+  /// Checks speech for the interface language. With [again], first catches up
+  /// with what the runner changed in other apps: Settings asks that on opening
+  /// and on coming back to it.
+  Future<void> checkSpeech({bool again = false}) async {
+    speechStatus = await narrator.checkSpeech(locale.languageCode, again: again);
+    notifyListeners();
+  }
+
+  /// The speech problem to raise at launch, or null: none, voice off, or the
+  /// runner already said "not now" to it.
+  SpeechStatus? get speechNoticeDue {
+    final status = speechStatus;
+    final key = status?.noticeKey;
+    if (!profile.voiceEnabled || key == null || profile.speechNoticesDismissed.contains(key)) return null;
+    return status;
+  }
+
+  /// Records "not now" to the notice [speechNoticeDue] gave.
+  Future<void> dismissSpeechNotice() async {
+    final key = speechStatus?.noticeKey;
+    if (key == null || profile.speechNoticesDismissed.contains(key)) return;
+    profile = profile.copyWith(speechNoticesDismissed: [...profile.speechNoticesDismissed, key]);
+    await profiles.save(profile);
+    notifyListeners();
   }
 
   /// Records that the notes for this version have been shown.
@@ -425,6 +456,8 @@ class AppState extends ChangeNotifier {
     await _rescheduleSignals();
     launchSettled = true;
     notifyListeners();
+    // After the launch settles: on SherpaTTS it takes a second.
+    await checkSpeech();
   }
 
   /// Brings stored data up to date, then dates any achievement the runner has
@@ -745,6 +778,7 @@ class AppState extends ChangeNotifier {
   // -- mutations ------------------------------------------------------------
 
   Future<void> updateProfile(Profile next) async {
+    final language = locale.languageCode;
     profile = next;
     await profiles.save(next);
     await narrator.applyProfile(next);
@@ -752,6 +786,7 @@ class AppState extends ChangeNotifier {
     _recompute();
     notifyListeners();
     await _rescheduleSignals();
+    if (locale.languageCode != language) await checkSpeech();
   }
 
   /// The interface language: the runner's choice, else the phone's.
@@ -771,6 +806,7 @@ class AppState extends ChangeNotifier {
     _recompute();
     notifyListeners();
     await _rescheduleSignals();
+    await checkSpeech();
   }
 
   /// Re-plans the messages the handlers will send.

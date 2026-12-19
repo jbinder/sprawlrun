@@ -794,7 +794,6 @@
   "@packVoiceMissing": {
     "description": "On the briefing of a mission from a pack written in a language the phone has no offline voice for, such as a community pack in French."
   },
-
   "setYourTarget": "SET YOUR TARGET",
   "@setYourTarget": {
     "description": "Section header above the goal picker (time or distance)."
@@ -3944,5 +3943,119 @@
         "type": "String"
       }
     }
+  },
+  "speechEngine": "Speech engine",
+  "@speechEngine": {
+    "description": "Settings row, screen title and launch alert title: the phone's text-to-speech app that speaks the transmissions."
+  },
+  "speechReady": "{engine}: ready, {count, plural, =1{1 voice} other{{count} voices}}",
+  "@speechReady": {
+    "description": "Status of the speech engine. {engine} is its name (e.g. Offline Translator), {count} the offline voices it has in the app's language; the Spanish names the language.",
+    "placeholders": {
+      "engine": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechNoEngine": "No speech engine found. Transmissions will only appear as text. Install one to hear your handlers.",
+  "@speechNoEngine": {
+    "description": "Launch alert and Settings status: the phone has no text-to-speech app at all."
+  },
+  "speechNoVoice": "Your speech engine has no English voice on this phone. Download one to hear your handlers.",
+  "@speechNoVoice": {
+    "description": "Launch alert and Settings status: the speech engine has no offline voice in the app's language (and none in English). Name the app's own language."
+  },
+  "speechEnglishOnly": "Your speech engine has no voice in this language on this phone, so your handlers speak English. Download one to hear them in your language.",
+  "@speechEnglishOnly": {
+    "description": "Launch alert and Settings status: no offline voice in the app's language, so story lines are spoken in English. Never shown in English; translations name their own language."
+  },
+  "speechPitchIgnored": "Your characters all sound the same. Turn on “Apply system settings (speed / pitch)” in {engine}.",
+  "@speechPitchIgnored": {
+    "description": "Launch alert and Settings status: the engine ignores the pitch and speed the app asks for. The quoted text is the switch's label in that engine's own settings; keep it as that app shows it. {engine} is its name.",
+    "placeholders": {
+      "engine": {
+        "type": "String"
+      }
+    }
+  },
+  "speechFewVoices": "Add more voices so each character gets their own.",
+  "@speechFewVoices": {
+    "description": "Settings note: the engine has only a few voices, so characters share them."
+  },
+  "speechUnknownEngine": "This engine works, but we don't know its voices. Characters are told apart by pitch.",
+  "@speechUnknownEngine": {
+    "description": "Settings note: an engine the app has no details for."
+  },
+  "speechStepNamedVoices": "Download these English voices in the app: {voices}.",
+  "@speechStepNamedVoices": {
+    "description": "Setup step for an engine: {voices} is a comma-separated list of the voice names to download in it, in the app's language. Name that language.",
+    "placeholders": {
+      "voices": {
+        "type": "String"
+      }
+    }
+  },
+  "speechStepVoicesInApp": "Download English voices in the app.",
+  "@speechStepVoicesInApp": {
+    "description": "Setup step for an engine whose voices in this language the app does not know by name. Name the app's language."
+  },
+  "speechStepVoicesInSettings": "Download English voices in Android's speech settings.",
+  "@speechStepVoicesInSettings": {
+    "description": "Setup step for Google's speech engine, whose voices are downloaded in Android's settings. Name the app's language."
+  },
+  "speechStepSherpa": "Download one English voice and turn on “Apply system settings (speed / pitch)”.",
+  "@speechStepSherpa": {
+    "description": "Setup step for SherpaTTS. The quoted text is the switch's label in SherpaTTS; keep it as that app shows it. Name the app's language."
+  },
+  "speechStepChoose": "Then choose it as the preferred engine in Android's speech settings.",
+  "@speechStepChoose": {
+    "description": "Note under the recommended engines: after installing one, it has to be chosen in Android's settings."
+  },
+  "speechOpenSettings": "Open speech settings",
+  "@speechOpenSettings": {
+    "description": "Button: opens Android's text-to-speech settings."
+  },
+  "speechNoSettings": "Look in Android's settings for “Text-to-speech output”, often under Accessibility or System.",
+  "@speechNoSettings": {
+    "description": "Shown when the phone would not open its text-to-speech settings directly. Use the name Android gives the page in your language."
+  },
+  "speechRecommended": "Recommended engines",
+  "@speechRecommended": {
+    "description": "Heading of the list of speech engines the app suggests, best first."
+  },
+  "speechAboutOfflineTranslator": "The most and most varied voices.",
+  "@speechAboutOfflineTranslator": {
+    "description": "What the speech engine Offline Translator offers, in the recommended list."
+  },
+  "speechAboutRhVoice": "Quick, with a few clear voices.",
+  "@speechAboutRhVoice": {
+    "description": "What the speech engine RHVoice offers, in the recommended list."
+  },
+  "speechAboutGoogle": "Comes with many phones.",
+  "@speechAboutGoogle": {
+    "description": "What Google's speech engine offers, in the recommended list."
+  },
+  "speechAboutSherpa": "One voice per language, so characters are told apart by pitch.",
+  "@speechAboutSherpa": {
+    "description": "What the speech engine SherpaTTS offers, in the recommended list."
+  },
+  "speechGetFdroid": "Get it on F-Droid",
+  "@speechGetFdroid": {
+    "description": "Link to a speech engine's page on F-Droid, the free app store."
+  },
+  "speechInUse": "In use",
+  "@speechInUse": {
+    "description": "Tag on the speech engine the phone uses now."
+  },
+  "speechSetUp": "Set up",
+  "@speechSetUp": {
+    "description": "Launch alert button: opens the speech engine page in Settings."
+  },
+  "speechNotNow": "Not now",
+  "@speechNotNow": {
+    "description": "Launch alert button: dismisses this speech problem for good; Settings still shows it."
   }
 }

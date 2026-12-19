@@ -2410,4 +2410,76 @@ class PseudoL extends L {
 
   @override
   String packShareSubject(String title) => pseudo(_en.packShareSubject(title));
+
+  @override
+  String get speechEngine => pseudo(_en.speechEngine);
+
+  @override
+  String speechReady(String engine, int count) => pseudo(_en.speechReady(engine, count));
+
+  @override
+  String get speechNoEngine => pseudo(_en.speechNoEngine);
+
+  @override
+  String get speechNoVoice => pseudo(_en.speechNoVoice);
+
+  @override
+  String get speechEnglishOnly => pseudo(_en.speechEnglishOnly);
+
+  @override
+  String speechPitchIgnored(String engine) => pseudo(_en.speechPitchIgnored(engine));
+
+  @override
+  String get speechFewVoices => pseudo(_en.speechFewVoices);
+
+  @override
+  String get speechUnknownEngine => pseudo(_en.speechUnknownEngine);
+
+  @override
+  String speechStepNamedVoices(String voices) => pseudo(_en.speechStepNamedVoices(voices));
+
+  @override
+  String get speechStepVoicesInApp => pseudo(_en.speechStepVoicesInApp);
+
+  @override
+  String get speechStepVoicesInSettings => pseudo(_en.speechStepVoicesInSettings);
+
+  @override
+  String get speechStepSherpa => pseudo(_en.speechStepSherpa);
+
+  @override
+  String get speechStepChoose => pseudo(_en.speechStepChoose);
+
+  @override
+  String get speechOpenSettings => pseudo(_en.speechOpenSettings);
+
+  @override
+  String get speechNoSettings => pseudo(_en.speechNoSettings);
+
+  @override
+  String get speechRecommended => pseudo(_en.speechRecommended);
+
+  @override
+  String get speechAboutOfflineTranslator => pseudo(_en.speechAboutOfflineTranslator);
+
+  @override
+  String get speechAboutRhVoice => pseudo(_en.speechAboutRhVoice);
+
+  @override
+  String get speechAboutGoogle => pseudo(_en.speechAboutGoogle);
+
+  @override
+  String get speechAboutSherpa => pseudo(_en.speechAboutSherpa);
+
+  @override
+  String get speechGetFdroid => pseudo(_en.speechGetFdroid);
+
+  @override
+  String get speechInUse => pseudo(_en.speechInUse);
+
+  @override
+  String get speechSetUp => pseudo(_en.speechSetUp);
+
+  @override
+  String get speechNotNow => pseudo(_en.speechNotNow);
 }

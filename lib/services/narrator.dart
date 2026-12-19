@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../audio/song.dart';
 import '../l10n/l10n.dart';
@@ -14,7 +16,8 @@ import '../models/profile.dart';
 import '../theme/season.dart';
 import 'music_player.dart';
 import 'music_resume.dart';
-import 'speech_engine.dart';
+import 'speech_check.dart';
+import 'speech_engines/speech_engines.dart';
 
 /// Voice colouring per character. Real device voices vary wildly between
 /// phones, so identity is carried primarily by pitch and rate — which every
@@ -138,6 +141,13 @@ abstract class Narrator {
   /// one, a translated story line is spoken in its English original — what
   /// the briefing warns about. Only meaningful once [init] has run.
   bool hasVoiceFor(String language);
+
+  /// How speech stands for a runner reading [language]: the engine, its
+  /// voices, and what is wrong, if anything. With [again], first catches up
+  /// with what the runner changed meanwhile — another engine chosen in
+  /// Android's settings, voices downloaded, a switch turned on. Waits for any
+  /// beat in progress. Only meaningful once [init] has run.
+  Future<SpeechStatus> checkSpeech(String language, {bool again = false});
 
   /// One-off effect, without taking exclusive focus.
   Future<void> sfx(String name);
@@ -451,48 +461,31 @@ class AudioNarrator implements Narrator {
   /// Pitch is then all that tells a man from a woman, and the written pitches,
   /// tuned for matching voices, are too close to neutral to do it.
   ///
-  /// The result is then fitted to the [engine] ([SpeechEngine.fitPitch]).
+  /// The result is then fitted to the [engine]'s ([SpeechEngine.fitPitch]).
   @visibleForTesting
   static double pitchFor(VoiceProfile profile, Map<String, String>? voice, {String? engine}) {
     final gender = profile.gender;
     if (gender == null || (voice != null && genderOf(voice) == gender)) return profile.pitch;
-    return SpeechEngine.of(engine).fitPitch(profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15));
+    return speechEngine(engine).fitPitch(profile.pitch * (gender == VoiceGender.male ? 0.85 : 1.15));
   }
 
   /// How fast [profile] speaks against the runner's speech rate, fitted to the
   /// [engine] ([SpeechEngine.fitPace]).
   @visibleForTesting
   static double rateFor(VoiceProfile profile, {String? engine}) =>
-      SpeechEngine.of(engine).fitPace(profile.rateScale);
+      speechEngine(engine).fitPace(profile.rateScale);
 
-  /// The gender of one of the engine's voices, where its name says so, or
-  /// null. Android's voice list has no gender field, so this reads the names:
-  /// Google's speech engine (`en-gb-x-rjs-local`), whose letters name a fixed
-  /// speaker, and engines that name their voices plainly ([SpeechEngine.voices]). An
+  /// The gender of one of the engine's voices, where its name says so
+  /// ([voiceGender]), or null. Android's voice list has no gender field. An
   /// unknown engine's voices come back null and are handed out as before,
   /// with pitch alone telling the characters apart.
   @visibleForTesting
-  static VoiceGender? genderOf(Map<String, String> voice) {
-    final name = (voice['name'] ?? '').toLowerCase();
-    final code = RegExp(r'^[a-z]{2}-[a-z]{2}-x-([a-z]{3})').firstMatch(name)?.group(1);
-    if (code != null) return SpeechEngine.google.voices[code];
-    // Offline Translator puts its model before the speaker: `en|tts-piper-…|amy`.
-    final speaker = name.split('|').last;
-    if (SpeechEngine.genderOfSpeaker(speaker) case final gender?) return gender;
-    // Kokoro's speakers open with their accent and gender: `af_heart`, `bm_george`.
-    final kokoro = RegExp(r'^[a-z]([fm])_').firstMatch(speaker)?.group(1);
-    if (kokoro != null) return kokoro == 'f' ? VoiceGender.female : VoiceGender.male;
-    if (name.contains('female')) return VoiceGender.female;
-    if (name.contains('male')) return VoiceGender.male;
-    return null;
-  }
+  static VoiceGender? genderOf(Map<String, String> voice) => voiceGender(voice['name'] ?? '');
 
-  /// [voices] without the slow ones, wherever a faster voice of the same
-  /// gender can stand in. Kokoro's voices took 1.2 to 1.8 seconds to make one
-  /// second of speech on a 2021 phone, so every line opened on silence and
-  /// the long ones ran into [speechBudget].
+  /// [voices] without the slow ones ([isSlowVoice]), wherever a faster voice
+  /// of the same gender can stand in.
   static List<Map<String, String>> _preferFast(List<Map<String, String>> voices) {
-    bool slow(Map<String, String> v) => (v['name'] ?? '').toLowerCase().contains('kokoro');
+    bool slow(Map<String, String> v) => isSlowVoice(v['name'] ?? '');
     final covered = {for (final v in voices) if (!slow(v)) genderOf(v)};
     return [for (final v in voices) if (!slow(v) || !covered.contains(genderOf(v))) v];
   }
@@ -541,6 +534,82 @@ class AudioNarrator implements Narrator {
         for (final q in queues)
           if (i < q.length) q[i],
     ];
+  }
+
+  @override
+  Future<SpeechStatus> checkSpeech(String language, {bool again = false}) {
+    final check = _queue.then((_) => _checkSpeechNow(language, again: again));
+    _queue = check.then((_) {}, onError: (_) {});
+    return check;
+  }
+
+  /// Whether the engine changes its pace when asked, measured once per engine
+  /// and on [checkSpeech] again; only for an engine that may ignore it behind
+  /// a switch of its own ([SpeechEngine.mayIgnorePace]).
+  bool? _honoursRate;
+  String? _honoursRateOf;
+
+  Future<SpeechStatus> _checkSpeechNow(String language, {required bool again}) async {
+    var engines = const <String>[];
+    try {
+      engines = [for (final e in await _tts.getEngines as List? ?? const []) '$e'];
+      if (again) {
+        final chosen = await _readEngine();
+        // Android binds an app to the engine it had when the app started; one
+        // chosen since is only heard once the app asks for it.
+        if (chosen != null && chosen != _engine) {
+          await _tts.setEngine(chosen);
+          // The new engine was told neither, whatever was told the old one.
+          _engineLanguage = '';
+          _engineVoice = null;
+        }
+        await _assignVoices();
+        _honoursRateOf = null;
+      }
+      if (speechEngine(_engine).mayIgnorePace && _honoursRateOf != _engine) {
+        _honoursRate = await _measureRate(language);
+        _honoursRateOf = _engine;
+      }
+    } on Object catch (e) {
+      debugPrint('Speech check incomplete: $e');
+    }
+    final status = SpeechStatus.of(
+      engine: _engine,
+      engines: engines,
+      language: language,
+      voices: usableVoices(_allVoices, language: language).length,
+      englishVoices: usableVoices(_allVoices).length,
+      honoursRate: _honoursRateOf == _engine ? _honoursRate : null,
+    );
+    debugPrint('TTS check: ${status.package}, $language, ${status.voices} voices, ${status.problem?.name ?? 'fine'}');
+    return status;
+  }
+
+  /// Whether a line written to a file at a slow pace comes out clearly longer
+  /// than at a fast one, null where that cannot be told. Nothing is heard.
+  /// SherpaTTS with its switch off made both the same length, 85 and 92 KB;
+  /// with it on, 151 and 65, as other engines do.
+  Future<bool?> _measureRate(String language) async {
+    final dir = await getTemporaryDirectory();
+    final sizes = <int>[];
+    await _tts.awaitSynthCompletion(true);
+    try {
+      await _setEngineLanguage(hasVoiceFor(language) ? language : 'en-US');
+      for (final rate in const [0.25, 0.75]) {
+        await _tts.setSpeechRate(rate);
+        final file = File('${dir.path}/speech_check_$rate.wav');
+        if (file.existsSync()) file.deleteSync();
+        await _tts
+            .synthesizeToFile('One, two, three, four, five, six, seven.', file.path, true)
+            .timeout(const Duration(seconds: 10));
+        if (!file.existsSync()) return null;
+        sizes.add(file.lengthSync());
+        file.deleteSync();
+      }
+    } finally {
+      await _tts.awaitSynthCompletion(false);
+    }
+    return sizes[1] > 0 && sizes[0] / sizes[1] > 1.5;
   }
 
   Future<String?> _readEngine() async {

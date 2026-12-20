@@ -2,8 +2,9 @@ import '../../l10n/l10n.dart';
 import 'speech_engine.dart';
 
 /// RHVoice (F-Droid): quick, with a few clear voices. Its voices are named
-/// plainly: the CMU Arctic speakers and Alan. "English" is the language's own
-/// entry, not a speaker, and stays unknown.
+/// plainly: the CMU Arctic speakers and Alan, and Mateo, its one Spanish voice.
+/// "English" and "Spanish" are the languages' own entries, not speakers, and
+/// stay unknown.
 class RhVoice extends SpeechEngine {
   const RhVoice();
 
@@ -23,7 +24,11 @@ class RhVoice extends SpeechEngine {
   List<String> steps(L l, String language) => [downloadStep(l, language)];
 
   @override
-  List<String> voicesToGet(String language) => language == 'en' ? const ['Alan', 'BDL', 'CLB', 'SLT'] : const [];
+  List<String> voicesToGet(String language) => switch (language) {
+        'en' => const ['Alan', 'BDL', 'CLB', 'SLT'],
+        'es' => const ['Mateo'],
+        _ => const [],
+      };
 
   @override
   VoiceGender? genderOf(String name) => _speakers[name];
@@ -33,5 +38,6 @@ class RhVoice extends SpeechEngine {
     'bdl': VoiceGender.male,
     'clb': VoiceGender.female,
     'slt': VoiceGender.female,
+    'mateo': VoiceGender.male,
   };
 }

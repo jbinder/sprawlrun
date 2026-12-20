@@ -100,6 +100,7 @@ void main() {
       final voices = {
         'en-gb-x-rjs-local': (const GoogleSpeech(), VoiceGender.male),
         'clb': (const RhVoice(), VoiceGender.female),
+        'mateo': (const RhVoice(), VoiceGender.male),
         'en|tts-piper-en-us-joe-medium|joe': (const OfflineTranslator(), VoiceGender.male),
         'en|tts-kokoro_mnn-en-us-af-heart-kokoro-mnn-v1.0|af_heart': (const OfflineTranslator(), VoiceGender.female),
       };
@@ -112,6 +113,8 @@ void main() {
       }
       expect(voiceGender('en-us-x-sfg-network-FEMALE'), VoiceGender.female);
       expect(voiceGender('English'), isNull);
+      expect(voiceGender('Spanish'), isNull);
+      expect(const RhVoice().voicesToGet('es'), ['Mateo']);
     });
 
     test('are named nowhere else in the app', () {

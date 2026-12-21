@@ -823,5 +823,10 @@
     "speechGetFdroid": "Consíguelo en F-Droid",
     "speechInUse": "En uso",
     "speechSetUp": "Configurar",
-    "speechNotNow": "Ahora no"
+    "speechNotNow": "Ahora no",
+    "speechHearVoices": "Escuchar las voces",
+    "speechStopVoices": "Parar",
+    "speechHearVoicesNote": "Cada personaje dice una frase con la voz que tiene en una carrera.",
+    "speechVoiceProgress": "{current} de {total}",
+    "spokenVoiceCheck": "Aquí {name}. Prueba de voz. ¿Sueno como yo?"
 }

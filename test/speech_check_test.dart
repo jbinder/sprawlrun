@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,13 +10,16 @@ import 'package:sprawl_run/data/mission_repository.dart';
 import 'package:sprawl_run/data/profile_repository.dart';
 import 'package:sprawl_run/data/run_repository.dart';
 import 'package:sprawl_run/l10n/generated/l10n_en.dart';
+import 'package:sprawl_run/l10n/generated/l10n_es.dart';
 import 'package:sprawl_run/l10n/l10n.dart';
+import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/models/release_notes.dart';
 import 'package:sprawl_run/screens/speech_engine_screen.dart';
 import 'package:sprawl_run/services/run_engine.dart';
 import 'package:sprawl_run/services/speech_check.dart';
 import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
+import 'package:sprawl_run/services/voice_preview.dart';
 import 'package:sprawl_run/state/app_state.dart';
 import 'package:sprawl_run/theme/cyber_theme.dart';
 
@@ -201,6 +206,60 @@ void main() {
     });
   });
 
+  group('hearing the voices', () {
+    MissionPack pack(String id, List<List<String>> beats, {List<String> caught = const []}) => MissionPack.fromJson({
+      'id': id,
+      'title': id,
+      'tagline': '',
+      'missions': [
+        {
+          'id': '${id}01',
+          'order': 1,
+          'codename': 'OP',
+          'title': 'Op',
+          'suggestedGoal': {'type': 'time', 'value': 900},
+          'beats': [
+            for (final (i, speakers) in beats.indexed)
+              {
+                'id': '${id}_b$i',
+                'at': {'fraction': 0.0},
+                'lines': [for (final s in speakers) {'speaker': s, 'text': '…'}],
+                if (i == 0 && caught.isNotEmpty)
+                  'chase': {
+                    'seconds': 60,
+                    'caught': [for (final s in caught) {'speaker': s, 'text': '…'}],
+                  },
+              },
+          ],
+        },
+      ],
+    });
+
+    test('brings every character of the packs once: the shipped cast first, then the packs\' own, SYSTEM last', () {
+      final cast = castOf([
+        pack('a', [
+          ['SYSTEM', 'Grimwald', 'KESTREL'],
+          ['GRIMWALD', 'ICE'],
+        ], caught: ['the warden']),
+        pack('b', [
+          ['VOSS', 'HALCYON', 'Kestrel'],
+        ]),
+      ]);
+      expect(cast, ['KESTREL', 'HALCYON', 'VOSS', 'GRIMWALD', 'THE WARDEN', 'ICE', 'SYSTEM']);
+    });
+
+    test('each says the line in the app\'s language, carrying its English for a phone without that voice', () {
+      final es = voiceCheckLines(['POSTMASTER'], said: LEs(), language: 'es').single;
+      expect(es.text, 'Aquí Postmaster. Prueba de voz. ¿Sueno como yo?');
+      expect(es.language, 'es');
+      expect(es.original, 'Postmaster here. Voice check. Do I sound like myself?');
+      expect(es.fromPack, isTrue);
+      final en = voiceCheckLines(['POSTMASTER'], said: LEn(), language: 'en').single;
+      expect(en.text, 'Postmaster here. Voice check. Do I sound like myself?');
+      expect((en.language, en.original), (null, null));
+    });
+  });
+
   group('on screen', () {
     late Directory root;
     setUp(() => root = tempRoot('speech_screen'));
@@ -214,12 +273,13 @@ void main() {
       SpeechStatus Function(String language) speech, {
       String? notesSeen,
       Widget home = const HomeShell(),
+      FakeNarrator? narrator,
     }) async {
       final state = AppState(
         profiles: ProfileRepository(root),
         runs: RunRepository(Directory('${root.path}/runs')),
         missions: MissionRepository(externalDir: Directory('${root.path}/packs')),
-        narrator: FakeNarrator()..speech = speech,
+        narrator: (narrator ?? FakeNarrator())..speech = speech,
         appVersion: () async => current,
       );
       await tester.runAsync(() async {
@@ -303,6 +363,56 @@ void main() {
       await boot(tester, (language) => status(language: language), home: SpeechEngineScreen(openSettings: () async => false));
       await tap(tester, l.speechOpenSettings.toUpperCase());
       expect(find.text(l.speechNoSettings), findsOneWidget);
+    });
+
+    testWidgets('the voices play one after another, showing who speaks and how far, until stopped', (tester) async {
+      final narrator = FakeNarrator();
+      final state = await boot(
+        tester,
+        (language) => status(language: language),
+        home: SpeechEngineScreen(openSettings: () async => true),
+        narrator: narrator,
+      );
+      final cast = castOf(state.visiblePacks);
+      expect(cast.first, 'KESTREL');
+      expect(find.text(l.speechHearVoicesNote), findsOneWidget);
+
+      await tester.tap(find.text(l.speechHearVoices.toUpperCase()));
+      await tester.pump();
+      await tester.pump();
+      expect(narrator.unannounced.single.map((line) => line.speaker), cast);
+      expect(find.text('KESTREL'), findsOneWidget);
+      expect(find.text(l.speechVoiceProgress(1, cast.length)), findsOneWidget);
+
+      await tester.pump(narrator.lineDuration);
+      expect(find.text(cast[1]), findsOneWidget);
+      expect(find.text(l.speechVoiceProgress(2, cast.length)), findsOneWidget);
+
+      await tester.tap(find.text(l.speechStopVoices.toUpperCase()));
+      await tester.pump();
+      expect(narrator.stopped, isTrue);
+      expect(find.text(l.speechHearVoices.toUpperCase()), findsOneWidget);
+      expect(find.text(l.speechVoiceProgress(2, cast.length)), findsNothing);
+      await tester.pump(narrator.lineDuration * cast.length);
+    });
+
+    testWidgets('leaving the page stops the voices', (tester) async {
+      final narrator = FakeNarrator();
+      await boot(tester, (language) => status(language: language), narrator: narrator, home: const SizedBox());
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => SpeechEngineScreen(openSettings: () async => true))));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text(l.speechHearVoices.toUpperCase()));
+      await tester.pump();
+      expect(narrator.unannounced, hasLength(1));
+      expect(narrator.stopped, isFalse);
+      navigator.pop();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(SpeechEngineScreen), findsNothing);
+      expect(narrator.stopped, isTrue);
+      await tester.pump(narrator.lineDuration * 20);
     });
   });
 }

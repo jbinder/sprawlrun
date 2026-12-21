@@ -122,14 +122,24 @@ class FakeNarrator implements Narrator {
   Future<void> applyProfile(Profile profile) async {}
 
   @override
-  Future<void> speakBeat(List<StoryLine> lines) async {
+  Future<void> speakBeat(List<StoryLine> lines, {bool announce = true}) async {
     beats.add(lines);
+    if (!announce) unannounced.add(lines);
+    final generation = _stops;
     for (final line in lines) {
+      if (generation != _stops) return;
       _events.add(NarrationEvent(line));
       await Future<void>.delayed(lineDuration);
     }
+    if (generation != _stops) return;
     _events.add(const NarrationEvent(null));
   }
+
+  /// The beats spoken without announcing who speaks.
+  final List<List<StoryLine>> unannounced = [];
+
+  /// How often [stopAll] was called: a beat in progress stops at its next line.
+  int _stops = 0;
 
   /// Languages with an installed voice, as far as the briefing asks.
   Set<String> voices = {'en', 'es'};
@@ -180,7 +190,10 @@ class FakeNarrator implements Narrator {
   Future<void> previewSong(String? songId) async => previews.add(songId);
 
   @override
-  Future<void> stopAll() async => stopped = true;
+  Future<void> stopAll() async {
+    stopped = true;
+    _stops++;
+  }
 
   @override
   Future<void> dispose() async => _events.close();

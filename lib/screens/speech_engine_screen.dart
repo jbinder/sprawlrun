@@ -4,13 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
+import '../models/mission.dart';
+import '../services/narrator.dart';
 import '../services/project_links.dart';
 import '../services/speech_check.dart';
 import '../services/speech_engines/speech_engines.dart';
+import '../services/voice_preview.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../theme/cyber_theme.dart';
 import '../widgets/panels.dart';
+import '../widgets/progress.dart';
 import '../widgets/setting_rows.dart';
 import '../widgets/sub_screen.dart';
 
@@ -28,8 +32,8 @@ String speechSummary(L l, SpeechStatus status) =>
     speechProblemText(l, status) ?? l.speechReady(status.engine.name, status.voices);
 
 /// Settings → Audio → Speech engine: how speech stands for the app's language,
-/// what to do about it in the engine in use, and the engines the app suggests,
-/// best first. Checks again on opening and whenever the runner comes back from
+/// what to do about it in the engine in use, every character's voice to hear,
+/// and the engines the app suggests, best first. Checks again on opening and whenever the runner comes back from
 /// another app, where they will have done what it said.
 class SpeechEngineScreen extends StatefulWidget {
   const SpeechEngineScreen({super.key, this.openSettings = openSpeechSettings});
@@ -108,6 +112,8 @@ class _SpeechEngineScreenState extends State<SpeechEngineScreen> {
           ),
         ),
         const SizedBox(height: 20),
+        const _VoicePreview(),
+        const SizedBox(height: 20),
         SectionHeader(l.speechRecommended, accent: Cy.cyan),
         NeonPanel(
           child: Column(
@@ -123,6 +129,103 @@ class _SpeechEngineScreenState extends State<SpeechEngineScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Every character of the packs on OPS saying a line, one after another, in
+/// the voice they have on a run, with who is speaking and how far it has got.
+/// Leaving the page stops it.
+class _VoicePreview extends StatefulWidget {
+  const _VoicePreview();
+
+  @override
+  State<_VoicePreview> createState() => _VoicePreviewState();
+}
+
+class _VoicePreviewState extends State<_VoicePreview> {
+  late final Narrator _narrator = context.read<AppState>().narrator;
+  List<StoryLine>? _lines;
+  int _at = 0;
+  StreamSubscription<NarrationEvent>? _events;
+
+  Future<void> _play() async {
+    final state = context.read<AppState>();
+    final lines = voiceCheckLines(
+      castOf(state.visiblePacks),
+      said: L.of(context),
+      language: state.locale.languageCode,
+    );
+    // Never awaited: cancelling a broadcast subscription can hang a test.
+    unawaited(_events?.cancel());
+    _events = _narrator.events.listen((event) {
+      final at = lines.indexWhere((line) => identical(line, event.line));
+      if (at >= 0 && mounted) setState(() => _at = at);
+    });
+    setState(() {
+      _lines = lines;
+      _at = 0;
+    });
+    await _narrator.speakBeat(lines, announce: false);
+    if (mounted && identical(_lines, lines)) _done();
+  }
+
+  void _stop() {
+    unawaited(_narrator.stopAll());
+    _done();
+  }
+
+  void _done() {
+    unawaited(_events?.cancel());
+    _events = null;
+    setState(() => _lines = null);
+  }
+
+  @override
+  void dispose() {
+    if (_lines != null) unawaited(_narrator.stopAll());
+    unawaited(_events?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final lines = _lines;
+    return NeonPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CyberButton(
+            label: lines == null ? l.speechHearVoices : l.speechStopVoices,
+            icon: lines == null ? Icons.play_arrow : Icons.stop,
+            style: CyberButtonStyle.ghost,
+            dense: true,
+            onPressed: lines == null ? _play : _stop,
+          ),
+          const SizedBox(height: 8),
+          if (lines == null)
+            SettingNote(l.speechHearVoicesNote)
+          else ...[
+            Text(
+              lines[_at].speaker,
+              style: CyType.display(size: 16, color: Cy.speaker(lines[_at].speaker)),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: ThinBar(progress: (_at + 1) / lines.length, color: Cy.cyan, height: 4),
+                ),
+                const SizedBox(width: 10),
+                Text(l.speechVoiceProgress(_at + 1, lines.length), style: CyType.mono(size: 11, color: Cy.inkDim)),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

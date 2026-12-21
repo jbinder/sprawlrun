@@ -2482,4 +2482,19 @@ class PseudoL extends L {
 
   @override
   String get speechNotNow => pseudo(_en.speechNotNow);
+
+  @override
+  String get speechHearVoices => pseudo(_en.speechHearVoices);
+
+  @override
+  String get speechStopVoices => pseudo(_en.speechStopVoices);
+
+  @override
+  String get speechHearVoicesNote => pseudo(_en.speechHearVoicesNote);
+
+  @override
+  String speechVoiceProgress(int current, int total) => pseudo(_en.speechVoiceProgress(current, total));
+
+  @override
+  String spokenVoiceCheck(String name) => pseudo(_en.spokenVoiceCheck(name));
 }

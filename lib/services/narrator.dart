@@ -129,7 +129,9 @@ abstract class Narrator {
 
   /// Plays a full interlude: takes audio focus, speaks every line in order,
   /// then hands focus back. Completes when the last line has finished.
-  Future<void> speakBeat(List<StoryLine> lines);
+  /// Without [announce], no line is announced, as for lines that say who is
+  /// speaking themselves.
+  Future<void> speakBeat(List<StoryLine> lines, {bool announce = true});
 
   /// Whether characters share one voice unless the runner says otherwise:
   /// true on a phone Android marks as low on memory. Settings shows
@@ -681,12 +683,12 @@ class AudioNarrator implements Narrator {
   }
 
   @override
-  Future<void> speakBeat(List<StoryLine> lines) {
+  Future<void> speakBeat(List<StoryLine> lines, {bool announce = true}) {
     if (lines.isEmpty) return Future.value();
     // Chain onto the queue so overlapping triggers never overlap in the ear.
     final generation = _beatGeneration;
     final next = _queue
-        .then((_) => generation == _beatGeneration ? _speakBeatNow(lines, generation) : null)
+        .then((_) => generation == _beatGeneration ? _speakBeatNow(lines, generation, announce: announce) : null)
         .catchError((Object e, StackTrace s) {
       debugPrint('Beat playback failed: $e\n$s');
     });
@@ -694,7 +696,7 @@ class AudioNarrator implements Narrator {
     return next;
   }
 
-  Future<void> _speakBeatNow(List<StoryLine> lines, int generation) async {
+  Future<void> _speakBeatNow(List<StoryLine> lines, int generation, {required bool announce}) async {
     bool cut() => generation != _beatGeneration;
     await _takeFocus();
     if (cut()) {
@@ -711,7 +713,7 @@ class AudioNarrator implements Narrator {
       for (final line in lines) {
         if (cut()) return;
         _events.add(NarrationEvent(line));
-        if (_announce && _profile.voiceEnabled && announces(previous, line)) {
+        if (announce && _announce && _profile.voiceEnabled && announces(previous, line)) {
           await _speak(
             StoryLine(
               speaker: 'SYSTEM',
@@ -758,7 +760,6 @@ class AudioNarrator implements Narrator {
 
   /// A speaker's name as the engine should say it: "POSTMASTER" in capitals
   /// can be read letter by letter, so it is given as "Postmaster".
-  @visibleForTesting
   static String spokenName(String speaker) => speaker
       .split(' ')
       .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1).toLowerCase())

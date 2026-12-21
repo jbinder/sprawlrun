@@ -367,6 +367,14 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
       await pumpShowcase(tester, const SpeechEngineScreen(), state, delegates: delegates);
       await tester.pump(const Duration(milliseconds: 300));
     }
+    // The voices playing: a speaker's name, the bar and the count.
+    await tester.ensureVisible(find.byIcon(Icons.play_arrow));
+    await tester.tap(find.byIcon(Icons.play_arrow));
+    await tester.pump();
+    await tester.pump(narrator.lineDuration * 7);
+    expect(find.byIcon(Icons.stop), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.stop));
+    await tester.pump(narrator.lineDuration * 30);
     await pumpShowcase(
       tester,
       Builder(

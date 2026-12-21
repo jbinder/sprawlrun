@@ -4057,5 +4057,39 @@
   "speechNotNow": "Not now",
   "@speechNotNow": {
     "description": "Launch alert button: dismisses this speech problem for good; Settings still shows it."
+  },
+  "speechHearVoices": "Hear the voices",
+  "@speechHearVoices": {
+    "description": "Speech engine page button: every character says a line, one after another."
+  },
+  "speechStopVoices": "Stop",
+  "@speechStopVoices": {
+    "description": "Speech engine page button while the voices play: stops them."
+  },
+  "speechHearVoicesNote": "Each character says a line in the voice they have on a run.",
+  "@speechHearVoicesNote": {
+    "description": "Note under the Hear the voices button."
+  },
+  "speechVoiceProgress": "{current} of {total}",
+  "@speechVoiceProgress": {
+    "description": "While the voices play: which character this is, out of how many.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "spokenVoiceCheck": "{name} here. Voice check. Do I sound like myself?",
+  "@spokenVoiceCheck": {
+    "description": "SPOKEN ALOUD by each character in turn when the runner hears the voices on the speech engine page, so write it for the ear. {name} is the character's name, never translated (e.g. Kestrel).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Kestrel"
+      }
+    }
   }
 }

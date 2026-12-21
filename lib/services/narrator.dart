@@ -450,10 +450,14 @@ class AudioNarrator implements Narrator {
     }
     if (voices.length < 2) return;
 
-    final cast = castVoices(voices);
+    final cast = castVoices(voices, defaultVoice: _defaultVoice);
     _voiceAssignments.addAll(cast.bySpeaker);
     _fallbackVoice = cast.fallback;
-    debugPrint('TTS cast: ${cast.bySpeaker.entries.map((e) => '${e.key}=${e.value['name']}').join(', ')}');
+    debugPrint(
+      'TTS cast: ${cast.bySpeaker.entries.map((e) => '${e.key}=${e.value['name']}').join(', ')}; '
+      'anyone else=${cast.fallback?['name']}',
+      wrapWidth: 900,
+    );
   }
 
   /// The pitch [profile] is spoken at in [voice]: as written in a voice of the
@@ -497,14 +501,17 @@ class AudioNarrator implements Narrator {
   /// accent repeats, wrapping round when there are fewer voices than
   /// characters. A gender the phone has no known voice of takes the voices
   /// of unknown gender, and failing those any voice. The fallback, for a
-  /// speaker outside the cast, is the first voice of unknown gender, or the
-  /// first voice. Slow voices are cast only where nothing else will do
-  /// ([_preferFast]).
+  /// speaker outside the cast, is the engine's [defaultVoice] where it is one
+  /// of [voices] — the runner may have chosen it, slow or not — else the
+  /// first voice of unknown gender, or the first voice. Slow voices are cast
+  /// only where nothing else will do ([_preferFast]).
   @visibleForTesting
   static ({Map<String, Map<String, String>> bySpeaker, Map<String, String>? fallback}) castVoices(
-    List<Map<String, String>> voices,
-  ) {
+    List<Map<String, String>> voices, {
+    Map<String, String>? defaultVoice,
+  }) {
     if (voices.isEmpty) return (bySpeaker: const {}, fallback: null);
+    final chosen = voices.where((v) => v['name'] == defaultVoice?['name']).firstOrNull;
     voices = _preferFast(voices);
     final unknown = _byAccent(voices.where((v) => genderOf(v) == null));
     final pools = {for (final g in VoiceGender.values) g: _byAccent(voices.where((v) => genderOf(v) == g))};
@@ -519,7 +526,7 @@ class AudioNarrator implements Narrator {
       bySpeaker[speaker] = pool[at % pool.length];
       next[pool] = at + 1;
     }
-    return (bySpeaker: bySpeaker, fallback: unknown.firstOrNull ?? everyone.first);
+    return (bySpeaker: bySpeaker, fallback: chosen ?? unknown.firstOrNull ?? everyone.first);
   }
 
   /// [voices] by name, then interleaved by accent (`en-us`, `en-gb`, …) so
@@ -864,7 +871,7 @@ class AudioNarrator implements Narrator {
     // Null after a voice failed: the engine's default from then on.
     if (first == null || speaker == null) return first;
     return _speakerVoices.putIfAbsent('$language/$speaker', () {
-      final cast = castVoices(usableVoices(_allVoices, language: language));
+      final cast = castVoices(usableVoices(_allVoices, language: language), defaultVoice: _defaultVoice);
       return cast.bySpeaker[speaker] ?? cast.fallback!;
     });
   }

@@ -91,6 +91,12 @@ void main() {
         expect(AudioNarrator.genderOf(voice('en-US-language')), isNull);
         expect(AudioNarrator.castVoices(phone).fallback?['name'], 'en-US-language');
       });
+
+      test('the engine\'s default voice is taken by speakers outside the cast, where it is one of them', () {
+        final chosen = phone.firstWhere((v) => AudioNarrator.genderOf(v) != null);
+        expect(AudioNarrator.castVoices(phone, defaultVoice: chosen).fallback?['name'], chosen['name']);
+        expect(AudioNarrator.castVoices(phone, defaultVoice: voice('de-DE-elsewhere')).fallback?['name'], 'en-US-language');
+      });
     });
 
     group('pitch', () {

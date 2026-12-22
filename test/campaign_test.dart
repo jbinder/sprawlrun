@@ -6,7 +6,7 @@ import 'package:sprawl_run/data/mission_repository.dart';
 import 'package:sprawl_run/models/achievement.dart';
 import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/signal_log.dart';
-import 'package:sprawl_run/services/narrator.dart';
+import 'package:sprawl_run/models/voice.dart';
 import 'package:sprawl_run/theme/colour_theme.dart';
 import 'package:sprawl_run/theme/season.dart';
 
@@ -20,10 +20,21 @@ void main() {
     group(path.split('/').last, () => _checks(path));
   }
 
-  test('the voices the packs speak with are the ones the narrator can voice', () {
-    // Cheap sanity on the table itself: every profile is distinct enough to
+  final shipped = [
+    for (final path in MissionRepository.bundledPacks)
+      MissionPack.fromJson(Map<String, dynamic>.from(jsonDecode(File(path).readAsStringSync()) as Map)),
+  ];
+
+  test('a character sounds the same in every shipped pack, and no two share a voice', () {
+    final byName = <String, VoiceProfile>{};
+    for (final pack in shipped) {
+      pack.voices.forEach((name, voice) {
+        expect(byName.putIfAbsent(name, () => voice), voice, reason: '$name in ${pack.id} differs from another pack');
+      });
+    }
+    // Cheap sanity on the cast itself: every profile is distinct enough to
     // tell apart in a pocket.
-    final profiles = VoiceProfile.bySpeaker.values.map((v) => (v.pitch, v.rateScale)).toList();
+    final profiles = byName.values.map((v) => (v.pitch, v.rateScale)).toList();
     expect(profiles.toSet(), hasLength(profiles.length), reason: 'two speakers share a voice');
   });
 
@@ -32,18 +43,16 @@ void main() {
   // tell them apart. At about 40% and 35% two of them, tried side by side, were
   // only just told apart by ear, so a quarter is the floor.
   test('characters of one gender in one story are far apart in pitch or pace', () {
-    for (final path in MissionRepository.bundledPacks) {
-      final speakers = {
-        for (final m in RegExp(r'"speaker": "([A-Z]+)"').allMatches(File(path).readAsStringSync())) m.group(1)!,
-      }.where(VoiceProfile.bySpeaker.containsKey).toList()..sort();
+    for (final pack in shipped) {
+      final speakers = pack.voices.keys.toList()..sort();
       for (var i = 0; i < speakers.length; i++) {
         for (final other in speakers.skip(i + 1)) {
-          final a = VoiceProfile.of(speakers[i]);
-          final b = VoiceProfile.of(other);
+          final a = pack.voices[speakers[i]]!;
+          final b = pack.voices[other]!;
           if (a.gender != b.gender) continue;
           double apart(double x, double y) => (x - y).abs() / (x < y ? x : y);
           final gap = [apart(a.pitch, b.pitch), apart(a.rateScale, b.rateScale)].reduce((x, y) => x > y ? x : y);
-          expect(gap, greaterThanOrEqualTo(0.25), reason: '${speakers[i]} and $other in ${path.split('/').last}');
+          expect(gap, greaterThanOrEqualTo(0.25), reason: '${speakers[i]} and $other in ${pack.id}');
         }
       }
     }
@@ -138,13 +147,25 @@ void _checks(String path) {
     }
   });
 
-  test('every beat says something, from a known speaker', () {
-    // The narrator's own table, so a new speaker cannot be added to a pack
-    // without also being given a voice.
-    final known = VoiceProfile.bySpeaker.keys.toSet();
+  test('every voice the pack describes is one the app can use', () {
+    final voices = json['voices'] as Map;
+    expect(voices, isNotEmpty);
+    voices.forEach((speaker, voice) {
+      expect(VoiceProfile.problem(voice), isNull, reason: '$speaker');
+      expect(speaker, (speaker as String).toUpperCase(), reason: 'speakers are written in capitals');
+    });
+  });
+
+  test('every beat says something, from a speaker the pack gives a voice', () {
+    // The pack's own voices, so a new speaker cannot be added to a shipped
+    // pack without also being described. SYSTEM is the app's own.
+    final known = {...pack.voices.keys, 'SYSTEM'};
     for (final m in pack.missions) {
       for (final beat in m.beats) {
         expect(beat.lines, isNotEmpty, reason: '${m.id}/${beat.id}');
+        for (final line in [...beat.chase?.escapedLines ?? <StoryLine>[], ...beat.chase?.caughtLines ?? <StoryLine>[]]) {
+          expect(known, contains(line.speaker), reason: '${m.id}/${beat.id} unknown speaker in a chase');
+        }
         for (final line in beat.lines) {
           expect(line.text.trim(), isNotEmpty, reason: '${m.id}/${beat.id}');
           expect(known, contains(line.speaker), reason: '${m.id}/${beat.id} unknown speaker');
@@ -287,7 +308,7 @@ void _checks(String path) {
         ...pool.debrief.idle,
       ]) {
         expect(
-          VoiceProfile.bySpeaker.keys,
+          {...pack.voices.keys, 'SYSTEM'},
           contains(signal.from),
           reason: '$owner: unknown speaker ${signal.from}',
         );

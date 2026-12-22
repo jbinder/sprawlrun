@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../theme/colour_theme.dart';
 import 'goal.dart';
 import 'signal_ref.dart';
+import 'voice.dart';
 
 /// A single spoken line inside a story beat.
 ///
@@ -20,6 +21,7 @@ class StoryLine {
     this.originalLanguage,
     this.fromPack = false,
     this.speech,
+    this.packId,
   });
 
   /// Where a pack line names the runner; see [addressTo].
@@ -59,6 +61,10 @@ class StoryLine {
   /// takes the language's first.
   final bool fromPack;
 
+  /// The pack whose line it is, null for one the app wrote: its speaker is
+  /// voiced as that pack describes them (`VoiceCast`).
+  final String? packId;
+
   /// Sound effect filename (without extension) played before/after the line.
   final String? sfxBefore;
   final String? sfxAfter;
@@ -66,7 +72,7 @@ class StoryLine {
   final int pauseAfterMs;
 
   /// A line of a pack written in [language], null for English.
-  factory StoryLine.fromJson(Map<String, dynamic> json, {String? language}) => StoryLine(
+  factory StoryLine.fromJson(Map<String, dynamic> json, {String? language, String? packId}) => StoryLine(
     speaker: json['speaker'] as String? ?? 'SYSTEM',
     text: json['text'] as String? ?? '',
     sfxBefore: json['sfxBefore'] as String?,
@@ -74,6 +80,7 @@ class StoryLine {
     pauseAfterMs: (json['pauseAfterMs'] as num?)?.toInt() ?? 260,
     language: language,
     fromPack: true,
+    packId: packId,
   );
 
   /// This line as played to a runner called [name], said as [spoken], with
@@ -95,6 +102,7 @@ class StoryLine {
       original: original == null ? null : fillCallsign(original!, said),
       originalLanguage: originalLanguage,
       fromPack: fromPack,
+      packId: packId,
     );
   }
 
@@ -138,12 +146,12 @@ class ChaseSpec {
   final List<StoryLine> escapedLines;
   final List<StoryLine> caughtLines;
 
-  factory ChaseSpec.fromJson(Map<String, dynamic> json, {String? language}) => ChaseSpec(
+  factory ChaseSpec.fromJson(Map<String, dynamic> json, {String? language, String? packId}) => ChaseSpec(
     duration: Duration(seconds: (json['seconds'] as num?)?.toInt() ?? 60),
     paceFactor: (json['paceFactor'] as num?)?.toDouble() ?? 1.12,
     pursuer: json['pursuer'] as String? ?? 'unknown',
-    escapedLines: _lines(json['escaped'], language),
-    caughtLines: _lines(json['caught'], language),
+    escapedLines: _lines(json['escaped'], language, packId),
+    caughtLines: _lines(json['caught'], language, packId),
   );
 
   Map<String, dynamic> toJson() => {
@@ -155,8 +163,10 @@ class ChaseSpec {
   };
 }
 
-List<StoryLine> _lines(Object? raw, String? language) =>
-    (raw as List?)?.map((e) => StoryLine.fromJson(Map<String, dynamic>.from(e as Map), language: language)).toList() ??
+List<StoryLine> _lines(Object? raw, String? language, String? packId) =>
+    (raw as List?)
+        ?.map((e) => StoryLine.fromJson(Map<String, dynamic>.from(e as Map), language: language, packId: packId))
+        .toList() ??
     const [];
 
 /// When a beat fires. A beat triggers as soon as *any* configured threshold is
@@ -212,13 +222,13 @@ class StoryBeat {
   /// Short banner flashed on the HUD while the beat plays.
   final String? headline;
 
-  factory StoryBeat.fromJson(Map<String, dynamic> json, {String? language}) => StoryBeat(
+  factory StoryBeat.fromJson(Map<String, dynamic> json, {String? language, String? packId}) => StoryBeat(
     id: json['id'] as String,
     trigger: BeatTrigger.fromJson(Map<String, dynamic>.from(json['at'] as Map)),
-    lines: _lines(json['lines'], language),
+    lines: _lines(json['lines'], language, packId),
     chase: json['chase'] == null
         ? null
-        : ChaseSpec.fromJson(Map<String, dynamic>.from(json['chase'] as Map), language: language),
+        : ChaseSpec.fromJson(Map<String, dynamic>.from(json['chase'] as Map), language: language, packId: packId),
     unlocksCodex: json['unlocksCodex'] as String?,
     headline: json['headline'] as String?,
   );
@@ -259,7 +269,7 @@ class CodexEntry {
 class Signal {
   const Signal({required this.from, required this.text, this.original});
 
-  /// A speaker from `VoiceProfile.bySpeaker`. Used for the notification title
+  /// A speaker, as in a `StoryLine`. Used for the notification title
   /// and nothing else; no voice is ever selected from it.
   final String from;
 
@@ -463,7 +473,7 @@ class Mission {
     epilogue: json['epilogue'] as String?,
     suggestedGoal: RunGoal.fromJson(Map<String, dynamic>.from(json['suggestedGoal'] as Map)),
     beats: (json['beats'] as List? ?? [])
-        .map((e) => StoryBeat.fromJson(Map<String, dynamic>.from(e as Map), language: language))
+        .map((e) => StoryBeat.fromJson(Map<String, dynamic>.from(e as Map), language: language, packId: packId))
         .toList(),
     codex: (json['codex'] as List? ?? [])
         .map((e) => CodexEntry.fromJson(Map<String, dynamic>.from(e as Map)))
@@ -492,6 +502,7 @@ class MissionPack {
     this.themeId,
     this.ownTheme,
     this.language = 'en',
+    this.voices = const {},
   });
 
   final String id;
@@ -506,6 +517,12 @@ class MissionPack {
 
   /// Who wrote it, if the file says. A name, so never translated.
   final String? author;
+
+  /// How its characters sound, by speaker in capitals, in the order the pack
+  /// lists them, which is the order they are given voices in. A speaker left
+  /// out borrows another pack's description, or is neutral (`VoiceCast`).
+  /// Names, so never translated. See docs/MISSION_PACKS.md.
+  final Map<String, VoiceProfile> voices;
 
   /// Its text in other languages: language code → key → text, keyed as
   /// `packStrings` offers it. Applied by `localizePack`, never read directly.
@@ -524,6 +541,7 @@ class MissionPack {
     themeId: themeId,
     ownTheme: ownTheme,
     language: this.language,
+    voices: voices,
   );
 
   /// The colours a pack asks to be drawn in while it is selected: a theme it
@@ -588,8 +606,19 @@ class MissionPack {
       season: json['season'] as String?,
       translations: _translations(json['translations'], language),
       language: language,
+      voices: _voices(json['voices']),
     );
   }
+
+  /// A pack's `voices` block, read leniently: an entry that is not an object
+  /// is left out, and a bad field left at its default
+  /// ([VoiceProfile.fromJson]). The importer refuses either, with a reason.
+  static Map<String, VoiceProfile> _voices(Object? raw) => {
+    if (raw is Map)
+      for (final MapEntry(:key, :value) in raw.entries)
+        if (key is String && key.trim().isNotEmpty && value is Map)
+          key.trim().toUpperCase(): VoiceProfile.fromJson(Map<String, dynamic>.from(value)),
+  };
 
   /// A pack's `language` as a lower-case code (`es` from `es`, `ES` or
   /// `es-AR`), or null when it is missing or not a language code. Read

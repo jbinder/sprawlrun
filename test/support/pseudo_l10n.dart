@@ -2097,6 +2097,24 @@ class PseudoL extends L {
   String packErrorTranslationKey(String language, String key) => pseudo(_en.packErrorTranslationKey(language, key));
 
   @override
+  String get packErrorVoices => pseudo(_en.packErrorVoices);
+
+  @override
+  String packErrorVoice(String speaker, String field, String allowed) => pseudo(_en.packErrorVoice(speaker, field, allowed));
+
+  @override
+  String packVoiceAllowedOneOf(String words) => pseudo(_en.packVoiceAllowedOneOf(words));
+
+  @override
+  String packVoiceAllowedScale(String words) => pseudo(_en.packVoiceAllowedScale(words));
+
+  @override
+  String get packVoiceAllowedAccent => pseudo(_en.packVoiceAllowedAccent);
+
+  @override
+  String get packVoiceAllowedSay => pseudo(_en.packVoiceAllowedSay);
+
+  @override
   String get backupErrorNotABackup => pseudo(_en.backupErrorNotABackup);
 
   @override

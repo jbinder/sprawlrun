@@ -4,6 +4,17 @@
   "tagline": "Six deliveries through the longest nights. Twenty-two years of letters, and twelve nights before they burn.",
   "author": "SPRAWL//RUN",
   "season": "rauhnacht",
+  "voices": {
+    "KESTREL":    { "gender": "female", "pitch": 0.91, "pace": 1.0, "colour": "amber" },
+    "PERCHTA":    { "gender": "female", "pitch": 1.16, "pace": 0.76 },
+    "WREN":       { "gender": "female", "pitch": 1.44, "pace": 0.98 },
+    "POSTMASTER": { "gender": "male", "pitch": 0.68, "pace": 0.76 },
+    "PACHINKO":   { "gender": "male", "pitch": 1.18, "pace": 1.3, "colour": "green" },
+    "MARROW":     { "gender": "male", "pitch": 0.88, "pace": 1.2 },
+    "VOSS":       { "gender": "male", "pitch": 1.14, "pace": 0.74 },
+    "VANTAR":     { "gender": "male", "pitch": 0.66, "pace": 1.0, "colour": "red" },
+    "LEVEE":      { "gender": "male", "pitch": 0.86, "pace": 0.74 }
+  },
   "signals": {
     "reminder": [
       { "from": "KESTREL", "text": "Snow on the lowland line and the streets are empty. Good night for a courier. Bad night to stay indoors." },

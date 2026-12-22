@@ -47,6 +47,7 @@ void main() {
   test('names are never offered, and everything else is', () {
     final translated = localizePack(prime, 'xx', everything(prime));
     expect(translated.title, prime.title);
+    expect(translated.voices, prime.voices, reason: 'how the characters sound is not translated');
     expect(translated.tagline, isNot(prime.tagline));
     for (final (i, m) in translated.missions.indexed) {
       final english = prime.missions[i];
@@ -56,6 +57,7 @@ void main() {
         final lines = [...b.lines, ...?b.chase?.escapedLines, ...?b.chase?.caughtLines];
         final englishLines = [...english.beats[j].lines, ...?english.beats[j].chase?.escapedLines, ...?english.beats[j].chase?.caughtLines];
         expect(lines.map((l) => l.speaker), englishLines.map((l) => l.speaker));
+        expect(lines.map((l) => l.packId), everyElement(prime.id), reason: 'voiced as its own pack says');
         expect(lines.map((l) => l.text), everyElement(startsWith('[')));
         expect(b.chase?.pursuer, english.beats[j].chase?.pursuer);
         if (english.beats[j].headline != null) expect(b.headline, startsWith('['));

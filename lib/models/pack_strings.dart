@@ -108,6 +108,7 @@ MissionPack _walk(MissionPack pack, _Offer offer, {String? language}) {
                 original: line.text,
                 originalLanguage: line.language,
                 fromPack: true,
+                packId: line.packId,
               )
             : line;
       }(),
@@ -151,6 +152,7 @@ MissionPack _walk(MissionPack pack, _Offer offer, {String? language}) {
     themeId: pack.themeId,
     ownTheme: pack.ownTheme,
     language: pack.language,
+    voices: pack.voices,
     signals: pool('signals', pack.signals, ''),
     missions: [
       for (final m in pack.missions)

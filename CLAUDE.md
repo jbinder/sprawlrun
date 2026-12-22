@@ -11,7 +11,7 @@ This file is only for things that will otherwise waste your time.
 
 ```bash
 fvm flutter analyze                                 # must stay clean
-fvm flutter test                                    # 1121 tests
+fvm flutter test                                    # 1146 tests
 fvm flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk   # never `flutter install`
 fvm dart run tool/gen_sfx.dart                      # assets/sfx/*.wav
@@ -146,6 +146,13 @@ time — this week, streaks, "ago", the greeting — must read `appNow()`, not
   with each speaker's pitch and rate; with none, `spokenForm` swaps in the
   English, in the speaker's own English voice, and the briefing says why
   (`Narrator.hasVoiceFor`). The screen shows the translation either way.
+- **A character keeps one voice in every pack.** How characters sound is
+  each pack's `voices` block (`models/voice.dart`, `VoiceCast`), and
+  `castVoices` deals the phone's voices pack by pack — but a character an
+  earlier pack already voiced keeps that voice wherever it is free, so
+  KESTREL sounds the same in every story (`narrator_test` checks it). Never
+  trade that for a better voice for one character in one pack, such as by
+  restarting the dealing per pack; change the order or pitch instead.
 - **Story translations are overlays on the English pack, applied whole
   missions at a time.** `models/pack_strings.dart` walks a pack once to offer
   its strings (`packStrings`) and once to answer them (`localizePack`), so the

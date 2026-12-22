@@ -36,10 +36,12 @@ void main() {
     Object? translations,
     Object? theme,
     Object? language,
+    Object? voices,
   }) =>
       jsonEncode({
         'id': id,
         'language': ?language,
+        'voices': ?voices,
         'translations': ?translations,
         'theme': ?theme,
         'title': title,
@@ -190,12 +192,45 @@ void main() {
       expect(await refusal(pack(theme: 7)), contains('"theme"'));
     });
 
+    test('a voices block that is not speaker → voice', () async {
+      expect(await refusal(pack(voices: ['ECHO'])), contains('"voices"'));
+      expect(await refusal(pack(voices: {'ECHO': 'female'})), contains('"voices"'));
+      expect(await refusal(pack(voices: {'ECHO': {}, 'echo': {}})), contains('"voices"'), reason: 'one speaker twice');
+    });
+
+    test('a voice with a field the app cannot use, naming the speaker, the field and what it takes', () async {
+      expect(
+        await refusal(pack(voices: {'ECHO': {'gender': 'robot'}})),
+        'The voice of ECHO has a "gender" the app cannot use. Use one of: female, male, neutral.',
+      );
+      expect(
+        await refusal(pack(voices: {'ECHO': {'pitch': 3}})),
+        'The voice of ECHO has a "pitch" the app cannot use. '
+        'Use one of: very low, low, normal, high, very high; or a number from 0.5 to 2.',
+      );
+      expect(await refusal(pack(voices: {'ECHO': {'pace': 'brisk'}})), contains('very slow, slow, normal, fast, very fast'));
+      expect(await refusal(pack(voices: {'ECHO': {'accent': 'british'}})), contains('two-letter region code'));
+      expect(await refusal(pack(voices: {'ECHO': {'say': ''}})), contains('"say"'));
+      expect(await refusal(pack(voices: {'ECHO': {'colour': '#ff0000'}})), contains('amber, cyan, magenta'));
+      expect(await refusal(pack(voices: {'ECHO': {'pich': 'low'}})), contains('gender, pitch, pace, accent, say, colour'));
+    });
+
     test('an id that would escape the folder', () async {
       // Becomes the file name, so `../profile` would overwrite the runner's
       // data. Refused rather than cleaned up.
       expect(await refusal(pack(id: '../profile')), contains('letters, digits'));
       expect(File('${root.path}/profile.json').existsSync(), isFalse);
     });
+  });
+
+  test('a pack with voices is read in with them, and one without still imports', () async {
+    await repo.importPack(pack(voices: {
+      'echo': {'gender': 'neutral', 'pitch': 'high', 'pace': 0.9, 'accent': 'gb', 'say': 'Ekko', 'colour': 'cyan'},
+    }));
+    final voice = (await repo.loadPacks()).singleWhere((p) => p.id == 'ghost_line').voices['ECHO']!;
+    expect((voice.gender, voice.pitch, voice.rateScale, voice.accent, voice.say, voice.colour), (null, 1.2, 0.9, 'gb', 'Ekko', 'cyan'));
+    await repo.importPack(pack(id: 'plain'));
+    expect((await repo.loadPacks()).singleWhere((p) => p.id == 'plain').voices, isEmpty);
   });
 
   group('a pack\'s own colours', () {

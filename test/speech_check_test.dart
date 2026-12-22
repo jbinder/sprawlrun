@@ -15,6 +15,7 @@ import 'package:sprawl_run/l10n/l10n.dart';
 import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/models/release_notes.dart';
+import 'package:sprawl_run/models/voice_cast.dart';
 import 'package:sprawl_run/screens/speech_engine_screen.dart';
 import 'package:sprawl_run/services/run_engine.dart';
 import 'package:sprawl_run/services/speech_check.dart';
@@ -235,8 +236,8 @@ void main() {
       ],
     });
 
-    test('brings every character of the packs once: the shipped cast first, then the packs\' own, SYSTEM last', () {
-      final cast = castOf([
+    test('brings every character of the packs once, pack by pack in the order they first speak, SYSTEM last', () {
+      final packs = [
         pack('a', [
           ['SYSTEM', 'Grimwald', 'KESTREL'],
           ['GRIMWALD', 'ICE'],
@@ -244,17 +245,20 @@ void main() {
         pack('b', [
           ['VOSS', 'HALCYON', 'Kestrel'],
         ]),
-      ]);
-      expect(cast, ['KESTREL', 'HALCYON', 'VOSS', 'GRIMWALD', 'THE WARDEN', 'ICE', 'SYSTEM']);
+      ];
+      final cast = castOf(packs, VoiceCast.of(packs));
+      expect(cast.map((m) => m.speaker), ['GRIMWALD', 'KESTREL', 'THE WARDEN', 'ICE', 'VOSS', 'HALCYON', 'SYSTEM']);
+      expect(cast.map((m) => m.packId), ['a', 'a', 'a', 'a', 'b', 'b', null]);
     });
 
     test('each says the line in the app\'s language, carrying its English for a phone without that voice', () {
-      final es = voiceCheckLines(['POSTMASTER'], said: LEs(), language: 'es').single;
+      const postmaster = [(speaker: 'POSTMASTER', packId: null)];
+      final es = voiceCheckLines(postmaster, VoiceCast.empty, said: LEs(), language: 'es').single;
       expect(es.text, 'Aquí Postmaster. Prueba de voz. ¿Sueno como yo?');
       expect(es.language, 'es');
       expect(es.original, 'Postmaster here. Voice check. Do I sound like myself?');
       expect(es.fromPack, isTrue);
-      final en = voiceCheckLines(['POSTMASTER'], said: LEn(), language: 'en').single;
+      final en = voiceCheckLines(postmaster, VoiceCast.empty, said: LEn(), language: 'en').single;
       expect(en.text, 'Postmaster here. Voice check. Do I sound like myself?');
       expect((en.language, en.original), (null, null));
     });
@@ -373,7 +377,7 @@ void main() {
         home: SpeechEngineScreen(openSettings: () async => true),
         narrator: narrator,
       );
-      final cast = castOf(state.visiblePacks);
+      final cast = [for (final m in castOf(state.visiblePacks, state.voiceCast)) m.speaker];
       expect(cast.first, 'KESTREL');
       expect(find.text(l.speechHearVoicesNote), findsOneWidget);
 

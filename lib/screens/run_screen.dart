@@ -17,6 +17,7 @@ import '../services/notification_permission.dart';
 import '../services/run_engine.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
+import '../widgets/speaker_colour.dart';
 import '../theme/cyber_theme.dart';
 import '../util/format.dart';
 import '../widgets/scrolling_text.dart';
@@ -795,7 +796,7 @@ class _TransmissionPanel extends StatelessWidget {
     final hidden = engine.transcript.length > (line != null ? 0 : 3);
 
     final panel = NeonPanel(
-      accent: line != null ? Cy.speaker(line.speaker) : Cy.rule,
+      accent: line != null ? speakerColour(context, line) : Cy.rule,
       lit: line != null,
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(
@@ -806,7 +807,7 @@ class _TransmissionPanel extends StatelessWidget {
               Icon(
                 line != null ? Icons.graphic_eq : Icons.podcasts_outlined,
                 size: 14,
-                color: line != null ? Cy.speaker(line.speaker) : Cy.ghost,
+                color: line != null ? speakerColour(context, line) : Cy.ghost,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -814,7 +815,7 @@ class _TransmissionPanel extends StatelessWidget {
                   line != null ? line.speaker.toUpperCase() : L.of(context).channelIdle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: CyType.label(size: 10, color: line != null ? Cy.speaker(line.speaker) : Cy.ghost),
+                  style: CyType.label(size: 10, color: line != null ? speakerColour(context, line) : Cy.ghost),
                 ),
               ),
               const SizedBox(width: 8),
@@ -847,7 +848,7 @@ class _TransmissionPanel extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: '${past.speaker.toUpperCase()}  ',
-                        style: CyType.mono(size: 11, color: Cy.speaker(past.speaker).withValues(alpha: 0.7)),
+                        style: CyType.mono(size: 11, color: speakerColour(context, past).withValues(alpha: 0.7)),
                       ),
                       TextSpan(text: past.text),
                     ],
@@ -918,7 +919,7 @@ class _TranscriptDialog extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: '${l.speaker.toUpperCase()}  ',
-                                style: CyType.mono(size: 11, color: Cy.speaker(l.speaker)),
+                                style: CyType.mono(size: 11, color: speakerColour(context, l)),
                               ),
                               TextSpan(text: l.text),
                             ],

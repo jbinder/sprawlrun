@@ -159,15 +159,16 @@ abstract final class Cy {
   /// Secondary body text.
   static Color get inkDim => _p.inkDim;
 
-  /// Per-speaker colour, so a voice is recognisable before you parse the name.
-  static Color speaker(String id) => switch (id.toUpperCase()) {
-    'KESTREL' => amber,
-    'HALCYON' => cyan,
-    'SIX' => magenta,
-    'PACHINKO' => green,
-    'LANTERN' => green,
-    'VANTAR' || 'ICE' || 'GRIMWALD' || 'OSSUARY' => red,
-    'SYSTEM' => inkDim,
+  /// A speaker's colour, so a voice is recognisable before you parse the
+  /// name: the palette [role] a pack's `voices` block names for them
+  /// (`VoiceProfile.colour`), and ink for none.
+  static Color role(String? role) => switch (role) {
+    'amber' => amber,
+    'cyan' => cyan,
+    'magenta' => magenta,
+    'green' => green,
+    'red' => red,
+    'dim' => inkDim,
     _ => ink,
   };
 }

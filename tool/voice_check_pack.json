@@ -2,6 +2,23 @@
   "id": "voice_check",
   "title": "VOICE CHECK",
   "tagline": "Every character says a line. For testing speech engines, not for running.",
+  "voices": {
+    "NOVA": {
+      "gender": "female",
+      "pitch": "high",
+      "pace": "fast",
+      "accent": "us",
+      "say": "Noh-va",
+      "colour": "cyan"
+    },
+    "GRIT": {
+      "gender": "male",
+      "pitch": 0.75,
+      "pace": 0.85,
+      "accent": "gb",
+      "colour": "amber"
+    }
+  },
   "missions": [
     {
       "id": "vc01",
@@ -97,6 +114,16 @@
             {
               "speaker": "OSSUARY",
               "text": "Ossuary here. Voice check, one two three. Do I sound like myself?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "NOVA",
+              "text": "Nova here, a character this pack describes itself. High, quick, from the States. Do I sound like the pack says?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "GRIT",
+              "text": "Grit here, described in numbers: low and slow, from Britain. Do I sound like the pack says?",
               "pauseAfterMs": 300
             }
           ]

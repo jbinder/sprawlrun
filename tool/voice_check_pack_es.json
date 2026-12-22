@@ -2,6 +2,23 @@
   "id": "voice_check_es",
   "title": "VOICE CHECK ES",
   "tagline": "Cada personaje dice una frase. Para probar motores de voz, no para correr.",
+  "voices": {
+    "NOVA": {
+      "gender": "female",
+      "pitch": "high",
+      "pace": "fast",
+      "accent": "us",
+      "say": "Noh-va",
+      "colour": "cyan"
+    },
+    "GRIT": {
+      "gender": "male",
+      "pitch": 0.75,
+      "pace": 0.85,
+      "accent": "gb",
+      "colour": "amber"
+    }
+  },
   "missions": [
     {
       "id": "vce01",
@@ -97,6 +114,16 @@
             {
               "speaker": "OSSUARY",
               "text": "Aquí Ossuary. Prueba de voz, uno, dos, tres. ¿Sueno como yo?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "NOVA",
+              "text": "Aquí Nova, un personaje que este paquete describe por sí mismo. Aguda y rápida. ¿Sueno como dice el paquete?",
+              "pauseAfterMs": 300
+            },
+            {
+              "speaker": "GRIT",
+              "text": "Aquí Grit, descrito con números: grave y lento. ¿Sueno como dice el paquete?",
               "pauseAfterMs": 300
             }
           ]

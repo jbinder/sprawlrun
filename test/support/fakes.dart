@@ -8,6 +8,7 @@ import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/models/run_record.dart';
 import 'package:sprawl_run/models/stride.dart';
+import 'package:sprawl_run/models/voice_cast.dart';
 import 'package:sprawl_run/services/geo.dart';
 import 'package:sprawl_run/services/location_service.dart';
 import 'package:sprawl_run/services/music_player.dart';
@@ -92,6 +93,12 @@ class FakeNarrator implements Narrator {
 
   @override
   bool oneVoiceByDefault = false;
+
+  /// What [setCast] was last given.
+  VoiceCast cast = VoiceCast.empty;
+
+  @override
+  void setCast(VoiceCast cast) => this.cast = cast;
 
   List<String> get spokenText => [
     for (final beat in beats)

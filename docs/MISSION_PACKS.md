@@ -36,6 +36,7 @@ but later fails to load is skipped, with the error listed in Settings.
   "language": "es",                  // optional; the language it is written in, "en" if left out
   "season": "samhain",               // optional; see below
   "theme": "glacier",                // optional; see below
+  "voices": { /* Voices */ },        // optional; how the characters sound
   "missions": [ /* Mission */ ]
 }
 ```
@@ -79,6 +80,66 @@ pack colours off in **Settings → Identity → Pack colours**, which keeps thei
 own theme on every pack. Leave the field out and the pack plays in whatever
 the runner picked. `campaign_test` holds a shipped pack to the themes that
 ship with the app.
+
+### Voices
+
+`voices` describes how the pack's characters sound, by speaker. Nothing in it
+names a speech engine or a voice: phones have very different voices, so a
+character is described by gender, pitch and pace, and the app fits that to
+whatever engine the runner has. Every field is optional, and so is the block.
+
+```jsonc
+"voices": {
+  "KESTREL": { "gender": "female", "pitch": 0.91, "pace": 1.0, "colour": "amber" },
+  "ECHO":    { "gender": "neutral", "pitch": "high", "pace": "fast",
+               "accent": "gb", "say": "Ekko", "colour": "cyan" }
+}
+```
+
+| Field    | Takes | Left out |
+|----------|-------|----------|
+| `gender` | `female`, `male` or `neutral` | `neutral` |
+| `pitch`  | `very low`, `low`, `normal`, `high`, `very high`, or a number from 0.5 to 2 | `normal` (1) |
+| `pace`   | `very slow`, `slow`, `normal`, `fast`, `very fast`, or a number from 0.5 to 2 | `normal` (1) |
+| `accent` | a two-letter region, such as `gb`, `us`, `au` or `in` | no preference |
+| `say`    | the name as it should be spoken | the name |
+| `colour` | `amber`, `cyan`, `magenta`, `green`, `red`, `ink` or `dim` | `ink` |
+
+- **`gender`** picks one of the phone's voices of that gender, where the
+  engine tells its voices apart; a `neutral` character takes any. With too few
+  voices, pitch is pushed apart by gender instead.
+- **`pitch` and `pace`** take a word or a number, whichever is easier. The
+  words stand for 0.6, 0.8, 1, 1.2 and 1.4 (pitch) and 0.75, 0.87, 1, 1.15
+  and 1.3 (pace), where 1 is the voice's natural sound; a number gives finer
+  steps. Pace is relative to the speech rate the runner set. On engines that
+  sound strained far from natural, the app eases both back towards 1.
+- **`accent`** prefers a voice from that region where the phone has one, and
+  is ignored where it has none.
+- **`say`** is used where the app itself says the name: "Incoming: …" before a
+  transmission, and the voice check in Settings. Spell it the way the speech
+  engine should read it; the screen still shows the speaker as written.
+- **`colour`** is the speaker's colour on the run screen. It names a colour of
+  the palette rather than a code, so every theme and season keeps it readable.
+
+Characters are given the phone's voices in the order the block lists them, so
+put the ones who talk most first. Within a pack, each character gets a voice
+of their own while the phone has enough, and none shares SYSTEM's; a
+character who appears in another pack keeps the voice they had there where it
+is free.
+
+A line is voiced as **its own pack** describes its speaker. A speaker the pack
+does not describe borrows another pack's description of that name — the
+shipped packs' first — so a pack can bring KESTREL in without describing her
+and she still sounds like herself; describe her and your description wins in
+your pack only. A speaker nobody describes still works, in a neutral voice.
+`SYSTEM` is the app's own voice; describing it changes only your pack's
+SYSTEM lines, never the app's own readouts.
+
+Import refuses a block it cannot use — a speaker that is not an object, a
+word it does not know, a number out of range, an unknown field — and says
+which speaker, which field and what it takes. Names are never translated, and
+neither is the block; `say` is in the pack's own `language`. The shipped packs
+describe every character they use, and `campaign_test` insists on it for them.
 
 ### Mission
 
@@ -168,10 +229,9 @@ going.
 }
 ```
 
-`speaker` selects both the on-screen colour and the synthesised voice (pitch and
-rate). The shipped voices are `KESTREL`, `HALCYON`, `SIX`, `PACHINKO`, `VANTAR`
-and `SYSTEM`; see `VoiceProfile.bySpeaker` in `lib/services/narrator.dart` to add
-more. An unknown speaker still works — it just gets the neutral voice.
+`speaker` selects both the on-screen colour and the synthesised voice, as the
+pack's [`voices`](#voices) describe them. Write it in capitals. A speaker no
+pack describes still works — it just gets the neutral voice.
 
 Keep lines short. They are spoken aloud to someone who is running, and the tests
 enforce a 260-character ceiling.
@@ -267,8 +327,9 @@ Three rules, none of which the app can check for you:
 - **Never spoken.** Signals are text in the notification shade and are never
   passed to the narrator, so they do not have to scan when read aloud.
 
-`from` must be a speaker the narrator knows, the same as a `StoryLine` — it sets
-the name on the notification. Keep the text under 180 characters; Android
+`from` is a speaker, written as in a `StoryLine` — it sets the name on the
+notification, and nothing else, since signals are never spoken. A shipped pack
+has to describe it in `voices`. Keep the text under 180 characters; Android
 truncates beyond roughly that, and `campaign_test.dart` enforces it.
 
 ### The weekly debrief

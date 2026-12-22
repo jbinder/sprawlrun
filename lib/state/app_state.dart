@@ -26,6 +26,8 @@ import '../models/signal_log.dart';
 import '../models/run_outcome.dart';
 import '../models/stats.dart';
 import '../models/stride.dart';
+import '../models/voice.dart';
+import '../models/voice_cast.dart';
 import '../services/battery_optimization.dart';
 import '../services/achievement_engine.dart';
 import '../services/app_version.dart';
@@ -321,6 +323,19 @@ class AppState extends ChangeNotifier {
     return _localized;
   }
 
+  /// Who speaks in the loaded packs and how each sounds; the narrator holds
+  /// the same, and the screens colour a line by it ([voiceOf]).
+  VoiceCast voiceCast = VoiceCast.empty;
+
+  /// How [line]'s speaker sounds and is drawn.
+  VoiceProfile voiceOf(StoryLine line) => voiceCast.of(line).voice;
+
+  void _usePacks(List<MissionPack> packs) {
+    _sourcePacks = packs;
+    voiceCast = VoiceCast.of(packs);
+    narrator.setCast(voiceCast);
+  }
+
   /// Gives every loaded pack a translation into [language], for the overflow
   /// test, which shows story text grown the way translations grow it.
   @visibleForTesting
@@ -419,7 +434,7 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     profile = await profiles.load();
     runLog = await runs.loadAll();
-    _sourcePacks = await missions.loadPacks();
+    _usePacks(await missions.loadPacks());
     themes = await themeRepository.loadThemes();
     songs = await songRepository.songs();
     await refreshMusicFolder();
@@ -1112,7 +1127,7 @@ class AppState extends ChangeNotifier {
     themes = await themeRepository.loadThemes();
     songs = await songRepository.songs();
     missions.invalidate();
-    _sourcePacks = await missions.loadPacks();
+    _usePacks(await missions.loadPacks());
     await narrator.applyProfile(profile);
     _recompute();
     notifyListeners();
@@ -1124,7 +1139,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> reloadMissionPacks() async {
     missions.invalidate();
-    _sourcePacks = await missions.loadPacks();
+    _usePacks(await missions.loadPacks());
     notifyListeners();
   }
 

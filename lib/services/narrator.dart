@@ -13,103 +13,13 @@ import '../l10n/l10n.dart';
 
 import '../models/mission.dart';
 import '../models/profile.dart';
+import '../models/voice.dart';
+import '../models/voice_cast.dart';
 import '../theme/season.dart';
 import 'music_player.dart';
 import 'music_resume.dart';
 import 'speech_check.dart';
 import 'speech_engines/speech_engines.dart';
-
-/// Voice colouring per character. Real device voices vary wildly between
-/// phones, so identity is carried primarily by pitch and rate — which every
-/// TTS engine supports — and only secondarily by picking distinct system
-/// voices where enough of them exist.
-class VoiceProfile {
-  const VoiceProfile({required this.pitch, required this.rateScale, this.gender});
-
-  final double pitch;
-
-  /// Whose voice it is: a character is given a system voice of their own
-  /// gender where the phone's voices can be told apart (see
-  /// [AudioNarrator.genderOf]). Null for a voice that is neither, which takes
-  /// whatever is left.
-  final VoiceGender? gender;
-
-  /// Multiplied against the runner's configured speech rate.
-  final double rateScale;
-
-  static const Map<String, VoiceProfile> bySpeaker = {
-    // Dry, unhurried, two decades of not being surprised by anything.
-    'KESTREL': VoiceProfile(pitch: 0.91, rateScale: 1.0, gender: VoiceGender.female),
-    // Precise, slightly high, translating from something with more tenses.
-    'HALCYON': VoiceProfile(pitch: 1.4, rateScale: 0.8, gender: VoiceGender.female),
-    // Clipped. Rations words.
-    'SIX': VoiceProfile(pitch: 0.88, rateScale: 1.3, gender: VoiceGender.female),
-    // Talks too fast because standing still is how you get caught.
-    'PACHINKO': VoiceProfile(pitch: 1.18, rateScale: 1.3, gender: VoiceGender.male),
-    // Corporate, cold, plural.
-    'VANTAR': VoiceProfile(pitch: 0.66, rateScale: 1.0, gender: VoiceGender.male),
-
-    // -- NULL TIDE ------------------------------------------------------------
-    // Ex-Dredge diver turned salvage broker. Low, unhurried, counts everything.
-    'MARROW': VoiceProfile(pitch: 0.88, rateScale: 1.2, gender: VoiceGender.male),
-    // Sixteen, runs a pirate station from a water tower, never finishes a
-    // sentence at the speed she started it.
-    'WREN': VoiceProfile(pitch: 1.44, rateScale: 0.98, gender: VoiceGender.female),
-    // The tide-control intelligence. Deep, slow, speaks in measurements.
-    'LEVEE': VoiceProfile(pitch: 0.86, rateScale: 0.74, gender: VoiceGender.male),
-    // Harbour Authority security. Procedural, flat, plural.
-    'DREDGE': VoiceProfile(pitch: 0.7, rateScale: 1.26, gender: VoiceGender.male),
-
-    // -- SAMHAIN PROTOCOL ----------------------------------------------------
-    // A courier three years dead, speaking through a retention server. Soft,
-    // a little slow, as if every word had to be fetched from somewhere.
-    'LANTERN': VoiceProfile(pitch: 1.2, rateScale: 0.78, gender: VoiceGender.female),
-    // The city's identity-retention archive. Lowest voice in the app; reads
-    // everything like an inscription.
-    'OSSUARY': VoiceProfile(pitch: 0.56, rateScale: 0.78, gender: VoiceGender.male),
-
-    // -- RAUHNACHT -------------------------------------------------------------
-    // The dead letter office's caretaker. Polite, tired, exact; never hurried,
-    // because nobody has hurried the post in twenty-two years. An old man's
-    // voice, well below PACHINKO's and slower, so the two are never confused
-    // even where they end up on the same system voice.
-    'POSTMASTER': VoiceProfile(pitch: 0.68, rateScale: 0.76, gender: VoiceGender.male),
-    // Leads the Hunt. Calm, courteous, slower than anyone chasing you should be.
-    'PERCHTA': VoiceProfile(pitch: 1.16, rateScale: 0.76, gender: VoiceGender.female),
-    // The old grid controller. Slow, and out of practice at talking.
-    'VOSS': VoiceProfile(pitch: 1.14, rateScale: 0.74, gender: VoiceGender.male),
-
-    // The app's own readout voice.
-    'SYSTEM': VoiceProfile(pitch: 1.15, rateScale: 1.02, gender: VoiceGender.female),
-  };
-
-  /// Who is given a voice first. Within a gender, voices are handed out in
-  /// this order and wrap round when the phone has fewer than the cast, so the
-  /// characters who share a story come first and get voices of their own:
-  /// RAUHNACHT's six men take six different voices before anyone repeats.
-  /// With only four voices to a gender, or two, the ones who talk to each
-  /// other most still differ, KESTREL and LANTERN above all.
-  static const List<String> castOrder = [
-    'KESTREL',
-    'HALCYON',
-    'SIX',
-    'SYSTEM',
-    'PERCHTA',
-    'LANTERN',
-    'WREN',
-    'POSTMASTER',
-    'PACHINKO',
-    'MARROW',
-    'VOSS',
-    'VANTAR',
-    'LEVEE',
-    'OSSUARY',
-    'DREDGE',
-  ];
-
-  static VoiceProfile of(String speaker) =>
-      bySpeaker[speaker.toUpperCase()] ?? const VoiceProfile(pitch: 1.0, rateScale: 1.0);
-}
 
 /// Emitted while a beat plays so the HUD can show what is being said.
 class NarrationEvent {
@@ -132,6 +42,10 @@ abstract class Narrator {
   /// Without [announce], no line is announced, as for lines that say who is
   /// speaking themselves.
   Future<void> speakBeat(List<StoryLine> lines, {bool announce = true});
+
+  /// Who the characters are and how they sound, from the packs on the phone;
+  /// given again whenever packs come or go. Voices are handed out afresh.
+  void setCast(VoiceCast cast);
 
   /// Whether characters share one voice unless the runner says otherwise:
   /// true on a phone Android marks as low on memory. Settings shows
@@ -291,8 +205,17 @@ class AudioNarrator implements Narrator {
   /// a beat is cut short.
   bool _focusHeld = false;
 
-  /// Distinct system voices assigned to speakers, when the device has enough.
+  /// Distinct system voices assigned to speakers, when the device has enough,
+  /// by the key [VoiceCast] casts them under.
   final Map<String, Map<String, String>> _voiceAssignments = {};
+
+  VoiceCast _cast = VoiceCast.empty;
+
+  @override
+  void setCast(VoiceCast cast) {
+    _cast = cast;
+    if (_allVoices.isNotEmpty) _handOutVoices();
+  }
 
   /// The voice for every speaker without one of their own. Without it they
   /// spoke in whichever voice the previous line had left set, so a character
@@ -450,7 +373,7 @@ class AudioNarrator implements Narrator {
     }
     if (voices.length < 2) return;
 
-    final cast = castVoices(voices, defaultVoice: _defaultVoice);
+    final cast = castVoices(voices, cast: _cast, defaultVoice: _defaultVoice);
     _voiceAssignments.addAll(cast.bySpeaker);
     _fallbackVoice = cast.fallback;
     debugPrint(
@@ -496,18 +419,24 @@ class AudioNarrator implements Narrator {
     return [for (final v in voices) if (!slow(v) || !covered.contains(genderOf(v))) v];
   }
 
-  /// Hands [voices] out to the cast, in [VoiceProfile.castOrder]: each
-  /// character a voice of their own gender, varied by accent before any
-  /// accent repeats, wrapping round when there are fewer voices than
-  /// characters. A gender the phone has no known voice of takes the voices
-  /// of unknown gender, and failing those any voice. The fallback, for a
-  /// speaker outside the cast, is the engine's [defaultVoice] where it is one
-  /// of [voices] — the runner may have chosen it, slow or not — else the
-  /// first voice of unknown gender, or the first voice. Slow voices are cast
-  /// only where nothing else will do ([_preferFast]).
+  /// Hands [voices] out to the [cast]: SYSTEM first, then each pack's
+  /// characters in the order the pack lists them, each a voice of their own
+  /// gender, varied by accent before any accent repeats. Characters of
+  /// different packs never share a beat, so each pack is given voices that
+  /// differ from one another and from SYSTEM's, wrapping round only when the
+  /// phone has fewer than the pack has characters; a character an earlier
+  /// pack already gave a voice keeps it where it is still free, so KESTREL
+  /// sounds the same in every story. A character's `accent` picks a voice of
+  /// that region among those. A gender the phone has no known voice of takes
+  /// the voices of unknown gender, and failing those any voice. The fallback,
+  /// for a speaker nobody described, is the engine's [defaultVoice] where it
+  /// is one of [voices] — the runner may have chosen it, slow or not — else
+  /// the first voice of unknown gender, or the first voice. Slow voices are
+  /// cast only where nothing else will do ([_preferFast]).
   @visibleForTesting
   static ({Map<String, Map<String, String>> bySpeaker, Map<String, String>? fallback}) castVoices(
     List<Map<String, String>> voices, {
+    required VoiceCast cast,
     Map<String, String>? defaultVoice,
   }) {
     if (voices.isEmpty) return (bySpeaker: const {}, fallback: null);
@@ -516,17 +445,46 @@ class AudioNarrator implements Narrator {
     final unknown = _byAccent(voices.where((v) => genderOf(v) == null));
     final pools = {for (final g in VoiceGender.values) g: _byAccent(voices.where((v) => genderOf(v) == g))};
     final everyone = _byAccent(voices);
-    final next = <List<Map<String, String>>, int>{};
-    final bySpeaker = <String, Map<String, String>>{};
-    for (final speaker in VoiceProfile.castOrder) {
-      final gender = VoiceProfile.of(speaker).gender;
+    List<Map<String, String>> poolOf(VoiceGender? gender) {
       final own = gender == null ? const <Map<String, String>>[] : pools[gender]!;
-      final pool = own.isNotEmpty ? own : (unknown.isNotEmpty ? unknown : everyone);
-      final at = next[pool] ?? 0;
-      bySpeaker[speaker] = pool[at % pool.length];
-      next[pool] = at + 1;
+      return own.isNotEmpty ? own : (unknown.isNotEmpty ? unknown : everyone);
+    }
+
+    final next = <List<Map<String, String>>, int>{};
+    final byName = <String, Map<String, String>>{};
+    Map<String, String> pick(String name, VoiceProfile voice, Set<String?> taken) {
+      final pool = poolOf(voice.gender);
+      bool free(Map<String, String> v) => !taken.contains(v['name']);
+      final earlier = byName[name];
+      if (earlier != null && pool.contains(earlier) && free(earlier)) return earlier;
+      final start = next[pool] ?? 0;
+      final rotation = [for (var i = 0; i < pool.length; i++) pool[(start + i) % pool.length]];
+      final candidates = rotation.any(free) ? rotation.where(free).toList() : rotation;
+      final picked = candidates.where((v) => voice.accent != null && regionOf(v) == voice.accent).firstOrNull ??
+          candidates.first;
+      next[pool] = pool.indexOf(picked) + 1;
+      return picked;
+    }
+
+    final system = pick('SYSTEM', VoiceProfile.system, const {});
+    final bySpeaker = <String, Map<String, String>>{'SYSTEM': system};
+    for (final (:packId, :voices) in cast.packs) {
+      final taken = <String?>{system['name']};
+      for (final MapEntry(key: name, value: voice) in voices.entries) {
+        final v = pick(name, voice, taken);
+        bySpeaker['$packId/$name'] = v;
+        byName.putIfAbsent(name, () => v);
+        taken.add(v['name']);
+      }
     }
     return (bySpeaker: bySpeaker, fallback: chosen ?? unknown.firstOrNull ?? everyone.first);
+  }
+
+  /// The region of a voice's locale, lower case: `gb` for `en-GB` or `en_GB`.
+  @visibleForTesting
+  static String? regionOf(Map<String, String> voice) {
+    final parts = (voice['locale'] ?? '').split(RegExp('[-_]'));
+    return parts.length > 1 ? parts[1].toLowerCase() : null;
   }
 
   /// [voices] by name, then interleaved by accent (`en-us`, `en-gb`, …) so
@@ -724,7 +682,7 @@ class AudioNarrator implements Narrator {
           await _speak(
             StoryLine(
               speaker: 'SYSTEM',
-              text: l10n.spokenIncoming(spokenName(line.speaker)),
+              text: l10n.spokenIncoming(_cast.nameToSay(line.speaker, packId: line.packId)),
               language: l10n.localeName,
             ),
             cut,
@@ -765,13 +723,6 @@ class AudioNarrator implements Narrator {
     return line.fromPack && speaker != 'SYSTEM' && speaker != previous?.speaker.toUpperCase();
   }
 
-  /// A speaker's name as the engine should say it: "POSTMASTER" in capitals
-  /// can be read letter by letter, so it is given as "Postmaster".
-  static String spokenName(String speaker) => speaker
-      .split(' ')
-      .map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1).toLowerCase())
-      .join(' ');
-
   @override
   bool hasVoiceFor(String language) =>
       language == 'en' || usableVoices(_allVoices, language: language).isNotEmpty;
@@ -784,13 +735,12 @@ class AudioNarrator implements Narrator {
       await Future<void>.delayed(Duration(milliseconds: ms));
       return;
     }
-    final voice = VoiceProfile.of(line.speaker);
+    final (:key, :voice) = _cast.of(line);
     line = spokenForm(line, hasVoiceFor: hasVoiceFor);
     final language = _languageOf(line);
     final foreign = language != null && language != 'en';
     try {
       await _setEngineLanguage(foreign ? language : 'en-US');
-      final key = line.speaker.toUpperCase();
       final own = foreign ? null : _voiceAssignments[key];
       // A story line is spread across the language's voices by speaker, the
       // way English ones are; a line the app wrote takes the first.
@@ -853,6 +803,7 @@ class AudioNarrator implements Narrator {
         pauseAfterMs: line.pauseAfterMs,
         language: line.originalLanguage,
         fromPack: line.fromPack,
+        packId: line.packId,
       );
     }
     return line;
@@ -871,7 +822,7 @@ class AudioNarrator implements Narrator {
     // Null after a voice failed: the engine's default from then on.
     if (first == null || speaker == null) return first;
     return _speakerVoices.putIfAbsent('$language/$speaker', () {
-      final cast = castVoices(usableVoices(_allVoices, language: language), defaultVoice: _defaultVoice);
+      final cast = castVoices(usableVoices(_allVoices, language: language), cast: _cast, defaultVoice: _defaultVoice);
       return cast.bySpeaker[speaker] ?? cast.fallback!;
     });
   }

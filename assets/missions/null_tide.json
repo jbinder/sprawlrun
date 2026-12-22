@@ -3,6 +3,13 @@
   "title": "NULL TIDE",
   "tagline": "Ten runs across the Drowned Mile. The water remembers.",
   "author": "SPRAWL//RUN",
+  "voices": {
+    "KESTREL": { "gender": "female", "pitch": 0.91, "pace": 1.0, "colour": "amber" },
+    "WREN":    { "gender": "female", "pitch": 1.44, "pace": 0.98 },
+    "MARROW":  { "gender": "male", "pitch": 0.88, "pace": 1.2 },
+    "LEVEE":   { "gender": "male", "pitch": 0.86, "pace": 0.74 },
+    "DREDGE":  { "gender": "male", "pitch": 0.7, "pace": 1.26 }
+  },
   "signals": {
     "reminder": [
       { "from": "MARROW", "text": "Tide table says you have a window. Tide tables have been wrong for eleven years, so I would not spend it sitting down." },

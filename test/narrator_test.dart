@@ -4,10 +4,29 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprawl_run/models/mission.dart';
+import 'package:sprawl_run/data/mission_repository.dart';
 import 'package:sprawl_run/models/profile.dart';
+import 'package:sprawl_run/models/voice.dart';
+import 'package:sprawl_run/models/voice_cast.dart';
 import 'package:sprawl_run/services/music_resume.dart';
 import 'package:sprawl_run/services/narrator.dart';
 import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
+
+/// The shipped packs' cast, as the app builds it at launch.
+final shipped = VoiceCast.of([
+  for (final path in MissionRepository.bundledPacks)
+    MissionPack.fromJson(Map<String, dynamic>.from(jsonDecode(File(path).readAsStringSync()) as Map)),
+]);
+
+/// The key [name] is cast under where a line of no pack in particular names
+/// them: their first description.
+String k(String name) => shipped.resolve(name).key;
+
+/// The voice cast under [key].
+VoiceProfile voiceOf(String key) => shipped.byKey(key)!;
+
+/// Every character the shipped packs describe, by name.
+final shippedNames = {for (final pack in shipped.packs) ...pack.voices.keys};
 
 void main() {
   group('voices handed to characters', () {
@@ -54,48 +73,46 @@ void main() {
       ];
 
       test('every character speaks in a voice of their own gender', () {
-        final cast = AudioNarrator.castVoices(phone).bySpeaker;
-        expect(cast.keys, containsAll(VoiceProfile.bySpeaker.keys));
+        final cast = AudioNarrator.castVoices(phone, cast: shipped).bySpeaker;
+        expect(cast.keys, containsAll(['SYSTEM', for (final p in shipped.packs) for (final n in p.voices.keys) '${p.packId}/$n']));
         for (final MapEntry(key: speaker, value: v) in cast.entries) {
-          expect(AudioNarrator.genderOf(v), VoiceProfile.of(speaker).gender, reason: '$speaker got ${v['name']}');
+          expect(AudioNarrator.genderOf(v), voiceOf(speaker).gender, reason: '$speaker got ${v['name']}');
         }
       });
 
       test("RAUHNACHT's men and women each have a voice of their own", () {
-        final cast = AudioNarrator.castVoices(phone).bySpeaker;
+        final cast = AudioNarrator.castVoices(phone, cast: shipped).bySpeaker;
         final men = ['POSTMASTER', 'PACHINKO', 'MARROW', 'VOSS', 'VANTAR', 'LEVEE'];
         final women = ['KESTREL', 'WREN', 'PERCHTA'];
-        expect({for (final s in men) cast[s]!['name']}, hasLength(men.length));
-        expect({for (final s in women) cast[s]!['name']}, hasLength(women.length));
+        expect({for (final s in men) cast['rauhnacht/$s']!['name']}, hasLength(men.length));
+        expect({for (final s in [...women, 'SYSTEM']) cast[s == 'SYSTEM' ? s : 'rauhnacht/$s']!['name']}, hasLength(women.length + 1));
       });
 
       test('of the gender the story gives them', () {
         // "She always kept odd hours." / "I didn't ask him. He came with the snow."
         for (final woman in ['KESTREL', 'SIX', 'WREN', 'LANTERN', 'PERCHTA']) {
-          expect(VoiceProfile.of(woman).gender, VoiceGender.female, reason: woman);
+          expect(voiceOf(k(woman)).gender, VoiceGender.female, reason: woman);
         }
         for (final man in ['PACHINKO', 'MARROW', 'VOSS']) {
-          expect(VoiceProfile.of(man).gender, VoiceGender.male, reason: man);
+          expect(voiceOf(k(man)).gender, VoiceGender.male, reason: man);
         }
       });
 
       test('the same whatever order the engine lists them in', () {
-        final names = AudioNarrator.castVoices(phone).bySpeaker.map((k, v) => MapEntry(k, v['name']));
-        final reversed = AudioNarrator.castVoices(
-          phone.reversed.toList(),
-        ).bySpeaker.map((k, v) => MapEntry(k, v['name']));
+        final names = AudioNarrator.castVoices(phone, cast: shipped).bySpeaker.map((k, v) => MapEntry(k, v['name']));
+        final reversed = AudioNarrator.castVoices(phone.reversed.toList(), cast: shipped).bySpeaker.map((k, v) => MapEntry(k, v['name']));
         expect(reversed, names);
       });
 
       test('a voice the names do not tell is taken by speakers outside the cast', () {
         expect(AudioNarrator.genderOf(voice('en-US-language')), isNull);
-        expect(AudioNarrator.castVoices(phone).fallback?['name'], 'en-US-language');
+        expect(AudioNarrator.castVoices(phone, cast: shipped).fallback?['name'], 'en-US-language');
       });
 
       test('the engine\'s default voice is taken by speakers outside the cast, where it is one of them', () {
         final chosen = phone.firstWhere((v) => AudioNarrator.genderOf(v) != null);
-        expect(AudioNarrator.castVoices(phone, defaultVoice: chosen).fallback?['name'], chosen['name']);
-        expect(AudioNarrator.castVoices(phone, defaultVoice: voice('de-DE-elsewhere')).fallback?['name'], 'en-US-language');
+        expect(AudioNarrator.castVoices(phone, cast: shipped, defaultVoice: chosen).fallback?['name'], chosen['name']);
+        expect(AudioNarrator.castVoices(phone, cast: shipped, defaultVoice: voice('de-DE-elsewhere')).fallback?['name'], 'en-US-language');
       });
     });
 
@@ -121,9 +138,8 @@ void main() {
         // TTS voices: 2 listed, 1 usable: en
         final sherpa = const SherpaTts().package;
         double of(String speaker, String? engine) =>
-            AudioNarrator.pitchFor(VoiceProfile.of(speaker), voice('en'), engine: engine);
-        Iterable<String> cast(VoiceGender g) =>
-            VoiceProfile.bySpeaker.keys.where((s) => VoiceProfile.of(s).gender == g);
+            AudioNarrator.pitchFor(voiceOf(k(speaker)), voice('en'), engine: engine);
+        Iterable<String> cast(VoiceGender g) => [...shippedNames, 'SYSTEM'].where((s) => voiceOf(k(s)).gender == g);
         for (final woman in cast(VoiceGender.female)) {
           expect(of(woman, sherpa), lessThan(1.2), reason: woman);
           for (final man in cast(VoiceGender.male)) {
@@ -133,9 +149,9 @@ void main() {
         expect(of('WREN', sherpa), greaterThan(of('HALCYON', sherpa)));
         expect(of('HALCYON', sherpa), greaterThan(of('SYSTEM', sherpa)));
         expect(of('POSTMASTER', sherpa), closeTo(0.7468, 1e-9));
-        final postmaster = VoiceProfile.of('POSTMASTER');
+        final postmaster = voiceOf(k('POSTMASTER'));
         expect(AudioNarrator.rateFor(postmaster, engine: sherpa), closeTo(0.88, 1e-9));
-        expect(AudioNarrator.rateFor(VoiceProfile.of('PACHINKO'), engine: sherpa), 1.3);
+        expect(AudioNarrator.rateFor(voiceOf(k('PACHINKO')), engine: sherpa), 1.3);
         for (final engine in [...speechEngines.map((e) => e.package).where((p) => p != sherpa), 'some.other.engine', null]) {
           expect(of('HALCYON', engine), closeTo(1.61, 1e-9));
           expect(of('POSTMASTER', engine), closeTo(0.578, 1e-9));
@@ -150,9 +166,9 @@ void main() {
 
     test('voices of another engine are handed out with pitch alone to tell them apart', () {
       final other = [voice('en-us-SMTl01'), voice('en-us-SMTl02')];
-      final cast = AudioNarrator.castVoices(other);
-      expect(cast.bySpeaker['KESTREL'], isNotNull);
-      expect(cast.bySpeaker['KESTREL']!['name'], isNot(cast.bySpeaker['POSTMASTER']!['name']));
+      final cast = AudioNarrator.castVoices(other, cast: shipped);
+      expect(cast.bySpeaker[k('KESTREL')], isNotNull);
+      expect(cast.bySpeaker[k('KESTREL')]!['name'], isNot(cast.bySpeaker['SYSTEM']!['name']));
       expect(cast.fallback?['name'], 'en-us-SMTl01');
     });
 
@@ -164,9 +180,9 @@ void main() {
       expect(AudioNarrator.genderOf(voice('CLB')), VoiceGender.female);
       expect(AudioNarrator.genderOf(voice('SLT')), VoiceGender.female);
       expect(AudioNarrator.genderOf(voice('English')), isNull);
-      final cast = AudioNarrator.castVoices(rhvoice);
+      final cast = AudioNarrator.castVoices(rhvoice, cast: shipped);
       for (final speaker in ['KESTREL', 'POSTMASTER', 'HALCYON', 'PERCHTA']) {
-        expect(AudioNarrator.genderOf(cast.bySpeaker[speaker]!), VoiceProfile.of(speaker).gender, reason: speaker);
+        expect(AudioNarrator.genderOf(cast.bySpeaker[k(speaker)]!), voiceOf(k(speaker)).gender, reason: speaker);
       }
       expect(cast.fallback?['name'], 'English');
     });
@@ -190,9 +206,9 @@ void main() {
       final slow = [for (final n in ['em_santa', 'em_alex', 'ef_dora']) voice('$kokoro|$n', locale: 'es')];
       expect(women.map(AudioNarrator.genderOf), everyElement(VoiceGender.female));
       expect(men.map(AudioNarrator.genderOf), everyElement(VoiceGender.male));
-      final cast = AudioNarrator.castVoices([...slow, ...men, ...women]).bySpeaker;
+      final cast = AudioNarrator.castVoices([...slow, ...men, ...women], cast: shipped).bySpeaker;
       for (final MapEntry(key: speaker, value: v) in cast.entries) {
-        expect(AudioNarrator.genderOf(v), VoiceProfile.of(speaker).gender, reason: speaker);
+        expect(AudioNarrator.genderOf(v), voiceOf(speaker).gender, reason: speaker);
         expect(v['name'], isNot(contains('kokoro')), reason: speaker);
       }
       expect(cast.values.map((v) => v['name']).toSet(), hasLength(7));
@@ -225,17 +241,21 @@ void main() {
       for (final v in men) {
         expect(AudioNarrator.genderOf(v), VoiceGender.male, reason: v['name']);
       }
-      final cast = AudioNarrator.castVoices([...women, ...men]);
+      final cast = AudioNarrator.castVoices([...women, ...men], cast: shipped);
       for (final speaker in ['KESTREL', 'POSTMASTER', 'HALCYON', 'PERCHTA']) {
-        expect(AudioNarrator.genderOf(cast.bySpeaker[speaker]!), VoiceProfile.of(speaker).gender, reason: speaker);
+        expect(AudioNarrator.genderOf(cast.bySpeaker[k(speaker)]!), voiceOf(k(speaker)).gender, reason: speaker);
       }
       for (final v in cast.bySpeaker.values) {
         expect(v['name'], contains('piper'), reason: 'Kokoro is slower than real time');
       }
-      expect(cast.bySpeaker['POSTMASTER']!['name'], endsWith('|alan'));
-      final sprawlPrime = {for (final s in ['KESTREL', 'HALCYON', 'SIX', 'SYSTEM']) cast.bySpeaker[s]!['name']};
+      expect(
+        {for (final p in shipped.packs) cast.bySpeaker['${p.packId}/KESTREL']!['name']},
+        hasLength(1),
+        reason: 'KESTREL sounds the same in every story',
+      );
+      final sprawlPrime = {for (final s in ['KESTREL', 'HALCYON', 'SIX', 'SYSTEM']) cast.bySpeaker[k(s)]!['name']};
       expect(sprawlPrime, hasLength(4), reason: "SPRAWL PRIME's women have a voice each");
-      expect(cast.bySpeaker['LANTERN'], isNot(cast.bySpeaker['KESTREL']));
+      expect(cast.bySpeaker[k('LANTERN')], isNot(cast.bySpeaker[k('KESTREL')]));
     });
 
     test('a slow voice is cast where no faster one has its gender', () {
@@ -243,10 +263,10 @@ void main() {
         voice('en|tts-kokoro_mnn-en-us|af_heart', locale: 'en-US'),
         voice('en|tts-kokoro_mnn-en-us|am_puck', locale: 'en-US'),
         voice('en|tts-piper-en-us-joe-medium|joe', locale: 'en-US'),
-      ]);
-      expect(cast.bySpeaker['POSTMASTER']!['name'], endsWith('|joe'));
-      expect(cast.bySpeaker['VANTAR']!['name'], endsWith('|joe'));
-      expect(cast.bySpeaker['HALCYON']!['name'], endsWith('|af_heart'));
+      ], cast: shipped);
+      expect(cast.bySpeaker[k('POSTMASTER')]!['name'], endsWith('|joe'));
+      expect(cast.bySpeaker[k('VANTAR')]!['name'], endsWith('|joe'));
+      expect(cast.bySpeaker[k('HALCYON')]!['name'], endsWith('|af_heart'));
     });
 
     for (final (file, language) in [('voice_check_pack.json', 'en'), ('voice_check_pack_es.json', 'es')]) {
@@ -256,7 +276,7 @@ void main() {
         expect(pack.language, language);
         final opening = pack.missions.single.beats.first;
         expect(opening.trigger.fraction, 0);
-        expect(opening.lines.map((l) => l.speaker), containsAll(VoiceProfile.castOrder));
+        expect(opening.lines.map((l) => l.speaker), containsAll([...shippedNames, 'SYSTEM']));
       });
     }
 
@@ -362,9 +382,9 @@ void main() {
     });
 
     test('says the name in a way an engine does not spell out', () {
-      expect(AudioNarrator.spokenName('POSTMASTER'), 'Postmaster');
-      expect(AudioNarrator.spokenName('SIX'), 'Six');
-      expect(AudioNarrator.spokenName('OLD MAN'), 'Old Man');
+      expect(VoiceCast.titleCase('POSTMASTER'), 'Postmaster');
+      expect(VoiceCast.titleCase('SIX'), 'Six');
+      expect(VoiceCast.titleCase('OLD MAN'), 'Old Man');
     });
   });
 

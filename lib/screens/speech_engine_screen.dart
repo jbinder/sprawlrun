@@ -12,6 +12,7 @@ import '../services/speech_engines/speech_engines.dart';
 import '../services/voice_preview.dart';
 import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
+import '../widgets/speaker_colour.dart';
 import '../theme/cyber_theme.dart';
 import '../widgets/panels.dart';
 import '../widgets/progress.dart';
@@ -152,7 +153,8 @@ class _VoicePreviewState extends State<_VoicePreview> {
   Future<void> _play() async {
     final state = context.read<AppState>();
     final lines = voiceCheckLines(
-      castOf(state.visiblePacks),
+      castOf(state.visiblePacks, state.voiceCast),
+      state.voiceCast,
       said: L.of(context),
       language: state.locale.languageCode,
     );
@@ -209,7 +211,7 @@ class _VoicePreviewState extends State<_VoicePreview> {
           else ...[
             Text(
               lines[_at].speaker,
-              style: CyType.display(size: 16, color: Cy.speaker(lines[_at].speaker)),
+              style: CyType.display(size: 16, color: speakerColour(context, lines[_at])),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

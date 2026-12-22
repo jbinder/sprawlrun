@@ -1,6 +1,7 @@
 import '../../l10n/l10n.dart';
+import '../../models/voice.dart';
 
-enum VoiceGender { male, female }
+export '../../models/voice.dart' show VoiceGender;
 
 /// What the app knows about one speech engine (an Android TTS app): how to
 /// read its voices, how far it can be pushed from its natural sound, and where

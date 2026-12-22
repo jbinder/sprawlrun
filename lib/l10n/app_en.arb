@@ -3355,6 +3355,51 @@
       }
     }
   },
+  "packErrorVoices": "The \"voices\" block must map each speaker's name to how they sound.",
+  "@packErrorVoices": {
+    "description": "Importing a mission pack whose voices block is not an object. Keep \"voices\" as it is: a field name in the file."
+  },
+  "packErrorVoice": "The voice of {speaker} has a \"{field}\" the app cannot use. Use {allowed}.",
+  "@packErrorVoice": {
+    "description": "Importing a mission pack where one character's voice has a bad field. The speaker is a character's name as written in the pack, the field a field name in the file (such as pitch), kept as they are. The allowed part is one of the packVoiceAllowed messages.",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "allowed": {
+        "type": "String"
+      }
+    }
+  },
+  "packVoiceAllowedOneOf": "one of: {words}",
+  "@packVoiceAllowedOneOf": {
+    "description": "Ends packErrorVoice. The words are values in the file, such as female, male, neutral, kept in English.",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "packVoiceAllowedScale": "one of: {words}; or a number from 0.5 to 2",
+  "@packVoiceAllowedScale": {
+    "description": "Ends packErrorVoice, for pitch or pace. The words are values in the file, such as very low, low, normal, kept in English.",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "packVoiceAllowedAccent": "a two-letter region code such as gb",
+  "@packVoiceAllowedAccent": {
+    "description": "Ends packErrorVoice, for accent. Keep gb as it is: a value in the file (Great Britain)."
+  },
+  "packVoiceAllowedSay": "the name as it should be spoken",
+  "@packVoiceAllowedSay": {
+    "description": "Ends packErrorVoice, for say: how a character's name is pronounced."
+  },
   "backupErrorNotABackup": "That is not a SPRAWL//RUN backup file.",
   "@backupErrorNotABackup": {
     "description": "SPRAWL//RUN is the app name."

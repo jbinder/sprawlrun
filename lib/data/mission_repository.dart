@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 
 import '../models/mission.dart';
+import '../models/voice.dart';
 import '../models/pack_strings.dart';
 import '../theme/colour_theme.dart';
 import 'atomic_write.dart';
@@ -201,6 +202,7 @@ class MissionRepository {
     _checkLanguage(raw['language']);
     _checkTranslations(raw['translations'], pack);
     _checkTheme(raw['theme']);
+    _checkVoices(raw['voices']);
 
     await externalDir.create(recursive: true);
     final target = File('${externalDir.path}/$fileName');
@@ -252,6 +254,36 @@ class MissionRepository {
       ColourTheme.parse(jsonEncode(raw));
     } on ThemeFormatException catch (e) {
       throw PackImportException(l10n.packErrorTheme(e.message));
+    }
+  }
+
+  /// Refuses a `voices` block that is not speaker → voice, or a voice with a
+  /// field the app cannot use, naming the field and what it takes — read
+  /// leniently, a mistyped pitch would leave the character at a natural pitch
+  /// without a word, and the author would wonder why nothing changed.
+  static void _checkVoices(Object? raw) {
+    if (raw == null) return;
+    if (raw is! Map) throw PackImportException(l10n.packErrorVoices);
+    final names = <String>{};
+    for (final MapEntry(key: speaker, value: voice) in raw.entries) {
+      // Speakers are read in capitals, so "kestrel" and "KESTREL" would
+      // silently become one, the later winning.
+      if (speaker is! String || speaker.trim().isEmpty || !names.add(speaker.trim().toUpperCase())) {
+        throw PackImportException(l10n.packErrorVoices);
+      }
+      final field = VoiceProfile.problem(voice);
+      if (field == null) continue;
+      if (field.isEmpty) throw PackImportException(l10n.packErrorVoices);
+      final allowed = switch (field) {
+        'gender' => l10n.packVoiceAllowedOneOf(VoiceProfile.genderWords.keys.join(', ')),
+        'pitch' => l10n.packVoiceAllowedScale(VoiceProfile.pitchWords.keys.join(', ')),
+        'pace' => l10n.packVoiceAllowedScale(VoiceProfile.paceWords.keys.join(', ')),
+        'accent' => l10n.packVoiceAllowedAccent,
+        'say' => l10n.packVoiceAllowedSay,
+        'colour' => l10n.packVoiceAllowedOneOf(VoiceProfile.colours.join(', ')),
+        _ => l10n.packVoiceAllowedOneOf(VoiceProfile.fields.join(', ')),
+      };
+      throw PackImportException(l10n.packErrorVoice(speaker, field, allowed));
     }
   }
 

@@ -246,8 +246,9 @@ void main() {
       'OSSUARY': (0.56, 0.78, m, 'red'),
       // The dead letter office's caretaker. Polite, tired, exact. An old man's
       // voice, well below PACHINKO's and slower, so the two are never confused
-      // even where they end up on the same system voice.
-      'POSTMASTER': (0.68, 0.76, m, null),
+      // even where they end up on the same system voice. Lowered from 0.68 and
+      // 0.76 once he lost Alan to PACHINKO and sounded too young.
+      'POSTMASTER': (0.6, 0.7, m, null),
       // Leads the Hunt. Calm, courteous, slower than anyone chasing you should be.
       'PERCHTA': (1.16, 0.76, f, null),
       // The old grid controller. Slow, and out of practice at talking.

@@ -424,9 +424,10 @@ class AudioNarrator implements Narrator {
   /// gender, varied by accent before any accent repeats. Characters of
   /// different packs never share a beat, so each pack is given voices that
   /// differ from one another and from SYSTEM's, wrapping round only when the
-  /// phone has fewer than the pack has characters; a character an earlier
-  /// pack already gave a voice keeps it where it is still free, so KESTREL
-  /// sounds the same in every story. A character's `accent` picks a voice of
+  /// phone has fewer than the pack has characters. A character an earlier
+  /// pack already gave a voice keeps it — claimed before any newcomer of the
+  /// pack is dealt one — so KESTREL sounds the same in every story; only two
+  /// returning characters who had the same voice elsewhere can lose that. A character's `accent` picks a voice of
   /// that region among those. A gender the phone has no known voice of takes
   /// the voices of unknown gender, and failing those any voice. The fallback,
   /// for a speaker nobody described, is the engine's [defaultVoice] where it
@@ -455,8 +456,6 @@ class AudioNarrator implements Narrator {
     Map<String, String> pick(String name, VoiceProfile voice, Set<String?> taken) {
       final pool = poolOf(voice.gender);
       bool free(Map<String, String> v) => !taken.contains(v['name']);
-      final earlier = byName[name];
-      if (earlier != null && pool.contains(earlier) && free(earlier)) return earlier;
       final start = next[pool] ?? 0;
       final rotation = [for (var i = 0; i < pool.length; i++) pool[(start + i) % pool.length]];
       final candidates = rotation.any(free) ? rotation.where(free).toList() : rotation;
@@ -470,8 +469,19 @@ class AudioNarrator implements Narrator {
     final bySpeaker = <String, Map<String, String>>{'SYSTEM': system};
     for (final (:packId, :voices) in cast.packs) {
       final taken = <String?>{system['name']};
+      final dealt = <String, Map<String, String>>{};
+      // Those an earlier pack voiced claim their voices first, so a newcomer
+      // listed before them cannot take it: a character sounds the same in
+      // every story wherever the phone allows.
       for (final MapEntry(key: name, value: voice) in voices.entries) {
-        final v = pick(name, voice, taken);
+        final earlier = byName[name];
+        if (earlier != null && poolOf(voice.gender).contains(earlier) && !taken.contains(earlier['name'])) {
+          dealt[name] = earlier;
+          taken.add(earlier['name']);
+        }
+      }
+      for (final MapEntry(key: name, value: voice) in voices.entries) {
+        final v = dealt[name] ?? pick(name, voice, taken);
         bySpeaker['$packId/$name'] = v;
         byName.putIfAbsent(name, () => v);
         taken.add(v['name']);

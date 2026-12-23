@@ -80,6 +80,17 @@ void main() {
         }
       });
 
+      test('a character shared between packs speaks in one voice in all of them', () {
+        final cast = AudioNarrator.castVoices(phone, cast: shipped).bySpeaker;
+        for (final name in shippedNames) {
+          final voices = {
+            for (final p in shipped.packs)
+              if (p.voices.containsKey(name)) cast['${p.packId}/$name']!['name'],
+          };
+          expect(voices, hasLength(1), reason: name);
+        }
+      });
+
       test("RAUHNACHT's men and women each have a voice of their own", () {
         final cast = AudioNarrator.castVoices(phone, cast: shipped).bySpeaker;
         final men = ['POSTMASTER', 'PACHINKO', 'MARROW', 'VOSS', 'VANTAR', 'LEVEE'];
@@ -148,14 +159,14 @@ void main() {
         }
         expect(of('WREN', sherpa), greaterThan(of('HALCYON', sherpa)));
         expect(of('HALCYON', sherpa), greaterThan(of('SYSTEM', sherpa)));
-        expect(of('POSTMASTER', sherpa), closeTo(0.7468, 1e-9));
+        expect(of('POSTMASTER', sherpa), closeTo(0.706, 1e-9));
         final postmaster = voiceOf(k('POSTMASTER'));
-        expect(AudioNarrator.rateFor(postmaster, engine: sherpa), closeTo(0.88, 1e-9));
+        expect(AudioNarrator.rateFor(postmaster, engine: sherpa), closeTo(0.85, 1e-9));
         expect(AudioNarrator.rateFor(voiceOf(k('PACHINKO')), engine: sherpa), 1.3);
         for (final engine in [...speechEngines.map((e) => e.package).where((p) => p != sherpa), 'some.other.engine', null]) {
           expect(of('HALCYON', engine), closeTo(1.61, 1e-9));
-          expect(of('POSTMASTER', engine), closeTo(0.578, 1e-9));
-          expect(AudioNarrator.rateFor(postmaster, engine: engine), 0.76);
+          expect(of('POSTMASTER', engine), closeTo(0.51, 1e-9));
+          expect(AudioNarrator.rateFor(postmaster, engine: engine), 0.7);
         }
       });
 
@@ -248,11 +259,16 @@ void main() {
       for (final v in cast.bySpeaker.values) {
         expect(v['name'], contains('piper'), reason: 'Kokoro is slower than real time');
       }
-      expect(
-        {for (final p in shipped.packs) cast.bySpeaker['${p.packId}/KESTREL']!['name']},
-        hasLength(1),
-        reason: 'KESTREL sounds the same in every story',
-      );
+      for (final name in shippedNames) {
+        expect(
+          {
+            for (final p in shipped.packs)
+              if (p.voices.containsKey(name)) cast.bySpeaker['${p.packId}/$name']!['name'],
+          },
+          hasLength(1),
+          reason: '$name sounds the same in every story',
+        );
+      }
       final sprawlPrime = {for (final s in ['KESTREL', 'HALCYON', 'SIX', 'SYSTEM']) cast.bySpeaker[k(s)]!['name']};
       expect(sprawlPrime, hasLength(4), reason: "SPRAWL PRIME's women have a voice each");
       expect(cast.bySpeaker[k('LANTERN')], isNot(cast.bySpeaker[k('KESTREL')]));

@@ -1,0 +1,26 @@
+name: Voice names
+description: Does the app not know your speech engine's voices? Send in their names.
+title: "Voices: "
+labels: [voices]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The app has filled this in, so you can submit it as it is. It helps give each character a fitting voice on your speech engine.
+  - type: input
+    id: engine
+    attributes:
+      label: Speech engine
+    validations:
+      required: true
+  - type: textarea
+    id: voices
+    attributes:
+      label: Voice names
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything to add?
+      description: If you know which voices are female or male, say so here. Fine to leave empty.

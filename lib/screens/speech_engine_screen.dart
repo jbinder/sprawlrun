@@ -14,6 +14,7 @@ import '../state/app_state.dart';
 import '../theme/cyber_palette.dart';
 import '../widgets/speaker_colour.dart';
 import '../theme/cyber_theme.dart';
+import '../widgets/open_link.dart';
 import '../widgets/panels.dart';
 import '../widgets/progress.dart';
 import '../widgets/setting_rows.dart';
@@ -37,9 +38,10 @@ String speechSummary(L l, SpeechStatus status) =>
 /// and the engines the app suggests, best first. Checks again on opening and whenever the runner comes back from
 /// another app, where they will have done what it said.
 class SpeechEngineScreen extends StatefulWidget {
-  const SpeechEngineScreen({super.key, this.openSettings = openSpeechSettings});
+  const SpeechEngineScreen({super.key, this.openSettings = openSpeechSettings, this.openLink = openInBrowser});
 
   final Future<bool> Function() openSettings;
+  final Future<bool> Function(Uri url) openLink;
 
   @override
   State<SpeechEngineScreen> createState() => _SpeechEngineScreenState();
@@ -97,6 +99,23 @@ class _SpeechEngineScreenState extends State<SpeechEngineScreen> {
                 if (status.package != null && engine is UnknownEngine) ...[
                   const SizedBox(height: 8),
                   SettingNote(l.speechUnknownEngine),
+                  if (status.voiceNames.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    CyberButton(
+                      label: l.speechSendVoices,
+                      icon: Icons.open_in_new,
+                      style: CyberButtonStyle.ghost,
+                      dense: true,
+                      onPressed: () => openLinkOrSay(
+                        context,
+                        ProjectLinks.voices(engine: engine.package, names: status.voiceNames),
+                        open: widget.openLink,
+                        shown: ProjectLinks.voicesForm,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SettingNote(l.speechSendVoicesNote),
+                  ],
                 ],
                 for (final step in steps) ...[const SizedBox(height: 8), _Step(step)],
                 const SizedBox(height: 14),

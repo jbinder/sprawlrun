@@ -31,6 +31,31 @@ void main() {
       expect(ProjectLinks.bug().queryParameters.keys, ['template']);
     });
 
+    test('the voice names form comes filled in, and only asks for what the app fills in', () {
+      const engine = 'com.example.tts';
+      const names = ['en-gb-x-rp (en-GB)', 'Peña & Søn #2 + 1 (es-ES)'];
+      final link = ProjectLinks.voices(engine: engine, names: names);
+      final query = Uri.parse('$link').queryParameters;
+      expect(query['title'], 'Voices: $engine');
+      expect(query['engine'], engine);
+      expect(query['voices']!.split('\n'), names);
+      final source = form(query['template']!);
+      for (final field in ['engine', 'voices', 'more']) {
+        expect(source, contains('id: $field'), reason: field);
+      }
+      expect('required: true'.allMatches(source).length, 2, reason: 'the two the app fills in');
+    });
+
+    test('a long list of voices is cut to what GitHub takes, and says so', () {
+      final names = [for (var i = 0; i < 600; i++) 'Voz número $i (es-ES)'];
+      final link = ProjectLinks.voices(engine: 'com.example.tts', names: names);
+      expect('$link'.length, inInclusiveRange(ProjectLinks.maxVoicesLink - 100, ProjectLinks.maxVoicesLink));
+      final lines = link.queryParameters['voices']!.split('\n');
+      final kept = lines.length - 1;
+      expect(lines.take(kept), names.take(kept));
+      expect(lines.last, '... and ${600 - kept} more');
+    });
+
     test('the music page is where the link says, and every site on it is a real link', () {
       expect(ProjectLinks.findMusic.path, endsWith('/blob/main/docs/FIND_MUSIC.md'));
       final page = File('docs/FIND_MUSIC.md').readAsStringSync();

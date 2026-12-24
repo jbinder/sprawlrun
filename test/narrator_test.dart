@@ -48,6 +48,18 @@ void main() {
       expect(usable, ['en-us-x-sfg-local', 'en-au-x-aub-local']);
     });
 
+    test('named for a report: the language\'s first, then English, each once', () {
+      final voices = [
+        voice('en-us-x-sfg-local'),
+        voice('en-us-x-sfg-network', network: true),
+        voice('en-gb-x-rjs-local', locale: 'en-GB', features: 'notInstalled'),
+        voice('es-es-x-eea-local', locale: 'es-ES'),
+        voice('de-de-x-nfh-local', locale: 'de-DE'),
+      ];
+      expect(AudioNarrator.voiceNames(voices, language: 'es'), ['es-es-x-eea-local (es-ES)', 'en-us-x-sfg-local (en-US)']);
+      expect(AudioNarrator.voiceNames(voices, language: 'en'), ['en-us-x-sfg-local (en-US)']);
+    });
+
     group('by gender, on a phone with Google\'s voices', () {
       // The offline English voices one real phone listed, in its order.
       final phone = [
@@ -196,6 +208,17 @@ void main() {
         expect(AudioNarrator.genderOf(cast.bySpeaker[k(speaker)]!), voiceOf(k(speaker)).gender, reason: speaker);
       }
       expect(cast.fallback?['name'], 'English');
+      // Too few for one each, so some share, but nobody changes between packs.
+      for (final name in shippedNames) {
+        expect(
+          {
+            for (final p in shipped.packs)
+              if (p.voices.containsKey(name)) cast.bySpeaker['${p.packId}/$name']!['name'],
+          },
+          hasLength(1),
+          reason: '$name sounds the same in every story',
+        );
+      }
     });
 
     test("Offline Translator's Spanish voices are cast by gender too, without its slow ones", () {

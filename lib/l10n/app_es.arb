@@ -814,6 +814,8 @@
     "speechPitchIgnored": "Todos tus personajes suenan igual. Activa “Apply system settings (speed / pitch)” en {engine}.",
     "speechFewVoices": "Añade más voces para que cada personaje tenga la suya.",
     "speechUnknownEngine": "Este motor funciona, pero no conocemos sus voces. Los personajes se distinguen por el tono.",
+    "speechSendVoices": "Envíanos los nombres de sus voces",
+    "speechSendVoicesNote": "Abre GitHub con todo ya escrito; solo tienes que enviarlo. Necesitas una cuenta gratuita. Nos ayuda a dar a cada personaje una voz adecuada.",
     "speechStepNamedVoices": "Descarga estas voces en español en la app: {voices}.",
     "speechStepVoicesInApp": "Descarga voces en español en la app.",
     "speechStepVoicesInSettings": "Descarga voces en español en los ajustes de voz de Android.",

@@ -35,6 +35,36 @@ class ProjectLinks {
     'language': ?language,
   });
 
+  /// The [voices] form, empty.
+  static final Uri voicesForm = Uri.https('github.com', '$_repo/issues/new', {'template': 'voice_names.yml'});
+
+  /// The form for sending in the voice names of a speech engine the app does not
+  /// know, filled in so that it only needs submitting. GitHub refuses a very
+  /// long address, so [names] are kept, in order, while they fit in
+  /// [maxVoicesLink] characters, and a last line says how many are missing.
+  static Uri voices({required String engine, required List<String> names}) {
+    Uri link(int count) => Uri.https('github.com', '$_repo/issues/new', {
+      ...voicesForm.queryParameters,
+      'title': 'Voices: $engine',
+      'engine': engine,
+      'voices': [
+        ...names.take(count),
+        if (count < names.length) '... and ${names.length - count} more',
+      ].join('\n'),
+    });
+    var left = maxVoicesLink - link(0).toString().length;
+    var count = 0;
+    for (final name in names) {
+      left -= Uri.encodeQueryComponent('$name\n').length;
+      if (left < 0) break;
+      count++;
+    }
+    return link(count);
+  }
+
+  /// The longest [voices] gets, well under the 8 KB where GitHub gives up.
+  static const maxVoicesLink = 6000;
+
   /// The GitHub release of one version, with its full notes.
   static Uri release(String version) => Uri.https('github.com', '$_repo/releases/tag/v$version');
 

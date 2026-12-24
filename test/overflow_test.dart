@@ -355,6 +355,17 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
   testWidgets('speech engine, with every problem and the launch alert', (tester) async {
     final state = await seed(tester, logicalSize: narrow);
     final narrator = state.narrator as FakeNarrator;
+    // An engine the app does not know, with its voice names to send in.
+    narrator.speech = (language) => SpeechStatus(
+      package: 'com.example.speech.engine',
+      language: language,
+      voices: 2,
+      voiceNames: const ['en-us (en-US)'],
+    );
+    await tester.runAsync(() => state.checkSpeech());
+    await pumpShowcase(tester, const SpeechEngineScreen(), state, delegates: delegates);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byIcon(Icons.open_in_new), findsNWidgets(4), reason: 'three engines to get, and the button');
     for (final problem in SpeechProblem.values) {
       narrator.speech = (language) => SpeechStatus(
         package: problem == SpeechProblem.noEngine ? null : const SherpaTts().package,

@@ -23,6 +23,7 @@ class SpeechStatus {
     required this.package,
     required this.language,
     required this.voices,
+    this.voiceNames = const [],
     this.problem,
     this.fewVoices = false,
   });
@@ -39,6 +40,10 @@ class SpeechStatus {
 
   /// Offline voices of [language] the engine has installed.
   final int voices;
+
+  /// Its offline voices of [language], then of English, by name and locale:
+  /// what the app needs to be told to support an engine it does not know.
+  final List<String> voiceNames;
 
   final SpeechProblem? problem;
 
@@ -60,7 +65,7 @@ class SpeechStatus {
   /// The status from what the phone reports. [engines] are the packages of
   /// every engine installed, [engine] the one in use; [voices] and
   /// [englishVoices] count its offline voices of [language] and of English.
-  /// [honoursRate] is whether it changed its pace when asked, null where that
+  /// [voiceNames] names them. [honoursRate] is whether it changed its pace when asked, null where that
   /// was not measured.
   static SpeechStatus of({
     required String? engine,
@@ -68,6 +73,7 @@ class SpeechStatus {
     required String language,
     required int voices,
     required int englishVoices,
+    List<String> voiceNames = const [],
     bool? honoursRate,
   }) {
     if (engine == null || engine.isEmpty || engines.isEmpty) {
@@ -84,6 +90,7 @@ class SpeechStatus {
       package: engine,
       language: language,
       voices: voices,
+      voiceNames: voiceNames,
       problem: problem,
       fewVoices: voices > 0 && voices < enoughVoices && known.namesVoices,
     );

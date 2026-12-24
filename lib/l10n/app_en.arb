@@ -4034,6 +4034,14 @@
   "@speechUnknownEngine": {
     "description": "Settings note: an engine the app has no details for."
   },
+  "speechSendVoices": "Send us its voice names",
+  "@speechSendVoices": {
+    "description": "Button under speechUnknownEngine: opens a form on GitHub with the speech engine's name and voice names already filled in."
+  },
+  "speechSendVoicesNote": "Opens GitHub with everything filled in; you only need to submit it. Needs a free account. It helps us give each character a fitting voice.",
+  "@speechSendVoicesNote": {
+    "description": "Note under the speechSendVoices button. The account is a GitHub account."
+  },
   "speechStepNamedVoices": "Download these English voices in the app: {voices}.",
   "@speechStepNamedVoices": {
     "description": "Setup step for an engine: {voices} is a comma-separated list of the voice names to download in it, in the app's language. Name that language.",

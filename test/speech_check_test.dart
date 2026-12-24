@@ -17,6 +17,7 @@ import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/models/release_notes.dart';
 import 'package:sprawl_run/models/voice_cast.dart';
 import 'package:sprawl_run/screens/speech_engine_screen.dart';
+import 'package:sprawl_run/services/project_links.dart';
 import 'package:sprawl_run/services/run_engine.dart';
 import 'package:sprawl_run/services/speech_check.dart';
 import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
@@ -361,6 +362,46 @@ void main() {
       await tap(tester, l.speechOpenSettings.toUpperCase());
       expect(opened, isTrue);
       expect(find.text(l.speechNoSettings), findsNothing);
+    });
+
+    testWidgets('an engine the app does not know can have its voice names sent in', (tester) async {
+      const names = ['en-gb-x-rp (en-GB)', 'en-us (en-US)'];
+      final opened = <Uri>[];
+      Future<void> page(String engine, List<String> voiceNames) => boot(
+        tester,
+        (language) => SpeechStatus(package: engine, language: language, voices: 2, voiceNames: voiceNames),
+        home: SpeechEngineScreen(
+          key: UniqueKey(),
+          openLink: (url) async {
+            opened.add(url);
+            return true;
+          },
+        ),
+      );
+      final button = find.text(l.speechSendVoices.toUpperCase());
+
+      await page(offlineTranslator, names);
+      expect(button, findsNothing, reason: 'its voices are known');
+      await page('com.example.tts', const []);
+      expect(button, findsNothing, reason: 'nothing to send');
+      await page('com.example.tts', names);
+      await tap(tester, l.speechSendVoices.toUpperCase());
+      expect(opened, [ProjectLinks.voices(engine: 'com.example.tts', names: names)]);
+    });
+
+    testWidgets('without a browser, shows the short address of the form', (tester) async {
+      await boot(
+        tester,
+        (language) => SpeechStatus(
+          package: 'com.example.tts',
+          language: language,
+          voices: 300,
+          voiceNames: [for (var i = 0; i < 300; i++) 'voice-$i (en-US)'],
+        ),
+        home: SpeechEngineScreen(openLink: (_) async => false),
+      );
+      await tap(tester, l.speechSendVoices.toUpperCase());
+      expect(find.text(l.contributeNoBrowser('${ProjectLinks.voicesForm}')), findsOneWidget);
     });
 
     testWidgets('says where to look when the phone has no speech settings to open', (tester) async {

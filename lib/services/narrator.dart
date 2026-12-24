@@ -426,9 +426,11 @@ class AudioNarrator implements Narrator {
   /// differ from one another and from SYSTEM's, wrapping round only when the
   /// phone has fewer than the pack has characters. A character an earlier
   /// pack already gave a voice keeps it — claimed before any newcomer of the
-  /// pack is dealt one — so KESTREL sounds the same in every story; only two
-  /// returning characters who had the same voice elsewhere can lose that. A character's `accent` picks a voice of
-  /// that region among those. A gender the phone has no known voice of takes
+  /// pack is dealt one, and even where it is SYSTEM's, as on a phone with few
+  /// voices — so KESTREL sounds the same in every story. Only where two
+  /// returning characters had the same voice elsewhere, and another is free,
+  /// does the second lose it. A character's `accent` picks a voice of that
+  /// region among those. A gender the phone has no known voice of takes
   /// the voices of unknown gender, and failing those any voice. The fallback,
   /// for a speaker nobody described, is the engine's [defaultVoice] where it
   /// is one of [voices] — the runner may have chosen it, slow or not — else
@@ -457,6 +459,8 @@ class AudioNarrator implements Narrator {
       final pool = poolOf(voice.gender);
       bool free(Map<String, String> v) => !taken.contains(v['name']);
       final start = next[pool] ?? 0;
+      final earlier = byName[name];
+      if (earlier != null && pool.contains(earlier) && !pool.any(free)) return earlier;
       final rotation = [for (var i = 0; i < pool.length; i++) pool[(start + i) % pool.length]];
       final candidates = rotation.any(free) ? rotation.where(free).toList() : rotation;
       final picked = candidates.where((v) => voice.accent != null && regionOf(v) == voice.accent).firstOrNull ??
@@ -468,7 +472,7 @@ class AudioNarrator implements Narrator {
     final system = pick('SYSTEM', VoiceProfile.system, const {});
     final bySpeaker = <String, Map<String, String>>{'SYSTEM': system};
     for (final (:packId, :voices) in cast.packs) {
-      final taken = <String?>{system['name']};
+      final taken = <String?>{};
       final dealt = <String, Map<String, String>>{};
       // Those an earlier pack voiced claim their voices first, so a newcomer
       // listed before them cannot take it: a character sounds the same in
@@ -480,6 +484,7 @@ class AudioNarrator implements Narrator {
           taken.add(earlier['name']);
         }
       }
+      taken.add(system['name']);
       for (final MapEntry(key: name, value: voice) in voices.entries) {
         final v = dealt[name] ?? pick(name, voice, taken);
         bySpeaker['$packId/$name'] = v;
@@ -556,6 +561,7 @@ class AudioNarrator implements Narrator {
       language: language,
       voices: usableVoices(_allVoices, language: language).length,
       englishVoices: usableVoices(_allVoices).length,
+      voiceNames: voiceNames(_allVoices, language: language),
       honoursRate: _honoursRateOf == _engine ? _honoursRate : null,
     );
     debugPrint('TTS check: ${status.package}, $language, ${status.voices} voices, ${status.problem?.name ?? 'fine'}');
@@ -633,6 +639,13 @@ class AudioNarrator implements Narrator {
           !(v['features'] ?? '').split('\t').contains('notInstalled'))
         v,
   ];
+
+  /// The [usableVoices] of [language] and then of English, each once, as
+  /// "name (locale)".
+  @visibleForTesting
+  static List<String> voiceNames(Iterable<Map<String, String>> voices, {required String language}) => {
+    for (final v in [...usableVoices(voices, language: language), ...usableVoices(voices)]) '${v['name']} (${v['locale']})',
+  }.toList();
 
   /// The longest a line may take before it is given up on: generous enough
   /// for the slowest voice at the slowest speech rate, with room for the

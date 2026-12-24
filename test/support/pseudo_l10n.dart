@@ -2454,6 +2454,12 @@ class PseudoL extends L {
   String get speechUnknownEngine => pseudo(_en.speechUnknownEngine);
 
   @override
+  String get speechSendVoices => pseudo(_en.speechSendVoices);
+
+  @override
+  String get speechSendVoicesNote => pseudo(_en.speechSendVoicesNote);
+
+  @override
   String speechStepNamedVoices(String voices) => pseudo(_en.speechStepNamedVoices(voices));
 
   @override

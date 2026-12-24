@@ -122,8 +122,8 @@ whatever engine the runner has. Every field is optional, and so is the block.
   the palette rather than a code, so every theme and season keeps it readable.
 
 Characters are given the phone's voices in the order the block lists them, so
-put the ones who talk most first. Within a pack, each character gets a voice
-of their own while the phone has enough, and none shares SYSTEM's; a
+put the ones who talk most first. Within a pack, each character it describes
+gets a voice of their own, and not SYSTEM's, while the phone has enough; a
 character who appears in another pack keeps the voice they had there where it
 is free.
 
@@ -136,10 +136,11 @@ your pack only. A speaker nobody describes still works, in a neutral voice.
 SYSTEM lines, never the app's own readouts.
 
 Import refuses a block it cannot use — a speaker that is not an object, a
-word it does not know, a number out of range, an unknown field — and says
-which speaker, which field and what it takes. Names are never translated, and
-neither is the block; `say` is in the pack's own `language`. The shipped packs
-describe every character they use, and `campaign_test` insists on it for them.
+word it does not know, a number out of range, an unknown field — and for a
+bad field says which speaker, which field and what it takes. Names are never
+translated, and neither is the block; `say` is in the pack's own `language`.
+The shipped packs describe every character they use, and `campaign_test`
+insists on it for them.
 
 ### Mission
 

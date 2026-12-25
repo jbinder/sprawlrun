@@ -104,7 +104,9 @@ class MissionRepository {
           // patching shipped content does not reorder the campaign list.
           final existing = packs.indexWhere((p) => p.id == pack.id);
           if (existing >= 0) {
-            packs[existing] = pack;
+            // A copy exported before packs described their voices has none;
+            // its characters keep sounding as the shipped pack has them.
+            packs[existing] = pack.voices.isEmpty ? pack.withVoices(packs[existing].voices) : pack;
           } else {
             packs.add(pack);
           }

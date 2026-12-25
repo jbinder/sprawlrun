@@ -11,7 +11,7 @@ This file is only for things that will otherwise waste your time.
 
 ```bash
 fvm flutter analyze                                 # must stay clean
-fvm flutter test                                    # 1152 tests
+fvm flutter test                                    # 1154 tests
 fvm flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk   # never `flutter install`
 fvm dart run tool/gen_sfx.dart                      # assets/sfx/*.wav
@@ -142,7 +142,7 @@ time — this week, streaks, "ago", the greeting — must read `appNow()`, not
   sets the engine back to English for the next English line, since the engine
   keeps the last language it was given. A translated pack line carries its
   language *and* its English (`original`): with an offline voice of the
-  language it is spoken in one, spread across speakers by `_speakerOrder`
+  language it is spoken in one, dealt to the speakers by `castVoices`
   with each speaker's pitch and rate; with none, `spokenForm` swaps in the
   English, in the speaker's own English voice, and the briefing says why
   (`Narrator.hasVoiceFor`). The screen shows the translation either way.

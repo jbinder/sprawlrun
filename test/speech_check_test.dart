@@ -124,6 +124,51 @@ void main() {
       expect(const RhVoice().voicesToGet('es'), ['Mateo']);
     });
 
+    test('ask only for the voices that are not installed yet', () {
+      final l = LEn();
+      const alba = 'en|tts-piper-en-gb-alba-medium|alba (en-GB)';
+      const northern = 'en|tts-piper-en-gb-northern-english-male-medium|northern_english_male (en-GB)';
+      const hfcFemale = 'en|tts-piper-en-us-hfc-female-medium|hfc_female (en-US)';
+      const others = [
+        'en|tts-piper-en-us-amy-medium|amy (en-US)',
+        'en|tts-piper-en-gb-jenny-dioco-medium|jenny_dioco (en-GB)',
+        'en|tts-piper-en-gb-alan-medium|alan (en-GB)',
+        'en|tts-piper-en-us-hfc-male-medium|hfc_male (en-US)',
+        'en|tts-piper-en-us-joe-medium|joe (en-US)',
+      ];
+      const translator = OfflineTranslator();
+      expect(translator.missingVoices('en', const []), translator.voicesToGet('en'));
+      expect(translator.missingVoices('en', [alba, northern, ...others]), ['HFC female'], reason: 'HFC male is not her');
+      expect(translator.missingVoices('en', [alba, northern, hfcFemale, ...others]), isEmpty);
+      expect(
+        translator.missingVoices('es', const [
+          'es|tts-piper-es-ar-daniela-high|daniela (es)',
+          'es|tts-piper-es-mx-claude-high|claude (es)',
+          'es|tts-piper-es-es-sharvard-medium|M (es)',
+          'es|tts-piper-es-es-carlfm-x-low|carlfm (es)',
+          'es|tts-piper-es-es-davefx-medium|davefx (es)',
+        ]),
+        ['Ald'],
+      );
+
+      SpeechStatus of(SpeechEngine engine, List<String> names, {SpeechProblem? problem, bool few = false}) => SpeechStatus(
+        package: engine.package,
+        language: 'en',
+        voices: names.length,
+        voiceNames: names,
+        problem: problem,
+        fewVoices: few,
+      );
+      expect(of(translator, [alba, northern, ...others]).steps(l), [l.speechStepNamedVoices('HFC female')]);
+      expect(of(translator, [alba, northern, hfcFemale, ...others]).steps(l), isEmpty);
+      expect(of(const RhVoice(), ['Alan (en)', 'BDL (en)', 'CLB (en)', 'SLT (en)']).steps(l), isEmpty);
+      // Those it names no voices for: only while something is amiss.
+      expect(of(const GoogleSpeech(), ['en-gb-x-rjs-local (en-GB)'], few: true).steps(l), [l.speechStepVoicesInSettings]);
+      expect(of(const GoogleSpeech(), ['en-gb-x-rjs-local (en-GB)']).steps(l), isEmpty);
+      expect(of(const SherpaTts(), ['en (en)'], problem: SpeechProblem.pitchIgnored).steps(l), [l.speechStepSherpa]);
+      expect(of(const SherpaTts(), ['en (en)']).steps(l), isEmpty);
+    });
+
     test('are named nowhere else in the app', () {
       final packages = [for (final e in speechEngines) e.package];
       final outside = Directory('lib')

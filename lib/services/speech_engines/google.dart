@@ -23,7 +23,7 @@ class GoogleSpeech extends SpeechEngine {
 
   /// Its voices are downloaded in Android's settings, not in an app.
   @override
-  List<String> steps(L l, String language) => [l.speechStepVoicesInSettings];
+  List<String> steps(L l, String language, {List<String> installed = const []}) => [l.speechStepVoicesInSettings];
 
   @override
   VoiceGender? genderOf(String name) {

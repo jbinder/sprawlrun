@@ -26,7 +26,7 @@ class OfflineTranslator extends SpeechEngine {
   String about(L l) => l.speechAboutOfflineTranslator;
 
   @override
-  List<String> steps(L l, String language) => [downloadStep(l, language)];
+  List<String> steps(L l, String language, {List<String> installed = const []}) => [downloadStep(l, language, installed)];
 
   /// Its fast Piper voices, as its download list names them.
   @override

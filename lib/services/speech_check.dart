@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 import 'speech_engines/speech_engines.dart';
 
 /// What can stop the runner from hearing their handlers properly, worst first.
@@ -50,6 +51,17 @@ class SpeechStatus {
   /// Too few voices for each character to get one of their own: worth a word
   /// in Settings, not an interruption.
   final bool fewVoices;
+
+  /// What is left to do in the engine, step by step: nothing once every voice
+  /// the app would name is installed or, on an engine it names none for, once
+  /// there is no [problem] and there are voices enough.
+  List<String> steps(L l) {
+    if (package == null) return const [];
+    final done = engine.voicesToGet(language).isEmpty
+        ? problem == null && !fewVoices
+        : engine.missingVoices(language, voiceNames).isEmpty;
+    return done ? const [] : engine.steps(l, language, installed: voiceNames);
+  }
 
   /// Fewer voices than this is [fewVoices], on an engine with more to offer.
   static const enoughVoices = 4;

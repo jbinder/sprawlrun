@@ -78,10 +78,9 @@ class _SpeechEngineScreenState extends State<SpeechEngineScreen> {
     final l = L.of(context);
     final state = context.watch<AppState>();
     final status = state.speechStatus;
-    final language = state.locale.languageCode;
     final engine = status?.engine;
     final problem = status == null ? null : speechProblemText(l, status);
-    final steps = engine == null || status?.package == null ? const <String>[] : engine.steps(l, language);
+    final steps = status?.steps(l) ?? const <String>[];
     return SubScreen(
       title: l.speechEngine.toUpperCase(),
       children: [
@@ -95,7 +94,8 @@ class _SpeechEngineScreenState extends State<SpeechEngineScreen> {
                   speechSummary(l, status),
                   style: CyType.body(size: 15, weight: FontWeight.w600, color: problem == null ? Cy.ink : Cy.amber),
                 ),
-                if (status.fewVoices) ...[const SizedBox(height: 8), SettingNote(l.speechFewVoices)],
+                // Not where the engine has no more voices to offer.
+                if (status.fewVoices && steps.isNotEmpty) ...[const SizedBox(height: 8), SettingNote(l.speechFewVoices)],
                 if (status.package != null && engine is UnknownEngine) ...[
                   const SizedBox(height: 8),
                   SettingNote(l.speechUnknownEngine),

@@ -132,6 +132,7 @@ does not describe borrows another pack's description of that name — the
 shipped packs' first — so a pack can bring KESTREL in without describing her
 and she still sounds like herself; describe her and your description wins in
 your pack only. A speaker nobody describes still works, in a neutral voice.
+A pack that replaces a bundled one and has no `voices` keeps the bundled ones.
 `SYSTEM` is the app's own voice; describing it changes only your pack's
 SYSTEM lines, never the app's own readouts.
 

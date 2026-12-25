@@ -21,7 +21,7 @@ class RhVoice extends SpeechEngine {
   String about(L l) => l.speechAboutRhVoice;
 
   @override
-  List<String> steps(L l, String language) => [downloadStep(l, language)];
+  List<String> steps(L l, String language, {List<String> installed = const []}) => [downloadStep(l, language, installed)];
 
   @override
   List<String> voicesToGet(String language) => switch (language) {

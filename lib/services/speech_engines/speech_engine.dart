@@ -28,17 +28,30 @@ abstract class SpeechEngine {
   String about(L l) => '';
 
   /// What to do in it, step by step, so that it speaks [language] (the app's)
-  /// with as many voices as it can.
-  List<String> steps(L l, String language) => const [];
+  /// with as many voices as it can. [installed] are the voices it has, by name.
+  List<String> steps(L l, String language, {List<String> installed = const []}) => const [];
 
   /// The voices worth downloading in it for [language], by the names it shows
   /// them under, or empty where the app does not know them.
   List<String> voicesToGet(String language) => const [];
 
-  /// A step that names [voicesToGet] for [language], or asks for its voices
-  /// in the app where there are none to name.
-  String downloadStep(L l, String language) {
-    final voices = voicesToGet(language);
+  /// Those of [voicesToGet] that none of the [installed] voices is. The engine
+  /// may name a voice by more than its download list does: "Northern English"
+  /// is `en|tts-piper-en-gb-northern-english-male-medium|…`. So a voice counts
+  /// as there when its words stand together in an installed one's name.
+  List<String> missingVoices(String language, List<String> installed) {
+    String words(String name) => ' ${name.toLowerCase().split(RegExp('[^a-z0-9]+')).join(' ')} ';
+    final have = installed.map(words).toList();
+    return [
+      for (final voice in voicesToGet(language))
+        if (!have.any((name) => name.contains(words(voice)))) voice,
+    ];
+  }
+
+  /// A step that names the [missingVoices] for [language], or asks for its
+  /// voices in the app where there are none to name.
+  String downloadStep(L l, String language, List<String> installed) {
+    final voices = missingVoices(language, installed);
     return voices.isEmpty ? l.speechStepVoicesInApp : l.speechStepNamedVoices(voices.join(', '));
   }
 

@@ -529,7 +529,13 @@ class MissionPack {
   final Map<String, Map<String, String>> translations;
 
   /// This pack with [translations] for [language] added, replacing any it had.
-  MissionPack withTranslations(String language, Map<String, String> strings) => MissionPack(
+  MissionPack withTranslations(String language, Map<String, String> strings) =>
+      _with(translations: {...translations, language: strings});
+
+  /// This pack with its characters sounding as [voices] describes them.
+  MissionPack withVoices(Map<String, VoiceProfile> voices) => _with(voices: voices);
+
+  MissionPack _with({Map<String, Map<String, String>>? translations, Map<String, VoiceProfile>? voices}) => MissionPack(
     id: id,
     title: title,
     tagline: tagline,
@@ -537,11 +543,11 @@ class MissionPack {
     author: author,
     signals: signals,
     season: season,
-    translations: {...translations, language: strings},
+    translations: translations ?? this.translations,
     themeId: themeId,
     ownTheme: ownTheme,
-    language: this.language,
-    voices: voices,
+    language: language,
+    voices: voices ?? this.voices,
   );
 
   /// The colours a pack asks to be drawn in while it is selected: a theme it

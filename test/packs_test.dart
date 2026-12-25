@@ -295,7 +295,7 @@ void main() {
       // Saving the profile is real file I/O, resumed inside the fake zone
       // (CLAUDE.md, "Test traps"): let real time pass and flush, until it lands.
       Future<void> settle(bool Function() done) async {
-        for (var i = 0; i < 20 && !done(); i++) {
+        for (var i = 0; i < 200 && !done(); i++) {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
           await tester.pump();
         }

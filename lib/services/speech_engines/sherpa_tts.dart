@@ -24,6 +24,9 @@ class SherpaTts extends SpeechEngine {
   String about(L l) => l.speechAboutSherpa;
 
   @override
+  String notice(L l) => l.speechNoticeSherpa;
+
+  @override
   List<String> steps(L l, String language, {List<String> installed = const []}) => [l.speechStepSherpa];
 
   @override

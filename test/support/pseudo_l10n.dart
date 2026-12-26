@@ -2508,6 +2508,18 @@ class PseudoL extends L {
   String get speechNotNow => pseudo(_en.speechNotNow);
 
   @override
+  String get speechNoticeUnknown => pseudo(_en.speechNoticeUnknown);
+
+  @override
+  String get speechNoticeSherpa => pseudo(_en.speechNoticeSherpa);
+
+  @override
+  String get speechSeeOptions => pseudo(_en.speechSeeOptions);
+
+  @override
+  String get speechKeepEngine => pseudo(_en.speechKeepEngine);
+
+  @override
   String get speechHearVoices => pseudo(_en.speechHearVoices);
 
   @override

@@ -4109,7 +4109,23 @@
   },
   "speechNotNow": "Not now",
   "@speechNotNow": {
-    "description": "Launch alert button: dismisses this speech problem for good; Settings still shows it."
+    "description": "Launch alert button: dismisses this speech problem until the speech engine changes; Settings still shows it."
+  },
+  "speechNoticeUnknown": "Your speech engine works, but we don't know its voices, so your characters may not get fitting ones. See the engines we recommend, or send us its voice names.",
+  "@speechNoticeUnknown": {
+    "description": "Launch alert, shown once per change of speech engine: the engine works, but the app has no details for it. Its buttons are speechSeeOptions and speechKeepEngine."
+  },
+  "speechNoticeSherpa": "SherpaTTS has one voice per language, so all your characters share it and differ only in pitch and pace. For more voices, see the engines we recommend.",
+  "@speechNoticeSherpa": {
+    "description": "Launch alert, shown once per change of speech engine. SherpaTTS is an app name. Its buttons are speechSeeOptions and speechKeepEngine."
+  },
+  "speechSeeOptions": "See options",
+  "@speechSeeOptions": {
+    "description": "Launch alert button under speechNoticeUnknown and speechNoticeSherpa: opens the Speech engine page."
+  },
+  "speechKeepEngine": "Keep this one",
+  "@speechKeepEngine": {
+    "description": "Launch alert button under speechNoticeUnknown and speechNoticeSherpa: closes it and keeps using this speech engine."
   },
   "speechHearVoices": "Hear the voices",
   "@speechHearVoices": {

@@ -227,6 +227,66 @@ void main() {
       expect(state.speechNoticeDue?.problem, SpeechProblem.noVoice);
     });
 
+    test('an engine that works but limits the voices is raised once, and again after a change of engine', () async {
+      const unknown = 'com.example.tts';
+      var engine = unknown;
+      final (:state, narrator: _) = withSpeech((l) => status(engine: engine, language: l));
+      Future<void> use(String next) {
+        engine = next;
+        return state.checkSpeech(again: true);
+      }
+
+      await state.load();
+      expect(state.speechStatus?.problem, isNull);
+      expect(state.speechNoticeDue?.package, unknown);
+      await state.dismissSpeechNotice();
+      await state.checkSpeech(again: true);
+      expect(state.speechNoticeDue, isNull);
+
+      await use(sherpa);
+      expect(state.speechNoticeDue?.package, sherpa);
+      await state.dismissSpeechNotice();
+
+      for (final known in [offlineTranslator, const RhVoice().package, const GoogleSpeech().package]) {
+        await use(known);
+        expect(state.speechNoticeDue, isNull, reason: known);
+      }
+      await use(unknown);
+      expect(state.speechNoticeDue?.package, unknown, reason: 'back on an engine used before');
+      expect(state.profile.speechEngine, unknown);
+    });
+
+    test('a problem comes up before the engine notice', () async {
+      final (:state, narrator: _) = withSpeech((l) => status(engine: sherpa, voices: 1, language: l, honoursRate: false));
+      await state.load();
+      expect(state.speechNoticeDue?.noticeKey, 'pitchIgnored');
+    });
+
+    test('a notice dismissed before engines were recorded stays dismissed', () async {
+      final (:state, narrator: _) = withSpeech((l) => status(engine: sherpa, voices: 1, language: l, honoursRate: false));
+      await state.profiles.save(const Profile(speechNoticesDismissed: ['pitchIgnored']));
+      await state.load();
+      expect(state.profile.speechEngine, sherpa);
+      expect(state.speechNoticeDue, isNull);
+    });
+
+    test('an engine missing for one check is not a change', () async {
+      String? engine = sherpa;
+      final (:state, narrator: _) = withSpeech(
+        (l) => engine == null
+            ? SpeechStatus.of(engine: null, engines: const [], language: l, voices: 0, englishVoices: 0)
+            : status(engine: engine, language: l),
+      );
+      await state.load();
+      await state.dismissSpeechNotice();
+      engine = null;
+      await state.checkSpeech(again: true);
+      expect(state.speechNoticeDue?.problem, SpeechProblem.noEngine);
+      engine = sherpa;
+      await state.checkSpeech(again: true);
+      expect(state.speechNoticeDue, isNull);
+    });
+
     test('checks the interface language, and again when it changes', () async {
       final asked = <String>[];
       final (:state, narrator: _) = withSpeech((l) {
@@ -250,6 +310,8 @@ void main() {
       final profile = Profile.fromJson(const Profile(speechNoticesDismissed: ['englishOnly:es']).toJson());
       expect(profile.speechNoticesDismissed, ['englishOnly:es']);
       expect(Profile.fromJson(const {}).speechNoticesDismissed, isEmpty);
+      expect(Profile.fromJson(const Profile(speechEngine: 'a.b').toJson()).speechEngine, 'a.b');
+      expect(Profile.fromJson(const {}).speechEngine, isNull);
     });
   });
 
@@ -324,6 +386,7 @@ void main() {
       String? notesSeen,
       Widget home = const HomeShell(),
       FakeNarrator? narrator,
+      bool settle = true,
     }) async {
       final state = AppState(
         profiles: ProfileRepository(root),
@@ -353,6 +416,7 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
+      if (settle) await tester.pump(SpeechNotice.settle);
       return state;
     }
 
@@ -372,6 +436,34 @@ void main() {
       expect(find.text(l.speechPitchIgnored('SherpaTTS')), findsOneWidget);
       await tap(tester, l.speechNotNow.toUpperCase());
       expect(find.text(l.speechPitchIgnored('SherpaTTS')), findsNothing);
+      expect(state.profile.speechNoticesDismissed, ['pitchIgnored']);
+    });
+
+    testWidgets('an engine the app does not know is raised with its options', (tester) async {
+      final state = await boot(tester, (language) => status(engine: 'com.example.tts', language: language));
+      expect(find.text(l.speechNoticeUnknown), findsOneWidget);
+      expect(find.text(l.speechKeepEngine.toUpperCase()), findsOneWidget);
+      await tap(tester, l.speechSeeOptions.toUpperCase());
+      expect(find.text(l.speechRecommended.toUpperCase()), findsOneWidget);
+      expect(state.profile.speechNoticesDismissed, ['engine:com.example.tts']);
+    });
+
+    testWidgets('a tap already on its way does not answer it, nor one beside it', (tester) async {
+      final state = await boot(tester, pitchIgnored, settle: false);
+      final notice = find.text(l.speechPitchIgnored('SherpaTTS'));
+      await tester.tap(find.text(l.speechNotNow.toUpperCase()), warnIfMissed: false);
+      await tester.binding.handlePopRoute();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(notice, findsOneWidget);
+
+      await tester.pump(SpeechNotice.settle);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(notice, findsOneWidget);
+      expect(state.profile.speechNoticesDismissed, isEmpty);
+
+      await tap(tester, l.speechNotNow.toUpperCase());
+      expect(notice, findsNothing);
       expect(state.profile.speechNoticesDismissed, ['pitchIgnored']);
     });
 

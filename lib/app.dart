@@ -132,7 +132,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, RouteAware {
   int _index = 0;
 
-  // The release notes, and after them a speech problem, pop up over the home
+  // The release notes, and after them a speech notice, pop up over the home
   // screen and nothing else: not over a run, a dialog, or THE WIRE opened by
   // the notification that launched the app, and not while a killed run waits
   // to be kept or discarded. Whatever is in the way, they wait and are offered
@@ -154,7 +154,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Rout
       });
       return;
     }
-    // A speech problem the runner has not answered yet waits behind the notes
+    // A speech notice the runner has not answered yet waits behind the notes
     // and comes up the same way.
     if (state.speechNoticeDue case final status?) {
       _notesOpen = true;

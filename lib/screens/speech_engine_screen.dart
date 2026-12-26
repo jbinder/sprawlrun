@@ -339,46 +339,93 @@ class SpeechEngineRow extends StatelessWidget {
   }
 }
 
-/// The launch alert for [status]'s problem: set it up now, or not now. Either
-/// way, and dismissed any other way, it is not raised again; Settings keeps
-/// showing it.
-Future<void> showSpeechNotice(BuildContext context, SpeechStatus status) {
-  final l = L.of(context);
-  final state = context.read<AppState>();
-  final navigator = Navigator.of(context);
-  return showDialog<void>(
-    context: context,
-    builder: (dialog) => Dialog(
-      backgroundColor: Colors.transparent,
-      child: NeonPanel(
-        accent: Cy.amber,
-        lit: true,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l.speechEngine.toUpperCase(), style: CyType.display(size: 16, color: Cy.amber)),
-            const SizedBox(height: 12),
-            Text(speechProblemText(l, status) ?? '', style: CyType.body(size: 14, color: Cy.ink, height: 1.4)),
-            const SizedBox(height: 16),
-            CyberButton(
-              label: l.speechSetUp,
-              dense: true,
-              onPressed: () {
-                Navigator.of(dialog).pop();
-                unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => const SpeechEngineScreen())));
-              },
+/// The launch alert for [status]: its problem, to set up now or not now, or
+/// else its engine's notice, to see the options or keep it. Either way it is
+/// not raised again until the runner changes engine; Settings keeps showing it.
+///
+/// The check behind it takes a moment, so it can land under a finger already on
+/// its way to the home screen. Hence a tap beside it does nothing, and it takes
+/// no answer at all until [SpeechNotice.settle] has passed.
+Future<void> showSpeechNotice(BuildContext context, SpeechStatus status) => showDialog<void>(
+  context: context,
+  barrierDismissible: false,
+  builder: (_) => SpeechNotice(status),
+).whenComplete(context.read<AppState>().dismissSpeechNotice);
+
+/// What [showSpeechNotice] shows.
+class SpeechNotice extends StatefulWidget {
+  const SpeechNotice(this.status, {super.key});
+
+  final SpeechStatus status;
+
+  /// How long it is on screen before it can be answered.
+  static const settle = Duration(milliseconds: 800);
+
+  @override
+  State<SpeechNotice> createState() => _SpeechNoticeState();
+}
+
+class _SpeechNoticeState extends State<SpeechNotice> {
+  bool _settled = false;
+  late final Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(SpeechNotice.settle, () => setState(() => _settled = true));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final problem = speechProblemText(l, widget.status);
+    final navigator = Navigator.of(context);
+    return PopScope(
+      canPop: _settled,
+      child: AbsorbPointer(
+        absorbing: !_settled,
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          child: NeonPanel(
+            accent: Cy.amber,
+            lit: true,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.speechEngine.toUpperCase(), style: CyType.display(size: 16, color: Cy.amber)),
+                const SizedBox(height: 12),
+                Text(
+                  problem ?? widget.status.engine.notice(l) ?? '',
+                  style: CyType.body(size: 14, color: Cy.ink, height: 1.4),
+                ),
+                const SizedBox(height: 16),
+                CyberButton(
+                  label: problem == null ? l.speechSeeOptions : l.speechSetUp,
+                  dense: true,
+                  onPressed: () {
+                    navigator.pop();
+                    unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => const SpeechEngineScreen())));
+                  },
+                ),
+                const SizedBox(height: 10),
+                CyberButton(
+                  label: problem == null ? l.speechKeepEngine : l.speechNotNow,
+                  style: CyberButtonStyle.ghost,
+                  dense: true,
+                  onPressed: navigator.pop,
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
-            CyberButton(
-              label: l.speechNotNow,
-              style: CyberButtonStyle.ghost,
-              dense: true,
-              onPressed: () => Navigator.of(dialog).pop(),
-            ),
-          ],
+          ),
         ),
       ),
-    ),
-  ).whenComplete(state.dismissSpeechNotice);
+    );
+  }
 }

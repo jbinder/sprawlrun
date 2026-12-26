@@ -27,6 +27,11 @@ abstract class SpeechEngine {
   /// What it offers, in a line, for the list of recommended engines.
   String about(L l) => '';
 
+  /// What to tell a runner once when they start using it, though it works: that
+  /// it cannot give each character a voice of their own, and better ones can.
+  /// Null for an engine that can.
+  String? notice(L l) => null;
+
   /// What to do in it, step by step, so that it speaks [language] (the app's)
   /// with as many voices as it can. [installed] are the voices it has, by name.
   List<String> steps(L l, String language, {List<String> installed = const []}) => const [];
@@ -104,4 +109,7 @@ class UnknownEngine extends SpeechEngine {
 
   @override
   Uri? get store => null;
+
+  @override
+  String notice(L l) => l.speechNoticeUnknown;
 }

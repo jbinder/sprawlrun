@@ -68,8 +68,9 @@ class SpeechStatus {
 
   /// What a dismissed notice is remembered by: the problem, and the language
   /// it was about, so a runner who switches language hears about it again.
+  /// Without a problem, the engine, where it has a [SpeechEngine.notice].
   String? get noticeKey => switch (problem) {
-    null => null,
+    null => engine.notice(l10n) == null ? null : 'engine:$package',
     SpeechProblem.noEngine || SpeechProblem.pitchIgnored => problem!.name,
     final p => '${p.name}:$language',
   };

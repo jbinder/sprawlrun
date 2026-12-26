@@ -227,6 +227,7 @@ class Profile {
     this.folderRandom = false,
     this.songsLeftOut = const [],
     this.speechNoticesDismissed = const [],
+    this.speechEngine,
     this.packsShelved = const [],
     this.seasonalEvents = true,
     this.theme = 'neon',
@@ -377,10 +378,14 @@ class Profile {
   /// than what is in, so that a song added later is in without asking.
   final List<String> songsLeftOut;
 
-  /// The speech problems the runner said "not now" to at launch, by
-  /// `SpeechStatus.noticeKey`; each is not raised again. Settings still shows
-  /// them.
+  /// The speech notices the runner dismissed at launch, by
+  /// `SpeechStatus.noticeKey`; each is not raised again until they change
+  /// engine. Settings still shows them.
   final List<String> speechNoticesDismissed;
+
+  /// The package of the speech engine at the last check, to notice a change,
+  /// or null before the first.
+  final String? speechEngine;
 
   /// Mission packs taken off OPS: not offered, not selected, sending no
   /// signals. Their missions still resolve, so old runs keep their titles,
@@ -501,6 +506,7 @@ class Profile {
     bool? folderRandom,
     List<String>? songsLeftOut,
     List<String>? speechNoticesDismissed,
+    String? speechEngine,
     List<String>? packsShelved,
     bool? seasonalEvents,
     String? theme,
@@ -547,6 +553,7 @@ class Profile {
     folderRandom: folderRandom ?? this.folderRandom,
     songsLeftOut: songsLeftOut ?? this.songsLeftOut,
     speechNoticesDismissed: speechNoticesDismissed ?? this.speechNoticesDismissed,
+    speechEngine: speechEngine ?? this.speechEngine,
     packsShelved: packsShelved ?? this.packsShelved,
     seasonalEvents: seasonalEvents ?? this.seasonalEvents,
     theme: theme ?? this.theme,
@@ -597,6 +604,7 @@ class Profile {
     'folderRandom': folderRandom,
     if (songsLeftOut.isNotEmpty) 'songsLeftOut': songsLeftOut,
     if (speechNoticesDismissed.isNotEmpty) 'speechNoticesDismissed': speechNoticesDismissed,
+    'speechEngine': ?speechEngine,
     if (packsShelved.isNotEmpty) 'packsShelved': packsShelved,
     'seasonalEvents': seasonalEvents,
     'theme': theme,
@@ -660,6 +668,7 @@ class Profile {
     folderRandom: json['folderRandom'] as bool? ?? false,
     songsLeftOut: [for (final id in json['songsLeftOut'] as List? ?? const []) '$id'],
     speechNoticesDismissed: [for (final key in json['speechNoticesDismissed'] as List? ?? const []) '$key'],
+    speechEngine: json['speechEngine'] as String?,
     packsShelved: [for (final id in json['packsShelved'] as List? ?? const []) '$id'],
     seasonalEvents: json['seasonalEvents'] as bool? ?? true,
     theme: json['theme'] as String? ?? 'neon',

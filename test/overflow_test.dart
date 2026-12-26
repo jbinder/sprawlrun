@@ -399,6 +399,21 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
     );
     await tester.tap(find.text('open'));
     await tester.pump(const Duration(milliseconds: 300));
+    // The notices of engines that work, one after the other.
+    for (final engine in ['com.example.tts', const SherpaTts().package]) {
+      final status = SpeechStatus(package: engine, language: 'en', voices: 1);
+      await pumpShowcase(
+        tester,
+        Builder(
+          builder: (context) => TextButton(onPressed: () => showSpeechNotice(context, status), child: Text(engine)),
+        ),
+        state,
+        delegates: delegates,
+      );
+      await tester.tap(find.text(engine));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(Dialog), findsOneWidget);
+    }
   });
 
   testWidgets('run summary and its reveal', (tester) async {

@@ -113,12 +113,26 @@ class AppState extends ChangeNotifier {
   /// with what the runner changed in other apps: Settings asks that on opening
   /// and on coming back to it.
   Future<void> checkSpeech({bool again = false}) async {
-    speechStatus = await narrator.checkSpeech(locale.languageCode, again: again);
+    final status = await narrator.checkSpeech(locale.languageCode, again: again);
+    speechStatus = status;
+    final before = profile.speechEngine;
+    // No engine is not a change: the same one may be back at the next check.
+    final changed = status.package != null && status.package != before;
+    if (changed) {
+      profile = profile.copyWith(
+        speechEngine: status.package,
+        // Another engine starts afresh, an earlier one included, so its notices
+        // come up again. The first one recorded is not a change of engine.
+        speechNoticesDismissed: before == null ? null : const [],
+      );
+    }
     notifyListeners();
+    if (changed) await profiles.save(profile);
   }
 
-  /// The speech problem to raise at launch, or null: none, voice off, or the
-  /// runner already said "not now" to it.
+  /// The speech status to raise at launch, for its problem or its engine's
+  /// notice, or null: nothing to say, voice off, or already dismissed since the
+  /// runner last changed engine.
   SpeechStatus? get speechNoticeDue {
     final status = speechStatus;
     final key = status?.noticeKey;
@@ -126,7 +140,7 @@ class AppState extends ChangeNotifier {
     return status;
   }
 
-  /// Records "not now" to the notice [speechNoticeDue] gave.
+  /// Records the runner's answer to the notice [speechNoticeDue] gave.
   Future<void> dismissSpeechNotice() async {
     final key = speechStatus?.noticeKey;
     if (key == null || profile.speechNoticesDismissed.contains(key)) return;

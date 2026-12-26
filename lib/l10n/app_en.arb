@@ -3827,6 +3827,22 @@
   "@release0110Achievements": {
     "description": "Release notes for 0.11.0, item 3. Keep it short."
   },
+  "release0120Name": "Full Cast",
+  "@release0120Name": {
+    "description": "Name of version 0.12.0, shown next to its number in Settings and in the what's new popup. Cast as in the actors of a play: every character has a voice."
+  },
+  "release0120Engine": "A Speech engine page in Settings → Audio: see which voices your phone has, get help adding more, and hear every character before you run.",
+  "@release0120Engine": {
+    "description": "Release notes for 0.12.0, item 1. Use the words of speechEngine, settingsTitle and the Audio section. Keep it short."
+  },
+  "release0120Characters": "Characters sound more like themselves with Offline Translator and RHVoice, and keep their voice from story to story. Hard to tell apart? Turn on “Announce who is speaking”.",
+  "@release0120Characters": {
+    "description": "Release notes for 0.12.0, item 2. Offline Translator and RHVoice are app names. The quoted text is the switch in Settings → Audio: use its translated label. Keep it short."
+  },
+  "release0120Packs": "Mission packs can now describe how their own characters sound.",
+  "@release0120Packs": {
+    "description": "Release notes for 0.12.0, item 3. Keep it short."
+  },
   "rigTitle": "RIG",
   "@rigTitle": {
     "description": "Title of the screen that gathers everything a runner can make their own: colour themes, sound and music, mission packs. Cyberpunk slang for one's kit. Keep it short."

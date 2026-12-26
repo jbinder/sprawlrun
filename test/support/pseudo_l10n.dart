@@ -2346,6 +2346,18 @@ class PseudoL extends L {
   String get release0110Achievements => pseudo(_en.release0110Achievements);
 
   @override
+  String get release0120Name => pseudo(_en.release0120Name);
+
+  @override
+  String get release0120Engine => pseudo(_en.release0120Engine);
+
+  @override
+  String get release0120Characters => pseudo(_en.release0120Characters);
+
+  @override
+  String get release0120Packs => pseudo(_en.release0120Packs);
+
+  @override
   String get rigTitle => pseudo(_en.rigTitle);
 
   @override

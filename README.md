@@ -251,6 +251,8 @@ its own song, *Dead Letters*, which stays in the library all year.
   your week back against your own target while there is still time to save it
 - Fourteen characters across the packs, each with a synthesised voice of their
   own gender, set apart in pitch and pace and generated on the device
+- A returning character keeps their voice from pack to pack, and a pack of your own
+  can describe how its characters sound
 - Your callsign in the story: now and then a character calls you by it, and you
   can tell the voices how to say it — or keep it out, and you are "runner"
 - Pursuits scaled to your own pace from the last three minutes — or switched off
@@ -305,15 +307,21 @@ its own song, *Dead Letters*, which stays in the library all year.
 - Adjustable speech rate and effects volume; story voice can be silenced
 - Every character can share one voice, told apart by pitch, for better performance;
   the default on Android Go phones
-- The voices come from whichever speech engine the phone is set to. Without Google's,
-  [Offline Translator](https://f-droid.org/packages/dev.davidv.translator/) on F-Droid
-  is a free one with offline voices for many languages; a runner found it lighter and
-  quicker to start than Google's
+- The voices come from whichever speech engine the phone is set to. The app checks it
+  at launch, and Settings → Audio → Speech engine shows what is missing, how to set it
+  up, and lets you hear every character
+- Recommended without Google's:
+  [Offline Translator](https://f-droid.org/packages/dev.davidv.translator/) on F-Droid,
+  free, with the most and most varied offline voices; RHVoice and SherpaTTS work too
+- An engine the app does not know still works, and you can send in its voice names from
+  the same page
+- A system voice can announce who is speaking at each change of character; on by default
+  where they share one voice
 
 **Language**
 - English and Spanish, following the phone's language or picked in Settings; the
   split readout is spoken in it too
-- The story too: all three campaigns are in Spanish, and a community pack can carry
+- The story too: all four packs are in Spanish, and a community pack can carry
   its own translations. A mission switches language only when all of it is
   translated, so a scene never changes language partway through
 - A community pack can be written in any language: it names it, and its lines are

@@ -1,0 +1,7 @@
+La nueva página Motor de voz, en Ajustes → Audio, muestra qué voces tiene tu teléfono, te ayuda a añadir más y te deja escuchar a cada personaje antes de correr.
+
+Los personajes suenan más como ellos mismos con Offline Translator y RHVoice, y conservan su voz entre historias. Una voz del sistema puede anunciar quién habla.
+
+Los paquetes de misiones pueden describir cómo suenan sus personajes.
+
+Corregido: la primera y la última línea de la transcripción se leen bien.

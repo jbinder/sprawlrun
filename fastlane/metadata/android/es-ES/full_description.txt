@@ -37,6 +37,8 @@ Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de tem
 - 20 misiones, ocho temas de color y editor integrado.
 - Eventos de temporada en Halloween y Navidad, con operaciones propias; se pueden desactivar.
 - Avisos de distancia, parciales y tiempo total.
+- Página Motor de voz: mira qué voces tiene tu teléfono, recibe ayuda para añadir más y escucha a cada personaje antes de correr.
+- Una voz del sistema puede anunciar quién habla.
 - Tu alias en la historia, con la pronunciación que elijas, o sin él.
 - Música dinámica y archivos propios.
 - Controles de carrera desde la notificación y opción de reanudar.
@@ -47,6 +49,7 @@ Ocho temas de color, cuatro de la comunidad, o crea el tuyo con el editor de tem
 - Conteo opcional de pasos y cadencia; estimación de distancia si falla el GPS o en caminadora.
 - 60 entradas de códice desbloqueadas durante la historia.
 - EQUIPO: importa, exporta y edita temas, canciones y misiones propias en JSON, y escucha una canción antes de elegirla.
+- Tus paquetes de misiones pueden describir cómo suenan sus personajes.
 - Aparta los paquetes que ya no uses sin perder su progreso.
 - Exportación e importación de todos tus datos.
 - Registro GPS, reproducción de rutas y exportación GPX para OsmAnd.
@@ -62,6 +65,6 @@ Android podría copiar los datos a Google si activaste las copias de seguridad d
 
 **VOCES**
 
-Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. RHVoice, eSpeak NG u Offline Translator habilitan las voces. Los recordatorios y señales ambientales nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
+Los diálogos requieren un motor de texto a voz. Sin uno, la app muestra el texto y conserva los efectos de sonido. Offline Translator (recomendado, con más voces), RHVoice, SherpaTTS o eSpeak NG habilitan las voces, y Ajustes → Audio → Motor de voz muestra qué falta y cómo configurarlo. Los recordatorios y señales ambientales nunca se leen en voz alta. Para un mejor rendimiento, en Ajustes → Audio todos los personajes pueden hablar con una sola voz, distinguidos por el tono, y las frases empiezan antes.
 
 Software libre con licencia MIT. La música, los efectos y el arte se generan con código del repositorio.

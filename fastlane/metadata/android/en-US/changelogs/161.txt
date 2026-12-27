@@ -1,0 +1,7 @@
+A Speech engine page in Settings → Audio shows which voices your phone has, helps you add more, and lets you hear every character before you run.
+
+Characters sound more like themselves with Offline Translator and RHVoice, and keep their voice from story to story. A system voice can announce who is speaking.
+
+Mission packs can now describe how their own characters sound.
+
+Fixed: the first and newest lines of the run transcript stay readable.

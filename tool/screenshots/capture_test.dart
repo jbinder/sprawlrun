@@ -43,11 +43,14 @@ import 'package:sprawl_run/models/profile.dart';
 import 'package:sprawl_run/screens/run_screen.dart';
 import 'package:sprawl_run/screens/song_library_screen.dart';
 import 'package:sprawl_run/screens/run_summary_screen.dart';
+import 'package:sprawl_run/screens/speech_engine_screen.dart';
 import 'package:sprawl_run/screens/theme_editor_screen.dart';
 import 'package:sprawl_run/screens/themes_screen.dart';
 import 'package:sprawl_run/theme/theme_draft.dart';
 import 'package:sprawl_run/services/music_player.dart';
 import 'package:sprawl_run/services/run_engine.dart';
+import 'package:sprawl_run/services/speech_check.dart';
+import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
 import 'package:sprawl_run/state/app_state.dart';
 import 'package:sprawl_run/widgets/unlock_reveal.dart';
 
@@ -128,6 +131,7 @@ const Map<String, int> _storeOrder = {
   'theme-editor': 9,
   'song-library': 10,
   'themes': 11,
+  'speech-engine': 12,
 };
 
 void main() {
@@ -175,6 +179,19 @@ void _shots() {
     final state = await seedShowcase(tester, language: _storyLanguage);
     await _pump(tester, const ThemesScreen(), state);
     await _shoot(tester, 'themes');
+  });
+
+  testWidgets('speech engine', (tester) async {
+    final state = await seedShowcase(tester, language: _storyLanguage);
+    // With every voice the page would name installed, so it has nothing to ask.
+    const engine = OfflineTranslator();
+    (state.narrator as FakeNarrator).speech = (language) {
+      final voices = engine.voicesToGet(language);
+      return SpeechStatus(package: engine.package, language: language, voices: voices.length, voiceNames: voices);
+    };
+    await tester.runAsync(() => state.checkSpeech());
+    await _pump(tester, const SpeechEngineScreen(), state);
+    await _shoot(tester, 'speech-engine');
   });
 
   testWidgets('mission brief', (tester) async {

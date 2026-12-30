@@ -490,15 +490,14 @@ class RunEngine extends ChangeNotifier {
   /// it has — then runs again any pursuit the phone cut short.
   void _announceResume(ChaseSpec? pendingChase) {
     _beatPlaying = true;
+    final chase = profile.chasesEnabled ? pendingChase : null;
     unawaited(
       narrator
-          .speakBeat([StoryLine(speaker: 'SYSTEM', text: l10n.spokenRunResumed, language: l10n.localeName)])
+          .speakBeat([_systemLine(l10n.spokenRunResumed), if (chase != null) _chaseWarning(chase)])
           .whenComplete(() {
             _beatPlaying = false;
             _lastBeatEndedAt = _now();
-            if (pendingChase != null && profile.chasesEnabled && phase == RunPhase.running) {
-              _startChase(pendingChase);
-            }
+            _startChase(chase);
             notifyListeners();
           }),
     );
@@ -981,11 +980,7 @@ class RunEngine extends ChangeNotifier {
     _spokenSplitAt = _lastSplitAt;
     unawaited(
       narrator.speakBeat([
-        StoryLine(
-          speaker: 'SYSTEM',
-          text: SplitReadout.line(count: count, metric: metric, splitSeconds: split, totalSeconds: total),
-          language: l10n.localeName,
-        ),
+        _systemLine(SplitReadout.line(count: count, metric: metric, splitSeconds: split, totalSeconds: total)),
       ]),
     );
   }
@@ -1062,16 +1057,14 @@ class RunEngine extends ChangeNotifier {
       if (entry != null) {
         lines = [
           ...lines,
-          StoryLine(
-            speaker: 'SYSTEM',
-            text: l10n.spokenIntelIntercepted(entry.title),
-            language: l10n.localeName,
-            sfxBefore: 'unlock',
-            pauseAfterMs: 120,
-          ),
+          _systemLine(l10n.spokenIntelIntercepted(entry.title), sfxBefore: 'unlock', pauseAfterMs: 120),
         ];
       }
     }
+    // Said inside the transmission too, so the clock can start the moment the
+    // runner has been told: none of the pursuit is lost to its own warning.
+    final chase = profile.chasesEnabled ? beat.chase : null;
+    if (chase != null) lines = [...lines, _chaseWarning(chase)];
     _events.add(BeatEvent(beat));
 
     unawaited(
@@ -1079,18 +1072,37 @@ class RunEngine extends ChangeNotifier {
         _beatPlaying = false;
         _lastBeatEndedAt = _now();
         currentBeat = null;
-        final chase = beat.chase;
-        if (chase != null && profile.chasesEnabled && phase == RunPhase.running) {
-          _startChase(chase);
-        }
+        _startChase(chase);
         notifyListeners();
       }),
     );
   }
 
+  /// A line the app itself says during a run, in the interface language.
+  StoryLine _systemLine(String text, {String? sfxBefore, int pauseAfterMs = 260}) => StoryLine(
+    speaker: 'SYSTEM',
+    text: text,
+    language: l10n.localeName,
+    sfxBefore: sfxBefore,
+    pauseAfterMs: pauseAfterMs,
+  );
+
   // -- chases ---------------------------------------------------------------
 
-  void _startChase(ChaseSpec spec) {
+  /// Says plainly that a pursuit is starting and how long it lasts. The pack's
+  /// own line before it may only hint at one. The pursuer is not named: names
+  /// are written for the screen ("GRIMWALD // TOTAL"), not for the ear.
+  StoryLine _chaseWarning(ChaseSpec spec) {
+    final seconds = spec.duration.inSeconds;
+    final duration = seconds % 60 == 0 ? l10n.spokenMinutes(seconds ~/ 60) : l10n.spokenSeconds(seconds);
+    return _systemLine(l10n.spokenPursuitStart(duration), sfxBefore: 'chase_start');
+  }
+
+  /// Opens the pursuit [_chaseWarning] has just announced, if there is one. A
+  /// run paused during the warning still gets it: the clock stands still until
+  /// the run goes on.
+  void _startChase(ChaseSpec? spec) {
+    if (spec == null || !profile.chasesEnabled || phase == RunPhase.finished) return;
     final baseline = _baselineSpeed();
     final chase = ActiveChase(
       spec: spec,
@@ -1101,7 +1113,6 @@ class RunEngine extends ChangeNotifier {
     activeChase = chase;
     chasesTotal++;
     _log(StoryEventKind.chaseStarted, ref: spec.pursuer);
-    unawaited(narrator.sfx('chase_start'));
     _cueMusic(_musicDirector?.setChasing(true), MusicCause.chase);
     _events.add(ChaseStarted(chase));
     notifyListeners();
@@ -1119,20 +1130,25 @@ class RunEngine extends ChangeNotifier {
     if (escaped) chasesEvaded++;
 
     _log(StoryEventKind.chaseEnded, ref: chase.spec.pursuer, escaped: escaped);
-    unawaited(narrator.sfx(escaped ? 'chase_clear' : 'chase_failed'));
     _events.add(ChaseEnded(escaped, chase.spec.pursuer));
 
-    final lines = (escaped ? chase.spec.escapedLines : chase.spec.caughtLines).map(profile.address).toList();
-    if (lines.isNotEmpty) {
-      _beatPlaying = true;
-      unawaited(
-        narrator.speakBeat(lines).whenComplete(() {
-          _beatPlaying = false;
-          _lastBeatEndedAt = _now();
-          notifyListeners();
-        }),
-      );
-    }
+    // The outcome first, then what the story makes of it. Its sound rides with
+    // the line: played on its own, the comm-open would cut it off.
+    final lines = [
+      _systemLine(
+        escaped ? l10n.spokenPursuitEscaped : l10n.spokenPursuitCaught,
+        sfxBefore: escaped ? 'chase_clear' : 'chase_failed',
+      ),
+      ...(escaped ? chase.spec.escapedLines : chase.spec.caughtLines).map(profile.address),
+    ];
+    _beatPlaying = true;
+    unawaited(
+      narrator.speakBeat(lines).whenComplete(() {
+        _beatPlaying = false;
+        _lastBeatEndedAt = _now();
+        notifyListeners();
+      }),
+    );
     notifyListeners();
   }
 

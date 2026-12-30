@@ -2046,6 +2046,15 @@ class PseudoL extends L {
   String spokenIntelIntercepted(String title) => pseudo(_en.spokenIntelIntercepted(title));
 
   @override
+  String spokenPursuitStart(String duration) => pseudo(_en.spokenPursuitStart(duration));
+
+  @override
+  String get spokenPursuitEscaped => pseudo(_en.spokenPursuitEscaped);
+
+  @override
+  String get spokenPursuitCaught => pseudo(_en.spokenPursuitCaught);
+
+  @override
   String get channelReminders => pseudo(_en.channelReminders);
 
   @override

@@ -3271,6 +3271,23 @@
       }
     }
   },
+  "spokenPursuitStart": "Pursuit. Push hard for {duration}.",
+  "@spokenPursuitStart": {
+    "description": "SPOKEN ALOUD by the speech engine during a run or a walk, right before a pursuit's clock starts. duration is spokenSeconds or spokenMinutes, e.g. \"75 seconds\". Write it for the ear, and so that it suits walkers too.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenPursuitEscaped": "Pursuit over. You got away.",
+  "@spokenPursuitEscaped": {
+    "description": "SPOKEN ALOUD by the speech engine during a run, when the runner has escaped a pursuit. A character comments on it afterwards. Write it for the ear."
+  },
+  "spokenPursuitCaught": "Pursuit over. You were caught.",
+  "@spokenPursuitCaught": {
+    "description": "SPOKEN ALOUD by the speech engine during a run, when the pursuers have caught the runner. The run carries on. Write it for the ear."
+  },
   "channelReminders": "Reminders",
   "@channelReminders": {
     "description": "Android notification channel name, shown in the system's notification settings. Must match the Android strings file."
@@ -3466,7 +3483,7 @@
   },
   "spokenSeconds": "{seconds, plural, =1{1 second} other{{seconds} seconds}}",
   "@spokenSeconds": {
-    "description": "SPOKEN ALOUD by the speech engine during a run, so write it for the ear. A duration under a minute.",
+    "description": "SPOKEN ALOUD by the speech engine during a run, so write it for the ear. A duration in seconds, usually under a minute; a pursuit's can be longer, e.g. 75.",
     "placeholders": {
       "seconds": {
         "type": "int"

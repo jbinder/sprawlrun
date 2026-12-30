@@ -258,7 +258,7 @@ not need to add them.
 ### Chase
 
 Attaching a `chase` to a beat opens a timed pursuit as soon as the beat's lines
-finish.
+finish and the app has announced it.
 
 ```jsonc
 {
@@ -275,6 +275,11 @@ the window, where `baseline` is *their own* speed over the preceding three
 minutes. A chase is therefore equally hard for a 7:00/km jogger and a 4:00/km
 racer, and impossible for neither. `paceFactor` between 1.1 and 1.25 is a real
 effort without being a sprint.
+
+The app announces every chase itself: the system voice says that it starts and how
+long it lasts, the clock runs from there, and at the end it says whether the
+runner got away before your `escaped` or `caught` lines play. Your lines need not
+explain any of that, so let them react to it.
 
 Chases can be turned off entirely in Settings; a mission with all its chases
 disabled still plays every line.

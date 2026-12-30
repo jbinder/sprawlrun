@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprawl_run/audio/song.dart';
@@ -820,7 +822,10 @@ void main() {
         expect(h.engine.chasesEvaded, 1);
         expect(h.engine.chasesTotal, 1);
         expect(h.narrator.spokenText, contains('escaped'));
-        expect(h.narrator.sfxPlayed, contains('chase_clear'));
+        final ending = h.narrator.beats.singleWhere((b) => b.first.text.startsWith('Pursuit over'));
+        expect(ending.map((l) => l.text), ['Pursuit over. You got away.', 'escaped'], reason: 'the outcome, then the story');
+        expect(ending.first.speaker, 'SYSTEM');
+        expect(ending.first.sfxBefore, 'chase_clear', reason: 'with the line, or the comm-open cuts it off');
       });
     });
 
@@ -871,7 +876,9 @@ void main() {
         expect(h.engine.chasesEvaded, 0);
         expect(h.engine.chasesTotal, 1);
         expect(h.narrator.spokenText, contains('caught'));
-        expect(h.narrator.sfxPlayed, contains('chase_failed'));
+        final ending = h.narrator.beats.singleWhere((b) => b.first.text.startsWith('Pursuit over'));
+        expect(ending.map((l) => l.text), ['Pursuit over. You were caught.', 'caught']);
+        expect(ending.first.sfxBefore, 'chase_failed');
       });
     });
 
@@ -911,6 +918,83 @@ void main() {
         h.steady(300, 3.0);
         expect(h.engine.activeChase, isNull);
         expect(h.engine.chasesTotal, 0);
+        expect(h.narrator.spokenText, ['line for b0'], reason: 'a pursuit that will not come is not announced');
+      });
+    });
+
+    group('the announcement', () {
+      Harness opening(FakeAsync fake, {int seconds = 75, Profile profile = const Profile()}) => Harness(
+        fake,
+        mission: missionWith([beat('b0', fraction: 0.0, chase: chase(seconds: seconds))]),
+        goal: RunGoal.seconds(1200),
+        profile: profile,
+      )..begin();
+
+      test('closes the transmission, and the clock starts only once it has been said', () {
+        fakeAsync((fake) {
+          final h = opening(fake);
+          fake.elapse(const Duration(seconds: 3)); // the story line and half the warning
+          final lines = h.narrator.beats.single;
+          expect(lines.map((l) => l.text), ['line for b0', 'Pursuit. Push hard for 75 seconds.']);
+          expect(lines.last.speaker, 'SYSTEM');
+          expect(lines.last.sfxBefore, 'chase_start');
+          expect(h.engine.activeChase, isNull);
+
+          fake.elapse(const Duration(seconds: 2));
+          expect(h.engine.activeChase!.startedAtElapsed, greaterThanOrEqualTo(4));
+          h.die();
+        });
+      });
+
+      test('gives whole minutes as minutes', () {
+        for (final (seconds, said) in [(60, '1 minute'), (90, '90 seconds'), (120, '2 minutes')]) {
+          fakeAsync((fake) {
+            final h = opening(fake, seconds: seconds);
+            fake.flushMicrotasks();
+            expect(h.narrator.spokenText.last, 'Pursuit. Push hard for $said.');
+            h.die();
+          });
+        }
+      });
+
+      test('a run paused while it is said still gets the pursuit, in full', () {
+        fakeAsync((fake) {
+          final h = opening(fake);
+          fake.elapse(const Duration(seconds: 3));
+          h.engine.pause();
+          fake.elapse(const Duration(minutes: 5));
+          expect(h.engine.activeChase, isNotNull);
+          h.engine.resume();
+          h.steady(60, 3.0);
+          expect(h.engine.activeChase, isNotNull, reason: 'the pause is not pursuit time');
+          h.steady(20, 3.0);
+          expect(h.engine.activeChase, isNull);
+          h.die();
+        });
+      });
+
+      test('a run ended while it is said opens no pursuit', () {
+        fakeAsync((fake) {
+          final h = opening(fake);
+          fake.elapse(const Duration(seconds: 3));
+          unawaited(h.engine.finish());
+          fake.elapse(const Duration(seconds: 10));
+          expect(h.engine.chasesTotal, 0);
+        });
+      });
+
+      test('says how it ended even when the pack has nothing to add', () {
+        fakeAsync((fake) {
+          const silent = ChaseSpec(duration: Duration(seconds: 30), paceFactor: 0.1);
+          final h = Harness(
+            fake,
+            mission: missionWith([beat('b0', fraction: 0.0, chase: silent)]),
+            goal: RunGoal.seconds(1200),
+          )..begin();
+          h.steady(60, 3.0);
+          expect(h.narrator.spokenText.last, 'Pursuit over. You got away.');
+          h.die();
+        });
       });
     });
 
@@ -1039,7 +1123,8 @@ void main() {
 
         final h = Harness(fake, mission: mission, goal: RunGoal.seconds(1200))..resume(saved);
         expect(h.engine.chasesTotal, 0, reason: 'neither escaped nor caught: the phone was');
-        h.steady(3, 3.0); // the resume line ends
+        h.steady(5, 3.0); // the resume line ends, and the pursuit is announced again
+        expect(h.narrator.beats.first.last.text, 'Pursuit. Push hard for 1 minute.');
         expect(h.engine.activeChase, isNotNull, reason: 'the pursuit starts again');
         expect(h.engine.chasesTotal, 1);
 

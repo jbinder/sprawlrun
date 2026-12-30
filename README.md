@@ -255,7 +255,8 @@ its own song, *Dead Letters*, which stays in the library all year.
   can describe how its characters sound
 - Your callsign in the story: now and then a character calls you by it, and you
   can tell the voices how to say it — or keep it out, and you are "runner"
-- Pursuits scaled to your own pace from the last three minutes — or switched off
+- Pursuits scaled to your own pace from the last three minutes, with a voice to tell
+  you when one starts, how long it lasts and whether you got away — or switched off
 - A codex of sixty entries that unlock only once a character has mentioned them
 - Every run keeps a story log; cleared missions open onto a debriefing of every attempt
 - Importable mission packs: pick a JSON file and it appears; import a newer version to

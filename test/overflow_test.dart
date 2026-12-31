@@ -13,6 +13,7 @@ import 'package:sprawl_run/models/mission.dart';
 import 'package:sprawl_run/models/pack_strings.dart';
 import 'package:sprawl_run/models/run_outcome.dart';
 import 'package:sprawl_run/models/run_record.dart';
+import 'package:sprawl_run/models/share_style.dart';
 import 'package:sprawl_run/util/format.dart';
 import 'package:sprawl_run/screens/history_screen.dart';
 import 'package:sprawl_run/screens/mission_brief_screen.dart';
@@ -21,6 +22,7 @@ import 'package:sprawl_run/screens/missions_screen.dart';
 import 'package:sprawl_run/screens/run_detail_screen.dart';
 import 'package:sprawl_run/screens/run_screen.dart';
 import 'package:sprawl_run/screens/run_summary_screen.dart';
+import 'package:sprawl_run/screens/share_screen.dart';
 import 'package:sprawl_run/screens/speech_engine_screen.dart';
 import 'package:sprawl_run/services/speech_check.dart';
 import 'package:sprawl_run/services/speech_engines/speech_engines.dart';
@@ -127,6 +129,34 @@ void _screens(L strings, Map<String, String> Function(MissionPack) story) {
     await tab(tester, l10n.navWall);
     await tab(tester, l10n.navCodex);
   });
+
+  for (final style in ShareStyle.values) {
+    testWidgets('sharing, as ${style.name}', (tester) async {
+      final state = await seed(tester);
+      await tester.runAsync(() => state.updateProfile(state.profile.copyWith(shareStyle: style)));
+      final trace = sampleRoute(seconds: 900, meters: 3100, fastFrom: 428, fastTo: 518);
+      final done = run(
+        at: DateTime(2026, 9, 27, 7),
+        meters: 12345,
+        seconds: 5025,
+        missionId: 'sp01',
+        chasesTotal: 12,
+        chasesEvaded: 10,
+      );
+      await pumpShowcase(tester, ShareScreen.run(done, trace: trace), state, delegates: delegates);
+      await tester.tap(find.byType(Switch).last);
+      await tester.pump();
+      // The longest texts of the wall, which every other one fits inside.
+      int length(AchievementDef a) => a.title.length + a.description.length;
+      final longest = kAchievements.reduce((a, b) => length(a) >= length(b) ? a : b);
+      await pumpShowcase(
+        tester,
+        ShareScreen.achievement(longest, earnedAt: DateTime(2026, 9, 27)),
+        state,
+        delegates: delegates,
+      );
+    });
+  }
 
   testWidgets('home, with the season card and the backup nudge', (tester) async {
     final state = await seed(tester, logicalSize: tall);

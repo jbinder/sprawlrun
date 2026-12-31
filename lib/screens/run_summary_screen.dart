@@ -17,6 +17,7 @@ import '../widgets/step_figures.dart';
 import '../widgets/route_trace.dart';
 import '../widgets/unlock_reveal.dart';
 import '../l10n/l10n.dart';
+import 'share_screen.dart';
 
 /// Post-run debrief: what happened, what it earned, and what it opened up.
 ///
@@ -49,6 +50,9 @@ class _RunSummaryScreenState extends State<RunSummaryScreen> {
     for (final entry in report.codexRecovered) Unlock.codex(entry),
     for (final def in report.newAchievements) Unlock.achievement(def),
   ];
+
+  void _open(Widget screen) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
 
   @override
   Widget build(BuildContext context) {
@@ -388,6 +392,7 @@ class _RunSummaryScreenState extends State<RunSummaryScreen> {
                                 title: def.title,
                                 subtitle:
                                     '${def.tier.label} — ${def.description}',
+                                onShare: () => _open(ShareScreen.achievement(def, earnedAt: record.startedAt)),
                               ),
                           ],
                         ],
@@ -395,12 +400,25 @@ class _RunSummaryScreenState extends State<RunSummaryScreen> {
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
-                      child: CyberButton(
-                        label: L.of(context).returnToOps,
-                        icon: Icons.grid_view_rounded,
-                        onPressed: () => Navigator.of(
-                          context,
-                        ).popUntil((route) => route.isFirst),
+                      child: Column(
+                        children: [
+                          if (record.countsForStats) ...[
+                            CyberButton(
+                              label: L.of(context).shareAsImage,
+                              icon: Icons.image_outlined,
+                              style: CyberButtonStyle.ghost,
+                              onPressed: () => _open(ShareScreen.run(record, trace: record.trace)),
+                            ),
+                            const SizedBox(height: 10),
+                          ],
+                          CyberButton(
+                            label: L.of(context).returnToOps,
+                            icon: Icons.grid_view_rounded,
+                            onPressed: () => Navigator.of(
+                              context,
+                            ).popUntil((route) => route.isFirst),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -537,12 +555,16 @@ class _UnlockRow extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.onShare,
   });
 
   final Color accent;
   final IconData icon;
   final String title;
   final String subtitle;
+
+  /// Opens this unlock as an image to share, where it can be one.
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -576,6 +598,14 @@ class _UnlockRow extends StatelessWidget {
                 ],
               ),
             ),
+            if (onShare != null)
+              IconButton(
+                onPressed: onShare,
+                icon: const Icon(Icons.share_outlined, size: 18),
+                color: Cy.inkDim,
+                visualDensity: VisualDensity.compact,
+                tooltip: L.of(context).shareAsImage,
+              ),
           ],
         ),
       ),

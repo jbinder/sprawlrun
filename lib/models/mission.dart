@@ -83,12 +83,16 @@ class StoryLine {
     packId: packId,
   );
 
+  /// [name] as the runner chose it, or null while it is still the default.
+  static String? chosenName(String name) =>
+      name.trim().isEmpty || name.toUpperCase() == 'RUNNER' ? null : name.trim();
+
   /// This line as played to a runner called [name], said as [spoken], with
   /// every [callsign] filled in. A null [name] — the runner keeps their
   /// callsign out of the story — and the default RUNNER both read [anonymous].
   StoryLine addressTo(String? name, {String? spoken}) {
     if (!text.contains(callsign) && !(original?.contains(callsign) ?? false)) return this;
-    final shown = name == null || name.trim().isEmpty || name.toUpperCase() == 'RUNNER' ? anonymous : name.trim();
+    final shown = (name == null ? null : chosenName(name)) ?? anonymous;
     final said = name != null && spoken != null && spoken.trim().isNotEmpty ? spoken.trim() : shown;
     return StoryLine(
       speaker: speaker,

@@ -34,9 +34,7 @@ class Unlock {
     kicker: l10n.revealAchievementKicker,
     title: def.title,
     body: def.description,
-    // STREET is drawn in dim ink on the wall, where it has to recede behind the
-    // rarer tiers. A reveal in grey would read as nothing happening.
-    accent: def.tier == AchTier.street ? Cy.green : def.tier.color,
+    accent: def.tier.litColor,
     icon: def.category.icon,
     stamp: l10n.revealAchievementStamp,
     tag: def.tier.label,

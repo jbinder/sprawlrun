@@ -28,12 +28,16 @@ class RouteTrace extends StatefulWidget {
     this.accent,
     this.height = 200,
     this.animate = false,
+    this.bare = false,
   });
 
   final List<TracePoint> trace;
   final Color? accent;
   final double height;
   final bool animate;
+
+  /// Only the filament: no panel, border or grid, for drawing over a picture.
+  final bool bare;
 
   /// Long enough to read as a route being retraced, short enough that nobody
   /// waits for it. The whole run is compressed into this, so relative pace is
@@ -103,7 +107,7 @@ class _RouteTraceState extends State<RouteTrace> with SingleTickerProviderStateM
 
     return Container(
       height: widget.height,
-      decoration: BoxDecoration(color: Cy.panel, border: Border.all(color: Cy.rule)),
+      decoration: widget.bare ? null : BoxDecoration(color: Cy.panel, border: Border.all(color: Cy.rule)),
       child: ClipRect(
         child: Stack(
           children: [
@@ -118,6 +122,7 @@ class _RouteTraceState extends State<RouteTrace> with SingleTickerProviderStateM
                     // never ran.
                     progress: _draw.value,
                     season: Season.active,
+                    grid: !widget.bare,
                   ),
                   size: Size.infinite,
                 ),
@@ -182,10 +187,11 @@ class _RouteTraceState extends State<RouteTrace> with SingleTickerProviderStateM
 }
 
 class _TracePainter extends CustomPainter {
-  _TracePainter({required this.trace, required this.accent, this.progress = 1, this.season});
+  _TracePainter({required this.trace, required this.accent, this.progress = 1, this.season, this.grid = true});
 
   final List<TracePoint> trace;
   final Color accent;
+  final bool grid;
 
   /// Under SAMHAIN PROTOCOL the filament is ectoplasm, the start a candle, the
   /// finish a headstone, and the replay's head a wisp with a tail. Under
@@ -225,7 +231,7 @@ class _TracePainter extends CustomPainter {
       size.height - offsetY - (p.lat - minLat) * scale,
     );
 
-    _paintGrid(canvas, size);
+    if (grid) _paintGrid(canvas, size);
 
     final full = Path()..moveTo(project(trace.first).dx, project(trace.first).dy);
     for (final p in trace.skip(1)) {
@@ -414,5 +420,9 @@ class _TracePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TracePainter old) =>
-      old.trace != trace || old.accent != accent || old.progress != progress || old.season != season;
+      old.trace != trace ||
+      old.accent != accent ||
+      old.progress != progress ||
+      old.season != season ||
+      old.grid != grid;
 }

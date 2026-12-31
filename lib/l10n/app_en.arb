@@ -4193,5 +4193,69 @@
         "example": "Kestrel"
       }
     }
+  },
+  "shareAsImage": "Share as image",
+  "@shareAsImage": {
+    "description": "Button and tooltip that opens the preview of an image of a run or an achievement, to share with other apps."
+  },
+  "shareTitle": "SHARE",
+  "@shareTitle": {
+    "description": "Title of the screen that previews the image about to be shared."
+  },
+  "shareStyle": "Style",
+  "@shareStyle": {
+    "description": "Heading above the choice of how the shared image looks: Terminal, Poster or Case file."
+  },
+  "shareStyleTerminal": "Terminal",
+  "@shareStyleTerminal": {
+    "description": "A look of the shared image: like the app's own screens, a computer terminal."
+  },
+  "shareStylePoster": "Poster",
+  "@shareStylePoster": {
+    "description": "A look of the shared image: a poster with a city skyline and a neon sun."
+  },
+  "shareStyleCaseFile": "Case file",
+  "@shareStyleCaseFile": {
+    "description": "A look of the shared image: a printed form from an investigation's file."
+  },
+  "shareShowCallsign": "Show callsign",
+  "@shareShowCallsign": {
+    "description": "Switch: whether the shared image carries the runner's callsign."
+  },
+  "shareShowRoute": "Show route",
+  "@shareShowRoute": {
+    "description": "Switch: whether the shared image carries the shape of the run's route. Always off at first."
+  },
+  "shareRouteNote": "The shape can give away where you run.",
+  "@shareRouteNote": {
+    "description": "Privacy note under the switch that adds the route's shape to a shared image. There is no map on it."
+  },
+  "shareAction": "Share",
+  "@shareAction": {
+    "description": "Button that hands the finished image to Android's share menu."
+  },
+  "shareImageFailed": "Could not share the image.",
+  "@shareImageFailed": {
+    "description": "Error message when the image could not be made or handed over."
+  },
+  "shareOperationComplete": "OPERATION COMPLETE",
+  "@shareOperationComplete": {
+    "description": "Heading on the shared image of a run that completed a mission. The mission's name stands below it."
+  },
+  "sharePace": "PACE",
+  "@sharePace": {
+    "description": "Label above the average pace on a shared image, beside TIME and PURSUITS."
+  },
+  "shareMottoRun": "YOUR STREETS. YOUR STORY.",
+  "@shareMottoRun": {
+    "description": "Motto on the shared image of a run, read by people who may not know the app. Keep it short and punchy."
+  },
+  "shareMottoAchievement": "LACE UP. JACK IN. RUN.",
+  "@shareMottoAchievement": {
+    "description": "Motto on the shared image of an achievement: tie your shoes, plug into the net (cyberpunk slang), run. Keep it short and punchy."
+  },
+  "shareFreeOnFdroid": "FREE ON F-DROID",
+  "@shareFreeOnFdroid": {
+    "description": "Bottom corner of a shared image: the app costs nothing and is on F-Droid, an app store. F-DROID is a name."
   }
 }

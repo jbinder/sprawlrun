@@ -338,6 +338,8 @@ its own song, *Dead Letters*, which stays in the library all year.
 - Optional automatic backup after every run to a folder you choose, keeping the three newest
 - A reminder to export once your log holds runs that exist nowhere else, dismissable
 - Any single route exports as a GPX 1.1 track for OsmAnd, Strava or Komoot
+- Any run or earned achievement shares as an image, in your colours and one of three
+  styles; your route stays off it unless you add it
 - Report a bug or suggest an idea from Settings: the form opens in your browser
   with the app version already filled in
 - Send in a theme, song or mission pack you made, from its RIG screen or Settings,

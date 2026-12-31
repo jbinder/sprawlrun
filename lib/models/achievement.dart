@@ -21,6 +21,11 @@ extension AchTierStyle on AchTier {
     AchTier.ice => Cy.magenta,
     AchTier.legend => Cy.amber,
   };
+
+  /// [color] for showing one achievement by itself. STREET is drawn in dim ink
+  /// on the wall, where it has to recede behind the rarer tiers; alone, grey
+  /// would read as nothing happening.
+  Color get litColor => this == AchTier.street ? Cy.green : color;
 }
 
 enum AchCategory { distance, endurance, missions, pursuit, discipline, anomaly, seasonal, walking }

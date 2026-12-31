@@ -18,6 +18,7 @@ import '../widgets/step_figures.dart';
 import '../widgets/route_trace.dart';
 import '../widgets/story_log.dart';
 import '../l10n/l10n.dart';
+import 'share_screen.dart';
 
 /// One stored run, with its GPS trace loaded on demand.
 class RunDetailScreen extends StatefulWidget {
@@ -136,6 +137,18 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                     icon: Icon(Icons.arrow_back, color: Cy.inkDim),
                   ),
                   const Spacer(),
+                  IconButton(
+                    // Waits for the trace, so the route can be offered.
+                    onPressed: _trace == null
+                        ? null
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(builder: (_) => ShareScreen.run(run, trace: _trace!)),
+                          ),
+                    icon: const Icon(Icons.image_outlined, size: 20),
+                    color: Cy.inkDim,
+                    disabledColor: Cy.ghost.withValues(alpha: 0.4),
+                    tooltip: L.of(context).shareAsImage,
+                  ),
                   IconButton(
                     // Disabled until the trace is in memory, and hidden
                     // entirely for a run that never recorded one.

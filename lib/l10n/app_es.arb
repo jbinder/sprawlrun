@@ -847,5 +847,21 @@
     "speechStopVoices": "Parar",
     "speechHearVoicesNote": "Cada personaje dice una frase con la voz que tiene en una carrera.",
     "speechVoiceProgress": "{current} de {total}",
-    "spokenVoiceCheck": "Aquí {name}. Prueba de voz. ¿Sueno como yo?"
+    "spokenVoiceCheck": "Aquí {name}. Prueba de voz. ¿Sueno como yo?",
+    "shareAsImage": "Compartir como imagen",
+    "shareTitle": "COMPARTIR",
+    "shareStyle": "Estilo",
+    "shareStyleTerminal": "Terminal",
+    "shareStylePoster": "Póster",
+    "shareStyleCaseFile": "Expediente",
+    "shareShowCallsign": "Mostrar alias",
+    "shareShowRoute": "Mostrar ruta",
+    "shareRouteNote": "La forma puede revelar por dónde corres.",
+    "shareAction": "Compartir",
+    "shareImageFailed": "No se pudo compartir la imagen.",
+    "shareOperationComplete": "OPERACIÓN COMPLETADA",
+    "sharePace": "RITMO",
+    "shareMottoRun": "TUS CALLES. TU HISTORIA.",
+    "shareMottoAchievement": "ÁTATE. CONÉCTATE. CORRE.",
+    "shareFreeOnFdroid": "GRATIS EN F-DROID"
 }

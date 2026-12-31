@@ -11,6 +11,7 @@ import '../widgets/filter_rail.dart';
 import '../widgets/panels.dart';
 import '../widgets/progress.dart';
 import '../l10n/l10n.dart';
+import 'share_screen.dart';
 
 /// The wall. Earned first, then whatever is closest to falling.
 class AchievementsScreen extends StatefulWidget {
@@ -162,11 +163,24 @@ class _AchievementCard extends StatelessWidget {
                     children: [
                       Icon(Icons.check, size: 12, color: Cy.green),
                       const SizedBox(width: 6),
-                      Text(
-                        view.earnedAt == null
-                            ? L.of(context).wallUnlocked
-                            : L.of(context).wallUnlockedOn(Fmt.date(view.earnedAt!)),
-                        style: CyType.mono(size: 10, color: Cy.green),
+                      Expanded(
+                        child: Text(
+                          view.earnedAt == null
+                              ? L.of(context).wallUnlocked
+                              : L.of(context).wallUnlockedOn(Fmt.date(view.earnedAt!)),
+                          style: CyType.mono(size: 10, color: Cy.green),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ShareScreen.achievement(def, earnedAt: view.earnedAt),
+                          ),
+                        ),
+                        icon: const Icon(Icons.share_outlined, size: 18),
+                        color: Cy.inkDim,
+                        visualDensity: VisualDensity.compact,
+                        tooltip: L.of(context).shareAsImage,
                       ),
                     ],
                   )

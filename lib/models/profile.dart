@@ -1,6 +1,7 @@
 import '../l10n/l10n.dart';
 import 'mission.dart' show StoryLine;
 import 'run_record.dart' show Activity;
+import 'share_style.dart';
 
 enum UnitSystem { metric, imperial }
 
@@ -231,6 +232,8 @@ class Profile {
     this.packsShelved = const [],
     this.seasonalEvents = true,
     this.theme = 'neon',
+    this.shareStyle = ShareStyle.terminal,
+    this.shareCallsign = true,
     this.packColours = true,
     this.chasesEnabled = true,
     this.autoPause = true,
@@ -262,6 +265,9 @@ class Profile {
   /// Whether story lines may address the runner by [callsign]. Off, every
   /// line plays in its form that names nobody.
   final bool addressByCallsign;
+
+  /// The callsign, or null for a runner who never chose one.
+  String? get chosenCallsign => StoryLine.chosenName(callsign);
 
   /// [line] as this runner hears it: by callsign, or not at all.
   StoryLine address(StoryLine line) =>
@@ -409,6 +415,11 @@ class Profile {
   /// restore onto a phone without it — draws NEON.
   final String theme;
 
+  /// How a shared image was last laid out, and whether it carries the
+  /// callsign. Whether it carries the route is never remembered.
+  final ShareStyle shareStyle;
+  final bool shareCallsign;
+
   final bool chasesEnabled;
   final bool autoPause;
   final bool keepScreenOn;
@@ -510,6 +521,8 @@ class Profile {
     List<String>? packsShelved,
     bool? seasonalEvents,
     String? theme,
+    ShareStyle? shareStyle,
+    bool? shareCallsign,
     bool? packColours,
     bool? chasesEnabled,
     bool? autoPause,
@@ -557,6 +570,8 @@ class Profile {
     packsShelved: packsShelved ?? this.packsShelved,
     seasonalEvents: seasonalEvents ?? this.seasonalEvents,
     theme: theme ?? this.theme,
+    shareStyle: shareStyle ?? this.shareStyle,
+    shareCallsign: shareCallsign ?? this.shareCallsign,
     packColours: packColours ?? this.packColours,
     chasesEnabled: chasesEnabled ?? this.chasesEnabled,
     autoPause: autoPause ?? this.autoPause,
@@ -608,6 +623,8 @@ class Profile {
     if (packsShelved.isNotEmpty) 'packsShelved': packsShelved,
     'seasonalEvents': seasonalEvents,
     'theme': theme,
+    'shareStyle': shareStyle.name,
+    'shareCallsign': shareCallsign,
     'packColours': packColours,
     'chasesEnabled': chasesEnabled,
     'autoPause': autoPause,
@@ -672,6 +689,8 @@ class Profile {
     packsShelved: [for (final id in json['packsShelved'] as List? ?? const []) '$id'],
     seasonalEvents: json['seasonalEvents'] as bool? ?? true,
     theme: json['theme'] as String? ?? 'neon',
+    shareStyle: ShareStyle.parse(json['shareStyle']),
+    shareCallsign: json['shareCallsign'] as bool? ?? true,
     packColours: json['packColours'] as bool? ?? true,
     chasesEnabled: json['chasesEnabled'] as bool? ?? true,
     autoPause: json['autoPause'] as bool? ?? true,

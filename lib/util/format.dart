@@ -81,6 +81,8 @@ abstract final class Fmt {
 
   static String date(DateTime d) => '${d.day.toString().padLeft(2, '0')} ${_month(d)}';
 
+  static String fullDate(DateTime d) => '${date(d)} ${d.year}';
+
   static String dateTime(DateTime d) =>
       '${date(d)} · ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 

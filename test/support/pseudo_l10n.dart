@@ -2554,4 +2554,52 @@ class PseudoL extends L {
 
   @override
   String spokenVoiceCheck(String name) => pseudo(_en.spokenVoiceCheck(name));
+
+  @override
+  String get shareAsImage => pseudo(_en.shareAsImage);
+
+  @override
+  String get shareTitle => pseudo(_en.shareTitle);
+
+  @override
+  String get shareStyle => pseudo(_en.shareStyle);
+
+  @override
+  String get shareStyleTerminal => pseudo(_en.shareStyleTerminal);
+
+  @override
+  String get shareStylePoster => pseudo(_en.shareStylePoster);
+
+  @override
+  String get shareStyleCaseFile => pseudo(_en.shareStyleCaseFile);
+
+  @override
+  String get shareShowCallsign => pseudo(_en.shareShowCallsign);
+
+  @override
+  String get shareShowRoute => pseudo(_en.shareShowRoute);
+
+  @override
+  String get shareRouteNote => pseudo(_en.shareRouteNote);
+
+  @override
+  String get shareAction => pseudo(_en.shareAction);
+
+  @override
+  String get shareImageFailed => pseudo(_en.shareImageFailed);
+
+  @override
+  String get shareOperationComplete => pseudo(_en.shareOperationComplete);
+
+  @override
+  String get sharePace => pseudo(_en.sharePace);
+
+  @override
+  String get shareMottoRun => pseudo(_en.shareMottoRun);
+
+  @override
+  String get shareMottoAchievement => pseudo(_en.shareMottoAchievement);
+
+  @override
+  String get shareFreeOnFdroid => pseudo(_en.shareFreeOnFdroid);
 }

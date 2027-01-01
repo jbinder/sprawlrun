@@ -111,7 +111,6 @@ class RunRepository {
   }
 
   Future<void> _writeIndex(List<RunRecord> runs) async {
-    await root.create(recursive: true);
     // Traces are stripped here — they live in their own files.
     final payload = runs.map((r) {
       final json = r.toJson();

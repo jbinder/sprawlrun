@@ -46,7 +46,6 @@ class ActiveRunStore {
   final File file;
 
   Future<void> save(ActiveRunSnapshot snapshot) async {
-    await file.parent.create(recursive: true);
     await writeAtomically(file, jsonEncode(snapshot.toJson()));
   }
 

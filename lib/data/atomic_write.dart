@@ -11,7 +11,32 @@ import 'package:flutter/foundation.dart';
 /// that no longer parses, and the repositories treat an unparseable log as an
 /// empty one. Writing to a sibling and renaming makes the swap atomic: the old
 /// document stays intact until the new one is complete on disk.
-Future<void> writeAtomically(File file, String contents) async {
+///
+/// Writes to one file take turns, in the order they were asked for, so the
+/// newest document is the one that stays. They share the sibling: overlapping,
+/// the first rename took it from under the second, whose save then failed —
+/// which two settings changed in quick succession did.
+Future<void> writeAtomically(File file, String contents) {
+  final path = file.absolute.path;
+  late final Future<void> write;
+  write = _write(file, contents, after: _writing[path]).whenComplete(() {
+    if (identical(_writing[path], write)) _writing.remove(path);
+  });
+  return _writing[path] = write;
+}
+
+/// The last write asked for of each file that has one under way.
+final Map<String, Future<void>> _writing = {};
+
+Future<void> _write(File file, String contents, {Future<void>? after}) async {
+  try {
+    await after;
+  } on Object {
+    // Reported to whoever asked for that write; this one still has its turn.
+  }
+  // In here rather than before the call, where waiting for it could let a
+  // later write take an earlier turn.
+  await file.parent.create(recursive: true);
   final temp = File('${file.path}.tmp');
   // flush: true so the bytes are on the device before the rename publishes
   // them, rather than sitting in a page cache the rename would outrun.

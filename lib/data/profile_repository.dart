@@ -33,7 +33,6 @@ class ProfileRepository {
 
   Future<void> save(Profile profile) async {
     _cache = profile;
-    await root.create(recursive: true);
     await writeAtomically(_file, jsonEncode(profile.toJson()));
   }
 

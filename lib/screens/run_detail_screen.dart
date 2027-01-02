@@ -144,7 +144,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                         : () => Navigator.of(context).push(
                             MaterialPageRoute<void>(builder: (_) => ShareScreen.run(run, trace: _trace!)),
                           ),
-                    icon: const Icon(Icons.image_outlined, size: 20),
+                    icon: const Icon(Icons.share_outlined, size: 20),
                     color: Cy.inkDim,
                     disabledColor: Cy.ghost.withValues(alpha: 0.4),
                     tooltip: L.of(context).shareAsImage,
@@ -153,7 +153,7 @@ class _RunDetailScreenState extends State<RunDetailScreen> {
                     // Disabled until the trace is in memory, and hidden
                     // entirely for a run that never recorded one.
                     onPressed: _trace == null || _trace!.isEmpty ? null : _shareGpx,
-                    icon: const Icon(Icons.ios_share, size: 20),
+                    icon: const Icon(Icons.file_upload_outlined, size: 20),
                     color: Cy.inkDim,
                     disabledColor: Cy.ghost.withValues(alpha: 0.4),
                     tooltip: L.of(context).exportGpx,

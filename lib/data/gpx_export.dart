@@ -1,5 +1,6 @@
 import '../models/run_record.dart';
 import '../l10n/l10n.dart';
+import '../util/file_name.dart';
 
 /// Writes a run's GPS trace as GPX 1.1 — the format every map app reads,
 /// OsmAnd included.
@@ -55,14 +56,8 @@ abstract final class GpxExport {
   /// `sprawlrun-2026-09-23-0641-kuang-eleven.gpx` — sorts chronologically and
   /// survives a share sheet on every Android version.
   static String fileName(RunRecord run) {
-    String two(int v) => v.toString().padLeft(2, '0');
-    final d = run.startedAt;
-    final stamp = '${d.year}-${two(d.month)}-${two(d.day)}-${two(d.hour)}${two(d.minute)}';
-    final slug = (run.missionCodename ?? 'free-run')
-        .toLowerCase()
-        .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
-        .replaceAll(RegExp(r'^-+|-+$'), '');
-    return 'sprawlrun-$stamp${slug.isEmpty ? '' : '-$slug'}.gpx';
+    final slug = fileSlug(run.missionCodename ?? 'free-run');
+    return 'sprawlrun-${fileStamp(run.startedAt)}${slug.isEmpty ? '' : '-$slug'}.gpx';
   }
 
   /// Five decimals is about a metre — the precision the trace is stored at, so

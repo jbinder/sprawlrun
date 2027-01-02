@@ -184,7 +184,7 @@ class LibraryItem extends StatelessWidget {
             color: playing == null ? null : Cy.cyan,
           ),
         if (onEdit != null) action(onEdit, Icons.tune, editTooltip),
-        if (onExport != null) action(onExport, Icons.ios_share, exportTooltip),
+        if (onExport != null) action(onExport, Icons.file_upload_outlined, exportTooltip),
         if (onRemove != null) action(onRemove, Icons.delete_outline, removeTooltip),
       ],
     );

@@ -76,6 +76,32 @@ void main() {
     expect(ShareFacts.achievement(def((a) => a.target <= 1)).main, isNull);
   });
 
+  group('the file name', () {
+    final shared = DateTime(2026, 9, 27, 8, 5, 9);
+    String of(RunRecord record) => ShareFacts.run(record, UnitSystem.metric).fileName(shared);
+
+    test('says what was shared and when, to the second', () {
+      expect(of(named(run(at: at, missionId: 'sp01'))), 'sprawlrun-2026-09-27-080509-run-dead-drop.png');
+      expect(of(run(at: at)), 'sprawlrun-2026-09-27-080509-run.png');
+      final walk = RunRecord.fromJson(run(at: at).toJson()..['activity'] = 'walk');
+      expect(of(walk), 'sprawlrun-2026-09-27-080509-walk.png');
+    });
+
+    test('does not name an operation the image leaves out', () {
+      final failed = named(run(at: at, missionId: 'sp01', outcome: RunOutcome.failed));
+      expect(of(failed), 'sprawlrun-2026-09-27-080509-run.png');
+    });
+
+    test('tells every achievement apart, in English whatever the language', () {
+      List<String> all() => [for (final a in kAchievements) ShareFacts.achievement(a).fileName(shared)];
+      final english = all();
+      expect(english.toSet(), hasLength(kAchievements.length));
+      addTearDown(() => useLocale(const Locale('en')));
+      useLocale(const Locale('es'));
+      expect(all(), english);
+    });
+  });
+
   group('the profile', () {
     test('keeps the look and the callsign choice, and knows neither in an older file', () {
       final kept = Profile.fromJson(
@@ -155,7 +181,11 @@ void main() {
 
     testWidgets('sends the card at 1080 by 1350, in every style', (tester) async {
       final sent = <Uint8List>[];
-      await open(tester, ShareScreen.run(record, trace: trace, share: (png) async => sent.add(png)));
+      final names = <String>[];
+      await open(tester, ShareScreen.run(record, trace: trace, share: (png, name) async {
+        sent.add(png);
+        names.add(name);
+      }));
       for (final style in ShareStyle.values) {
         await tester.tap(find.text(style.label));
         await settle(tester, () => card(tester).style == style);
@@ -168,10 +198,11 @@ void main() {
         expect((image!.width, image.height), (1080, 1350));
         image.dispose();
       }
+      expect(names, everyElement(matches(r'^sprawlrun-\d{4}-\d\d-\d\d-\d{6}-run-dead-drop\.png$')));
     });
 
     testWidgets('says so when the image cannot be shared', (tester) async {
-      await open(tester, ShareScreen.run(record, share: (_) async => throw StateError('no room')));
+      await open(tester, ShareScreen.run(record, share: (_, _) async => throw StateError('no room')));
       await tester.tap(find.widgetWithText(CyberButton, l10n.shareAction.toUpperCase()));
       await settle(tester, () => find.text(l10n.shareImageFailed).evaluate().isNotEmpty);
     });

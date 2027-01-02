@@ -23,8 +23,8 @@ import '../widgets/setting_rows.dart';
 import '../widgets/share_card.dart';
 import '../widgets/sub_screen.dart';
 
-/// Hands a finished image to other apps. Injected so a test can receive it.
-typedef ShareImage = Future<void> Function(Uint8List png);
+/// Hands a finished image to other apps under a file name. Injected so a test can receive it.
+typedef ShareImage = Future<void> Function(Uint8List png, String fileName);
 
 /// The image a run or an achievement is about to be shared as, and what goes
 /// on it. Nothing leaves the app before the runner has seen it here.
@@ -57,14 +57,14 @@ class _ShareScreenState extends State<ShareScreen> {
   bool _showRoute = false;
   bool _sharing = false;
 
-  Future<void> _share() async {
+  Future<void> _share(ShareFacts facts) async {
     setState(() => _sharing = true);
     try {
       final boundary = _card.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: ShareCard.pixelRatio);
       try {
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        await widget.share(data!.buffer.asUint8List());
+        await widget.share(data!.buffer.asUint8List(), facts.fileName(DateTime.now()));
       } finally {
         image.dispose();
       }
@@ -145,16 +145,20 @@ class _ShareScreenState extends State<ShareScreen> {
             onChanged: (v) => setState(() => _showRoute = v),
           ),
         const SizedBox(height: 18),
-        CyberButton(label: l.shareAction, icon: Icons.share_outlined, onPressed: _sharing ? null : _share),
+        CyberButton(label: l.shareAction, icon: Icons.share_outlined, onPressed: _sharing ? null : () => _share(facts)),
       ],
     );
   }
 }
 
-/// Writes [png] to the cache and opens the share sheet on it. One file name for
-/// every image, so they do not pile up; the sheet works from its own copy.
-Future<void> shareImage(Uint8List png) async {
-  final file = File('${(await getTemporaryDirectory()).path}/sprawlrun.png');
-  await file.writeAsBytes(png);
-  await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'image/png')]));
+/// Writes [png] to the cache and opens the share sheet on it. The sheet works
+/// from its own copy, so ours is deleted afterwards and images do not pile up.
+Future<void> shareImage(Uint8List png, String fileName) async {
+  final file = File('${(await getTemporaryDirectory()).path}/$fileName');
+  try {
+    await file.writeAsBytes(png);
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'image/png')]));
+  } finally {
+    if (await file.exists()) await file.delete();
+  }
 }

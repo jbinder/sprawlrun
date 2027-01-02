@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/cyber_palette.dart';
+import '../util/file_name.dart';
 import '../util/format.dart';
 import 'achievement.dart';
 import 'profile.dart';
@@ -27,6 +28,7 @@ class ShareFacts {
     required this.date,
     required this.motto,
     required this.accent,
+    required this.subject,
     this.title,
     this.main,
     this.figures = const [],
@@ -62,6 +64,7 @@ class ShareFacts {
       ],
       motto: l10n.shareMottoRun,
       accent: Cy.cyan,
+      subject: [run.activity.name, if (completed) ?run.missionCodename].join(' '),
       stamp: completed ? l10n.tagSuccess : null,
     );
   }
@@ -74,6 +77,7 @@ class ShareFacts {
     main: def.target <= 1 ? null : ShareFigure('', def.format(def.target).toUpperCase()),
     motto: l10n.shareMottoAchievement,
     accent: def.tier.litColor,
+    subject: 'achievement ${achievementTitle(lookupL(const Locale('en')), def.id)}',
     icon: def.category.icon,
     grade: def.tier.label,
     description: def.description,
@@ -91,6 +95,14 @@ class ShareFacts {
   final List<ShareFigure> figures;
   final String motto;
   final Color accent;
+
+  /// What the image is of, for its file name: `walk`, `run DEAD DROP`. English
+  /// in every language, as file names are, and it tells no more than the image.
+  final String subject;
+
+  /// `sprawlrun-2026-09-27-081530-run-dead-drop.png`. [at] is when it was
+  /// shared, to the second, so the same run in another style is another file.
+  String fileName(DateTime at) => 'sprawlrun-${fileStamp(at, seconds: true)}-${fileSlug(subject)}.png';
 
   /// An achievement's emblem, tier and description.
   final IconData? icon;
